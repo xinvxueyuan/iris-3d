@@ -1,0 +1,231 @@
+import numpy as np, pickle
+import bpy, math, os,sys,bmesh
+from math import *
+from mathutils import Vector
+
+scene=bpy.context.scene
+root=os.path.abspath("outputs")
+scale=.0001
+def xyz(v):
+ x,y,d=v
+ return ((x-640)*scale,-d*scale,(1900-y)*scale)
+W='fffafa'; I='f9f7ff'; H='fff6f4'; P='eee7f1'; L='c1c4e6'; A='a1a6cf'; B='636da7'; D='424d86'; N='313b70'; F='ffded5'; G='edbd84'
+def lin(h):return tuple((int(h[k:k+2],16)/255)**2.2 for k in (0,2,4))+(1,)
+mats={}
+def mat(c):
+ if c in mats:return mats[c]
+ m=bpy.data.materials.new(c);m.use_nodes=True
+ bs=m.node_tree.nodes.get("Principled BSDF")
+ bs.inputs['Base Color'].default_value=lin(c)
+ bs.inputs['Roughness'].default_value=.42 if c in [D,B,G,H] else .64
+ bs.inputs['Metallic'].default_value=.55 if c==G else 0
+ bs.inputs['Specular IOR Level'].default_value=.22
+ m.diffuse_color=lin(c)
+ mats[c]=m
+ return m
+def obj(n,c,V,Q,uv=None):
+ mesh=bpy.data.meshes.new(n)
+ mesh.from_pydata([xyz(p) for p in V],[],Q)
+ mesh.update()
+ bm=bmesh.new();bm.from_mesh(mesh);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(mesh);bm.free()
+ if uv:
+  layer=mesh.uv_layers.new(name='Portrait')
+  for l in mesh.loops: layer.data[l.index].uv=uv[l.vertex_index]
+ for f in mesh.polygons:f.use_smooth=True
+ ob=bpy.data.objects.new(n,mesh)
+ group=n.split('.')[0]
+ col=bpy.data.collections.get(group)
+ if not col:
+  col=bpy.data.collections.new(group);scene.collection.children.link(col)
+ col.objects.link(ob)
+ mesh.materials.append(mat(c))
+ return ob
+def rings(n,c,R,uv=None,cap=True):
+ k=len(R[0]);V=sum(R,[]);Q=[]
+ for i in range(0,len(V)-k,k):
+  for j in range(k):
+   a=i+j;b=i+(j+1)%k
+   Q.append((a,b,b+k,a+k))
+ if cap:Q.extend([tuple(reversed(range(k))),tuple(range(len(V)-k,len(V)))])
+ return obj(n,c,V,Q,uv)
+def spline(p,m):
+ for i in range(len(p)-1):
+  a,b,c,d=p[max(i-1,0)],p[i],p[i+1],p[min(i+2,len(p)-1)]
+  for j in range(m):
+   t=j/m
+   yield [y+t*(z-y)+t*(1-t)*((1-t)*(.5*(z-x)-(z-y))+t*((z-y)-.5*(w-y))) for x,y,z,w in zip(a,b,c,d)]
+ yield p[-1]
+def stroke(n,c,p,m=5,k=12,groove=0):
+ R=[]; pts=list(spline(p,m))
+ for i,(x,y,d,a,b,*tw) in enumerate(pts):
+  l,r=pts[max(0,i-1)],pts[min(i+1,len(pts)-1)]
+  T=(Vector(r[:3])-Vector(l[:3])).normalized()
+  X=Vector((T.y,-T.x,0)).normalized()
+  if X.length<.01:X=Vector((1,0,0))
+  Y=X.cross(T);rot=tw[0] if tw else 0
+  def pt(u):
+   f=cos(u)*max(.14,a);g=sin(u)*max(.14,b)*(1+groove*cos(6*u+.8*sin(i*.25)))
+   return tuple(Vector((x,y,d))+X*(f*cos(rot)-g*sin(rot))+Y*(g*cos(rot)+f*sin(rot)))
+  R.append([pt(j*tau/k) for j in range(k)])
+ return rings(n,c,R)
+def oval(n,c,x,y,d,a,b,h,theta=0):
+ R=[]
+ for i in range(15):
+  v=pi*(.001+.998*i/14);r=sin(v)
+  def pt(u):
+   X=a*r*cos(u);Y=b*cos(v)
+   return (x+X*cos(theta)-Y*sin(theta),y+Y*cos(theta)+X*sin(theta),d+h*r*sin(u))
+  R.append([pt(tau*j/24) for j in range(24)])
+ return rings(n,c,R)
+def body(n,c,p,f=None,k=64,m=5):
+ R=[]
+ for x,y,d,a,b in spline(p,m):
+  def pt(u):
+   xx,yy,dd=(f(u,y) if f else (0,0,0))
+   return x+(a+xx)*sin(u),y+yy,d+(b+dd)*cos(u)
+  R.append([pt(tau*i/k) for i in range(k)])
+ return rings(n,c,R)
+def thread(n,c,pts,r):
+ return stroke(n,c,[(*v,r,r) for v in pts],4,8)
+
+def sleeve(n,c,p):
+ pts=list(spline(p,5));R=[]
+ for i,(x,y,d,a,b) in enumerate(pts):
+  t=i/(len(pts)-1)
+  left=pts[max(i-1,0)];right=pts[min(i+1,len(pts)-1)]
+  ang=atan2(right[0]-left[0],right[1]-left[1])
+  def pt(u):
+   f=(.055*sin(7*u+3*sin(t*6))+.042*cos(11*u+t*7)+.072*cos(15*t+4*sin(u*3+4*t)))*sin(pi*t)**.55
+   h=(1+f)*cos(u)*a
+   return x+h*cos(ang),y-h*sin(ang),d+(1+f)*b*sin(u)
+  R.append([pt(tau*j/36) for j in range(36)])
+ rings(n,c,R)
+def flower(x,y,d,r,c=W,rot=0):
+ for j in range(5):
+  u=tau*j/5+rot
+  pts=[]
+  for a,w,h in [(0,.1,0),(.38,.31,.07),(.75,.34,.21),(.95,.21,.25),(1,.015,.29)]:
+   pts.append((x+r*a*sin(u),y-r*a*cos(u),d+h*r,w*r,w*r*.36))
+  stroke('Flora.Petal',c,pts,3,10)
+ oval('Flora.Pearl',G,x,y,d+.16*r,r*.17,r*.17,r*.16)
+def bow(x,y,d,r,drop=1.9,c=D):
+ for s in [-1,1]:
+  def q(a,b,h,w,t=0):
+   return (x+s*a*r,y+b*r,d+h*r,w*r,r*.04,t)
+  if y<250 and ((x>650 and s<0) or (x<600 and s>0)): continue
+  stroke('Ribbons.Loop',c,[q(0,0,0,.075),q(.48,-.25,.12,.28,.2),q(.89,-.32,.2,.32,-.35),q(.96,-.18,.31,.26,-.6),q(.58,-.06,.38,.18),q(0,0,.1,.06)],5,14)
+  if y<250 and ((x>650 and s<0) or (x<600 and s>0)): continue
+  stroke('Ribbons.Tail',c,[q(0,0,0,.1),q(.23,.38,.05,.17,.4),q(.4,.62*drop,.15,.16,-.4),q(.69,drop*(1+s*.15),.09,.2,.15)])
+ oval('Ribbons.Knot',B,x,y,d+r*.19,r*.19,r*.21,r*.2)
+scene=bpy.context.scene
+initial=set(scene.objects)
+hands={}
+def arm(s,t,k=0,d=0):return (675+s*(125+t*.8-k*.6),427+t*.6+k*.8,d)
+for s in [-1,1]:
+ sleeve('V5.Sleeve',I,[(*arm(s,t,0,d),w,h) for t,w,h,d in [(-40,12,17,0),(-18,54,55,0),(42,65,68,0),(148,58,58,4),(262,69,70,9),(356,75,77,8),(442,82,82,6),(480,67,67,5),(503,43,44,4)]])
+ rings('V5.Cuff',L,[[arm(s,486+6*i,(45+2*cos(24*u))*cos(u),4+(45+2*cos(24*u))*sin(u)) for u in [tau*j/72 for j in range(72)]] for i in range(8)])
+ x,y,d=arm(s,310,-7,89)
+ bow(x,y,d,32,2);flower(x,y,d+12,12)
+ for j in range(3):
+  stroke('V5.Lacing',B,[(*arm(s,208+j*32+t*25,(1-2*t)*15*(-1)**j,78-6*abs(2*t-1)),5,2) for t in [0,.5,1]])
+ stroke('V5.Palm',F,[(*arm(s,t,k,6),w,r) for t,w,r,k in [(510,17,15,0),(533,19,14,0),(562,26,13,1),(582,25,11,3),(589,17,7,4)]],4,16)
+ for j,(k,l) in enumerate([(-16,57),(-3,62),(10,57),(22,45)]):
+  path=[arm(s,t,k+(t-580)*k*.009,d) for t,d in [(576,5),(580+l*.4,4),(580+l*.72,7),(580+l,12)]]
+  hands[s,j]=path
+  stroke('V5.Digit'+str(j),F,[(*p,w,w*.96) for p,w in zip(path+[tuple(Vector(path[-1])+(Vector(path[-1])-Vector(path[-2]))*.19)],[6.65,5.8,5,4.2,.3])],3,9)
+ path=[arm(s,t,k,d) for t,k,d in [(542,-10,9),(556,-24,12),(572,-34,16),(591,-40,21)]]
+ hands[s,4]=path
+ stroke('V5.Digit4',F,[(*p,w,w) for p,w in zip(path+[arm(s,595,-40,22)],[10,9,7,5,.5])],3,10)
+ body('V5.Leg','fff3f5',[(675+s*a,y,d,r,b) for a,y,d,r,b in [(76,851,0,63,70),(80,940,-3,79,82),(79,1085,5,76,80),(78,1190,12,59,66),(79,1277,20,49,55),(79,1324,21,47,51),(80,1370,9,46,50),(82,1465,-13,53,56),(83,1580,-12,40,44),(85,1727,-6,28,33),(85,1820,-2,34,39)]],None,32,4)
+# underlying garment closure
+body('V5.Inner',L,[(675,738,0,115,93),(675,829,0,147,105),(675,902,0,146,101),(675,936,0,125,84)],None,32,3)
+bpy.context.view_layer.update()
+def local(a):return np.column_stack((640+a[:,0]*10000,1900-a[:,2]*10000,-a[:,1]*10000))
+def world(o,v):
+ m=np.asarray(o.matrix_world)
+ return local(v@m[:3,:3].T+m[:3,3])
+def center(o):
+ return world(o,np.asarray(o.bound_box).mean(0)[None])[0]
+def classify(o):
+ x,y,d=center(o);n=o.name
+ if o not in initial:return n.split('.')[1]
+ if y>1510:return 'Foot' if x>605 else None
+ if n.startswith(('Hands','Legs','Blouse.Left','Blouse.Right','Blouse.Raised','Blouse.Ribbing','Filigree.Thread','Hair.Fine','Hair.Gloss','Hair.Silk','Flora.Stamen','Skirt.Scallop','Ribbons.Edge')):return None
+ if n.startswith(('Flora','Ribbons')) and (x<521 or x>850) and 356<y<850:return None
+ if n.startswith(('Hair','Filigree')):return 'Hair'
+ if n.startswith('Face.Neck'):return 'Neck'
+ if n.startswith(('Face','Eyes','Expressions')) or y<340:return 'Head'
+ if n.startswith('Skirt') and not n.startswith(('Skirt.Lining','Skirt.Waist','Skirt.Loop')):return 'Skirt'
+ if y>654:return 'Waist'
+ return 'Top'
+objs=[(o,classify(o)) for o in scene.objects if o.type=='MESH']
+for o,g in objs:
+ if not g:continue
+ o.modifiers.clear()
+ if o.name.startswith('Face.Porcelain') or o.data.shape_keys or o.name.startswith('Eyes.Sclera'):continue
+ ratio=.27 if g=='Hair' else (.36 if len(o.data.vertices)>320 else .55)
+ if g in ('Leg','Sleeve','Cuff','Palm') or g.startswith('Digit'):ratio=1
+ if g=='Skirt':ratio=.64
+ if ratio<1:
+  mod=o.modifiers.new('Budget','DECIMATE');mod.ratio=ratio
+deps=bpy.context.evaluated_depsgraph_get()
+def points(mesh):
+ a=np.empty(len(mesh.vertices)*3,dtype='f');mesh.vertices.foreach_get('co',a);return a.reshape(-1,3)
+def posed(p,g):
+ x,y,d=p.T
+ if g=='Foot':
+  return np.column_stack((x-667+85,y,d+6))
+ if g in ['Leg','Cuff','Sleeve','Palm','Inner','Lacing'] or g.startswith('Digit'):return p-[675,0,0]
+ if g in ('Head','Hair','Neck'):
+  a=np.ones(len(p)) if g=='Head' else np.clip((410-y)/160,0,1)
+  a=a*a*(3-2*a)
+  xx=.932*(x-623)-.362*(y-185)
+  yy=.362*(x-623)+.932*(y-185)+185
+  X=xx*a+(x-644)*(1-a)
+  if g=='Neck':X=(x-(642+np.clip((y-290)/90,0,1)*40))
+  if g=='Hair':
+   d=d-(1-a)*np.clip((abs(X)-145)/115,0,1)*131
+  return np.column_stack((X,yy*a+y*(1-a),d-23*a))
+ if g=='Skirt':
+  t=np.clip((y-692)/339,0,1)
+  return np.column_stack((x-675+31*t,y-.108*(x-650),d))
+ return p-[676,0,0]
+out=[]
+for o,g in objs:
+ if not g:continue
+ mesh=o.evaluated_get(deps).data if o.modifiers else o.data
+ p=world(o,points(mesh))
+ q=posed(p,g)
+ if g=='Top' and o not in initial:q=p-[675,0,0]
+ mesh.calc_loop_triangles()
+ tri=np.empty(len(mesh.loop_triangles)*3,dtype='i');mesh.loop_triangles.foreach_get('vertices',tri)
+ tri=tri.reshape(-1,3)
+ mi=np.empty(len(tri),dtype='i');mesh.loop_triangles.foreach_get('material_index',mi)
+ if o.name=='Face.Porcelain':
+  # preserve face surface with adaptive grid
+  cols=np.arange(0,688,4)
+  rows=np.unique(np.r_[np.arange(0,110,6),np.arange(110,415,3),np.arange(415,441,4),440])
+  ix=(rows[:,None]*688+cols[None,:])
+  a=ix[:-1].ravel();b=np.roll(ix[:-1],-1,axis=1).ravel();c=ix[1:].ravel();e=np.roll(ix[1:],-1,axis=1).ravel()
+  tri=np.vstack((np.column_stack([a,b,c]),np.column_stack([b,e,c])))
+  mi=np.zeros(len(tri),int)
+  if np.cross(q[tri[0,1]]-q[tri[0,0]],q[tri[0,2]]-q[tri[0,0]])[2]>0:tri=tri[:,::-1]
+ if o.name=='Face.Porcelain':
+  # q x, down, front is left handed
+  pass
+ keys={}
+ if mesh.shape_keys:
+  for key in list(mesh.shape_keys.key_blocks)[1:]:
+   a=np.empty(len(p)*3,dtype='f');key.data.foreach_get('co',a)
+   keys[key.name]=posed(world(o,a.reshape(-1,3)),g)-q
+ for m in np.unique(mi):
+  ts=tri[mi==m];ids,inds=np.unique(ts.ravel(),return_inverse=True)
+  name=mesh.materials[m].name.split('.')[0] if mesh.materials else 'fffafa'
+  if mesh.materials[m].name.startswith('Eyes.Iris'):name='Iris'
+  if len(name)!=6 and name!='Iris':name='fffafa'
+  entry=(o.name,g,name,q[ids],inds.reshape(-1,3),{k:v[ids] for k,v in keys.items()})
+  out.append(entry)
+  if g=='Foot':
+   out.append((o.name,g,name,q[ids]*[-1,1,1],inds.reshape(-1,3)[:,::-1],{}))
+pickle.dump((out,hands),open('work/parts.bin','wb'))
+print(len(out),sum(len(v[3]) for v in out),'vertices',sum(len(v[4]) for v in out),'triangles')

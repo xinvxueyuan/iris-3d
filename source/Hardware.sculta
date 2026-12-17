@@ -1,0 +1,6 @@
+units("mm")
+def rim(z,r) = (z,[((5.9-0.55*sin(i*pi/40))*r*cos(i*pi/40),12.6*r*sin(i*pi/40)) for i in range(80)])
+tread = loft([rim(0,0.95),rim(0.24,1),rim(0.85,1.01),rim(1,1)],segs=80) | smooth(45)
+welt = loft([rim(0.94,1),rim(1.12,1.024),rim(2.47,1.015),rim(2.72,0.98)],segs=80) | smooth(45)
+trim = loft([rim(1.34,1.025),rim(1.49,1.025)],segs=80)
+eyelet = torus(0.56,0.13,segs=32,rings=12) | smooth(50)

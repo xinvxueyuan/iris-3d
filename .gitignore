@@ -1,0 +1,7 @@
+/build/
+/work/
+/outputs/
+*.blend[0-9]*
+__pycache__/
+*.pyc
+.env*
