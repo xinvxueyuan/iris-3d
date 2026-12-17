@@ -14,6 +14,8 @@ jobs:
         with:
           persist-credentials: false
           lfs: false
+      - name: Require SHA-256 Git object format
+        run: test "$(git rev-parse --show-object-format)" = sha256
       - name: Check asset bytes and Git LFS SHA-256 pointers
         run: python3 tools/checksums.py --pointers
       - name: Check Python syntax

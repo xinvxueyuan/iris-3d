@@ -4,6 +4,17 @@
 
 ![V6 通用版](assets/V6/Universal-A.png)
 
+## Git 对象格式
+
+此仓库采用 **Git SHA-256**。提交、树、标签、文件对象使用 SHA-256 标识。Git LFS 内容和发布包的 SHA-256 分别核验。使用 Git 2.30+；新建同格式仓库时显式声明算法。
+
+```sh
+git rev-parse --show-object-format
+gh api repos/xinvxueyuan/iris-3d/hash-algorithm --jq .hash_algorithm
+```
+
+两个命令均应输出 `sha256`。创建新仓库使用 `git init --object-format=sha256` 和 `gh repo create OWNER/NAME --private --hash-algorithm sha256`。详见 [GitHub 仓库对象格式说明](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories)。
+
 ## 下载与完整性
 
 在 [v6.0.0](https://github.com/xinvxueyuan/iris-3d/releases/tag/v6.0.0) 中下载独立 ZIP。保留 MMD 包里的 tex 目录。历史存档 V1 到 V5 各自内含文件校验表。
