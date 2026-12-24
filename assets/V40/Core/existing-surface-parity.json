@@ -1,0 +1,175 @@
+{
+  "objects_compared": 19,
+  "different": [],
+  "hair_fiber_uv": {
+    "Module_Hair_Hair": {
+      "loops": 448896,
+      "max_error": 0.0
+    },
+    "Module_Hair_Hair.002": {
+      "loops": 18247680,
+      "max_error": 0.0
+    }
+  },
+  "hair_materials": {
+    "Hair_3": {
+      "color_space": "Non-Color",
+      "packed": true,
+      "uv_map": "UV_Hair_Fiber",
+      "normal_uv_map": "UV_Hair_Fiber",
+      "strength": 1.0
+    },
+    "Hair_4": {
+      "color_space": "Non-Color",
+      "packed": true,
+      "uv_map": "UV_Hair_Fiber",
+      "normal_uv_map": "UV_Hair_Fiber",
+      "strength": 1.0
+    }
+  },
+  "cloth_weave_uv": {
+    "Module_Hoodie_Blouse": {
+      "loops": 226272,
+      "max_error": 0.0
+    },
+    "Module_Lining_Lining": {
+      "loops": 4800,
+      "max_error": 0.0
+    },
+    "Module_Ruffle_Skirt": {
+      "loops": 345120,
+      "max_error": 0.0
+    },
+    "Module_Skirt_Skirt": {
+      "loops": 263568,
+      "max_error": 0.0
+    },
+    "Module_Sleeves_Sleeves": {
+      "loops": 215232,
+      "max_error": 0.0
+    },
+    "Module_Sleeves_Sleeves.001": {
+      "loops": 257472,
+      "max_error": 0.0
+    }
+  },
+  "cloth_materials": {
+    "Blouse_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "48eece5c838ccc87b16a020c67387110d7eb887272cea5e26e6c520fde97a4f9",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Sleeves_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "4b7fb052cf18dd5b47febe5397a145c88ed15761a44ffa51096213b76e5293b7",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Sleeves_5": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "4b7fb052cf18dd5b47febe5397a145c88ed15761a44ffa51096213b76e5293b7",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skirt_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "0b428591f4f544bc5c0a144ae3d92d0c7a5304530b604811a634922355ce59e3",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skirt_6": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "0b428591f4f544bc5c0a144ae3d92d0c7a5304530b604811a634922355ce59e3",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Lining_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "f3fbf8c2a5a1e4b046e4c257c304d0476ecc3df43b03850213d1405a267adc15",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    }
+  },
+  "skin_micro_uv": {
+    "Module_Body_Skin": {
+      "loops": 107520,
+      "max_error": 0.0
+    },
+    "Module_Face_Expressions": {
+      "loops": 46782,
+      "max_error": 0.0
+    },
+    "Module_Hands_Skin": {
+      "loops": 511488,
+      "max_error": 0.0
+    }
+  },
+  "skin_materials": {
+    "Complexion_0": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 0.75,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "cd6a0ea826d9e7be1b551d600be5e90fb43abda12777abf11fdfa492d6f1b2d6",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skin_3": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 0.8999999761581421,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "af6e95e16ae2784b6465f96d64bf831950904c80f81e91c2020afa1e9a20dd84",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skin_8": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 1.0,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "af6e95e16ae2784b6465f96d64bf831950904c80f81e91c2020afa1e9a20dd84",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green",
+      "hand_albedo_sha256": "fe28a8eefcacd146a173f1530f9e6fa97a373b7b225ad4f4f264285fe47cbc68"
+    }
+  },
+  "scope": "positions, topology, material slots, UV layers, vertex weights, shape keys and armature rest matrices"
+}

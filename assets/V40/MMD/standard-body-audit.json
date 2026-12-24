@@ -1,0 +1,15 @@
+{
+  "source_vertices": 66213,
+  "added_vertices": 34423,
+  "added_triangles": 66848,
+  "original_vertex_errors": 0,
+  "original_face_errors": 0,
+  "changed_sections": [],
+  "body_face_errors": 0,
+  "max_position_component_error": 0.0,
+  "max_normal_component_error": 0.0,
+  "max_uv_component_error": 2.9802322387695312e-08,
+  "max_weight_error": 2.9797963319033727e-08,
+  "weight_errors": 0,
+  "max_influences": 4
+}

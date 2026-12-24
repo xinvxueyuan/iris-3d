@@ -1,0 +1,1 @@
+V40 body candidate. The independent body is a fitted, inferred surface with four-influence weights and two UV layers. Rest-pose clothing intersections remain. Neck and wrist boundaries overlap the existing skin modules. Review before production use.

@@ -18,6 +18,8 @@ parser.add_argument('--cloth-weave-uv', action='store_true',
                     help='Verify and exclude the added UV_Cloth_Weave layer')
 parser.add_argument('--skin-micro-uv', action='store_true',
                     help='Verify and exclude the added UV_Skin_Micro layer')
+parser.add_argument('--allow-body-module', action='store_true',
+                    help='Allow the separately audited Module_Body_Anatomy addition')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.is_file() for p in (args.baseline, args.candidate)):
     raise SystemExit('Missing input')
@@ -52,7 +54,7 @@ def fingerprint(check_fiber=False):
         digest.update(json.dumps([m.name if m else None for m in mesh.materials]).encode())
         for layer in mesh.uv_layers:
             if args.skin_micro_uv and layer.name == 'UV_Skin_Micro':
-                if check_fiber:
+                if check_fiber and not (args.allow_body_module and obj.name == 'Module_Body_Anatomy'):
                     original = np.empty(len(mesh.loops) * 2, np.float32); actual = np.empty_like(original)
                     mesh.uv_layers['UVMap'].data.foreach_get('uv', original); layer.data.foreach_get('uv', actual)
                     mats = np.empty(len(mesh.polygons), np.int32); sizes = np.empty_like(mats)
@@ -183,7 +185,10 @@ if args.skin_micro_uv:
             not v['normal_sha256'] or not v['roughness_sha256'] or
             v['color_spaces'] != ['Non-Color', 'Non-Color'] or v['roughness_channel'] != 'Green'):
             raise SystemExit('Skin material configuration differs')
-different = sorted(k for k in baseline.keys() | candidate.keys() if baseline.get(k) != candidate.get(k))
+if args.allow_body_module and ('Module_Body_Anatomy' in baseline or 'Module_Body_Anatomy' not in candidate):
+    raise SystemExit('Expected a newly added body module')
+different = sorted(k for k in baseline.keys() | candidate.keys() if baseline.get(k) != candidate.get(k)
+                   and not (args.allow_body_module and k == 'Module_Body_Anatomy'))
 print('CORE_SURFACE_PARITY', json.dumps({'objects_compared': len(baseline), 'different': different,
       'hair_fiber_uv': uv_checks, 'hair_materials': material_check, 'cloth_weave_uv': cloth_checks,
       'cloth_materials': cloth_materials, 'skin_micro_uv': skin_checks, 'skin_materials': skin_materials,

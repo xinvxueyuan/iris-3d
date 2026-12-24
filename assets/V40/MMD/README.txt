@@ -1,0 +1,1 @@
+The standard and physics PMX files contain the complete model. The body, outfit and accessories modules use the same skeleton and can be loaded together with the same VMD. Separate modules are standard models without rigid-body simulation. Use the complete physics model for the supplied hair and skirt physics. Native MMD playback has not been verified.

@@ -68,7 +68,7 @@ def material_name(mat):
 names=[material_name(m) for m in mesh.data.materials]
 hair_slots={i for i,n in enumerate(names) if n in ('Hair_4','Hair_7')}
 target_names={'Complexion_0','Skin_3','Skin_8','Blouse_3','Sleeves_5','Sleeves_3',
-              'Skirt_6','Skirt_3','Belt_3','Lining_3','Tights_3'}
+              'Skirt_6','Skirt_3','Belt_3','Lining_3','Tights_3','Iris_Body_Skin'}
 target_slots={i for i,n in enumerate(names) if n in target_names}
 if not hair_slots or not target_slots:
     raise SystemExit(f'Could not identify hair or target materials: {names}')

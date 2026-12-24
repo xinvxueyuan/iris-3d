@@ -1,0 +1,1 @@
+Iris V40 independent body candidate for Core and MMD. The body is inferred from the rig and clothing. Review fit and extreme poses before production use. V39 remains available as the previous MMD baseline.

@@ -1,6 +1,18 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V39，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V40 提供独立身体候选，V39 和 V38 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V40 独立身体候选
+
+- [Core Blender 工程](assets/V40/Core/Iris-Body-Candidate-V40.blend) · [Core GLB](assets/V40/Core/Iris-Body-Candidate-V40.glb)
+- [Check 动作](assets/V40/Core/motion/Iris-Check.glb) · [Reach 动作](assets/V40/Core/motion/Iris-Reach.glb)
+- [MMD 完整标准版](assets/V40/MMD/standard/Iris-V40.pmx) · [MMD 完整物理版](assets/V40/MMD/physics/Iris-V40.pmx)
+- MMD 分体标准版包括[人物主体](assets/V40/MMD/modules/body/Iris-body-V40.pmx)、[衣物](assets/V40/MMD/modules/outfit/Iris-outfit-V40.pmx)和[配饰与头发](assets/V40/MMD/modules/accessories/Iris-accessories-V40.pmx)。各模块保留同一骨架，可分别加载相同 VMD。
+- [身体预览](assets/V40/Core/preview/body-quarter.png) · [穿衣预览](assets/V40/Core/preview/dressed-quarter.png) · [屈膝预览](assets/V40/Core/preview/crouch.png) · [V40 SHA-256](assets/V40/SHA256SUMS)
+
+Core 的 `Module_Body_Anatomy` 独立于衣物和配饰模块。新增身体含 33,426 顶点、33,424 个四边面、两套 UV 和最多四个骨骼影响。MMD 完整版与分体版使用同一身体几何和权重，面部沿用 V39 展开。分体版无刚体模拟，发丝和裙摆物理请使用完整物理版。
+
+身体形态根据现有骨架与服装推定。UV 各向异性 p95 约 1.24，静态及两份动作 GLB 均为 0 错误、0 警告。较宽的权重过渡改善了中等幅度动作的局部拉伸，极端屈膝时压缩区域仍较大。衣物表面交叉仍存在，颈部和手腕与原皮肤模块采用重叠连接。请结合[贴合报告](assets/V40/Core/rest-fit-report.json)和[动作审计](assets/V40/Core/joint-strain-stress.json)评估搭配与动作。原生 MMD 回放尚未验证。
 
 ## V39 资产
 

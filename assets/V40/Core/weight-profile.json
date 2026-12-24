@@ -1,0 +1,11 @@
+{
+  "vertices": 33426,
+  "max_influences": 4,
+  "max_sum_error": 1.1920928955078125e-07,
+  "discarded_weight_p95_p99_max": [
+    0.0,
+    0.0,
+    0.00010284404084974236
+  ],
+  "method": "Wider smooth joint transitions with four-influence pruning"
+}

@@ -1,0 +1,26 @@
+{
+  "vertices": 33426,
+  "polygons": 33424,
+  "triangles": 66848,
+  "quad_fraction": 1.0,
+  "uv_degenerate": 0,
+  "uv_anisotropy_p50_p95_p99": [
+    1.009455239036905,
+    1.0478302863149223,
+    1.0922027384563533
+  ],
+  "max_weight_sum_error": 1.1920928955078125e-07,
+  "bounds_m": [
+    [
+      -0.4993491470813751,
+      -0.13965120911598206,
+      0.009651483967900276
+    ],
+    [
+      0.4993491470813751,
+      0.06676840782165527,
+      1.3598116636276245
+    ]
+  ],
+  "limitations": "Inferred anatomical surface. Fit and deformation require review."
+}

@@ -1,0 +1,431 @@
+{
+  "source": "Iris-Production-V40.blend",
+  "method": "Area-weighted triangle singular values after isolated joint rotations",
+  "limitations": "Synthetic single-axis poses measure surface strain. They do not measure self-collision or anatomical correctness.",
+  "scenarios": {
+    "UpperArm.L": {
+      "degrees": 120,
+      "radius_m": 0.13,
+      "objects": {
+        "Module_Body_Skin": {
+          "triangles": 23451,
+          "rest_area_m2": 0.013585478069876259,
+          "max_vertex_displacement_m": 0.0,
+          "min_stretch_p01_p05_p50": [
+            0.9999999999999994,
+            0.9999999999999996,
+            0.9999999999999999
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000000000000002,
+            1.0000000000000004,
+            1.0000000000000007
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 4879,
+          "rest_area_m2": 0.06579416691633722,
+          "max_vertex_displacement_m": 0.23333572198513652,
+          "min_stretch_p01_p05_p50": [
+            0.20392684921353776,
+            0.48618865064753636,
+            0.9588263457847694
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.082435978122848,
+            1.842734345381612,
+            2.1444686328047493
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.05979129283308201,
+          "area_fraction_max_stretch_above_1_5": 0.14648869509601067
+        }
+      }
+    },
+    "LowerArm.L": {
+      "degrees": 125,
+      "radius_m": 0.095,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 2952,
+          "rest_area_m2": 0.029210980530443003,
+          "max_vertex_displacement_m": 0.16953443405888216,
+          "min_stretch_p01_p05_p50": [
+            0.21183437282851983,
+            0.39250892743844407,
+            0.890111823855837
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1534195261044082,
+            1.3773904000198893,
+            1.4066442639848498
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.10130116831003755,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "Hand.L": {
+      "degrees": 65,
+      "radius_m": 0.055,
+      "objects": {
+        "Module_Hands_Skin": {
+          "triangles": 32316,
+          "rest_area_m2": 0.008659448926031536,
+          "max_vertex_displacement_m": 0.05975597832462021,
+          "min_stretch_p01_p05_p50": [
+            0.2111440058182216,
+            0.5235153086396033,
+            0.9999154047028431
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000935019036699,
+            1.6791366408667288,
+            2.3589713998927477
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.04721561058776551,
+          "area_fraction_max_stretch_above_1_5": 0.08371176750068078
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 825,
+          "rest_area_m2": 0.005766362487044798,
+          "max_vertex_displacement_m": 0.009569350010583805,
+          "min_stretch_p01_p05_p50": [
+            0.7715365622387874,
+            0.8061816492496295,
+            0.8965051293633226
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1228579396203286,
+            1.2907119942136034,
+            1.317744851486017
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "UpperLeg.L": {
+      "degrees": 95,
+      "radius_m": 0.15,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 6621,
+          "rest_area_m2": 0.11215608051910544,
+          "max_vertex_displacement_m": 0.2302588972801825,
+          "min_stretch_p01_p05_p50": [
+            0.15616304851966042,
+            0.41816345458854315,
+            0.9828066619029987
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.041901956374992,
+            1.649957741589722,
+            1.8082297850112645
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0742747030616091,
+          "area_fraction_max_stretch_above_1_5": 0.09919362952360918
+        }
+      }
+    },
+    "LowerLeg.L": {
+      "degrees": 125,
+      "radius_m": 0.12,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 5245,
+          "rest_area_m2": 0.05654151301779987,
+          "max_vertex_displacement_m": 0.22249644367651733,
+          "min_stretch_p01_p05_p50": [
+            0.17708362518502418,
+            0.3712111577285072,
+            0.906454005813671
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1377041197222701,
+            1.3665408952699096,
+            1.419287714692976
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.10418240644117455,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "Foot.L": {
+      "degrees": 40,
+      "radius_m": 0.075,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 2903,
+          "rest_area_m2": 0.01793530941129097,
+          "max_vertex_displacement_m": 0.05147976329693832,
+          "min_stretch_p01_p05_p50": [
+            0.7275559559525621,
+            0.7772782317734097,
+            0.9396014172995244
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0295367876960935,
+            1.097709341001528,
+            1.1173951137354026
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "UpperArm.R": {
+      "degrees": 120,
+      "radius_m": 0.13,
+      "objects": {
+        "Module_Body_Skin": {
+          "triangles": 23440,
+          "rest_area_m2": 0.013594721701574698,
+          "max_vertex_displacement_m": 0.0,
+          "min_stretch_p01_p05_p50": [
+            0.9999999999999994,
+            0.9999999999999996,
+            0.9999999999999999
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000000000000002,
+            1.0000000000000004,
+            1.0000000000000004
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 4879,
+          "rest_area_m2": 0.06581450502363254,
+          "max_vertex_displacement_m": 0.23333572198513652,
+          "min_stretch_p01_p05_p50": [
+            0.2066149786523378,
+            0.4807799638251502,
+            0.9591114269035836
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0799758834349762,
+            1.841131699481651,
+            2.1504076640698715
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.059054491340287986,
+          "area_fraction_max_stretch_above_1_5": 0.1460456936378003
+        }
+      }
+    },
+    "LowerArm.R": {
+      "degrees": 125,
+      "radius_m": 0.095,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 2952,
+          "rest_area_m2": 0.02921097903914978,
+          "max_vertex_displacement_m": 0.16953427568103321,
+          "min_stretch_p01_p05_p50": [
+            0.2118315437011798,
+            0.39251506248696155,
+            0.8901342231531749
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1534099031438327,
+            1.3773979777000382,
+            1.406641060154585
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.10130115247910937,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "Hand.R": {
+      "degrees": 65,
+      "radius_m": 0.055,
+      "objects": {
+        "Module_Hands_Skin": {
+          "triangles": 32316,
+          "rest_area_m2": 0.008659448432252637,
+          "max_vertex_displacement_m": 0.05975591173287806,
+          "min_stretch_p01_p05_p50": [
+            0.2115064374672873,
+            0.5235212688286472,
+            0.9999150043316347
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000933334096906,
+            1.6793107660362225,
+            2.3587323172545984
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.047215525119526015,
+          "area_fraction_max_stretch_above_1_5": 0.08371195894007323
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 825,
+          "rest_area_m2": 0.005766316979449878,
+          "max_vertex_displacement_m": 0.009569350010583805,
+          "min_stretch_p01_p05_p50": [
+            0.7718726630652385,
+            0.8062078270588394,
+            0.8964776532746073
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1229840475874961,
+            1.290743666604187,
+            1.3176767279603894
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "UpperLeg.R": {
+      "degrees": 95,
+      "radius_m": 0.15,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 6620,
+          "rest_area_m2": 0.1121405591336771,
+          "max_vertex_displacement_m": 0.2302589005172532,
+          "min_stretch_p01_p05_p50": [
+            0.15465895448149627,
+            0.4156963081202405,
+            0.9830833297268063
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0415419529894328,
+            1.6559818372045725,
+            1.810697852339564
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0756544885675963,
+          "area_fraction_max_stretch_above_1_5": 0.10017129495267
+        }
+      }
+    },
+    "LowerLeg.R": {
+      "degrees": 125,
+      "radius_m": 0.12,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 5247,
+          "rest_area_m2": 0.05655788093229687,
+          "max_vertex_displacement_m": 0.22249644367651733,
+          "min_stretch_p01_p05_p50": [
+            0.17713263748580388,
+            0.3711770948945665,
+            0.9067154282975333
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.1375200623784483,
+            1.3661993646022823,
+            1.4192705754409196
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.10464887374943739,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "Foot.R": {
+      "degrees": 40,
+      "radius_m": 0.075,
+      "objects": {
+        "Module_Body_Anatomy": {
+          "triangles": 2903,
+          "rest_area_m2": 0.017935303357962666,
+          "max_vertex_displacement_m": 0.051479768403424546,
+          "min_stretch_p01_p05_p50": [
+            0.7275131092848646,
+            0.7769447405443483,
+            0.939148445187644
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0297933818164016,
+            1.0976867240995254,
+            1.116992750881231
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    },
+    "Neck": {
+      "degrees": 45,
+      "radius_m": 0.09,
+      "objects": {
+        "Module_Body_Skin": {
+          "triangles": 53760,
+          "rest_area_m2": 0.02955182652121659,
+          "max_vertex_displacement_m": 0.06131541762979158,
+          "min_stretch_p01_p05_p50": [
+            0.9999928891469413,
+            0.9999954475320998,
+            0.9999990414031482
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000009134392034,
+            1.0000044144976148,
+            1.0000069891713237
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 3747,
+          "rest_area_m2": 0.0295046793239263,
+          "max_vertex_displacement_m": 0.03004929015918154,
+          "min_stretch_p01_p05_p50": [
+            0.5481547148281829,
+            0.6166558470319196,
+            0.7945102706213555
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.2183464105257178,
+            1.5004449685251002,
+            1.5485598471423156
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0019502641267853094,
+          "area_fraction_max_stretch_above_1_5": 0.05132655788844033
+        }
+      }
+    },
+    "Chest": {
+      "degrees": 40,
+      "radius_m": 0.16,
+      "objects": {
+        "Module_Body_Skin": {
+          "triangles": 12118,
+          "rest_area_m2": 0.013071761853354758,
+          "max_vertex_displacement_m": 0.05480015677932337,
+          "min_stretch_p01_p05_p50": [
+            0.9999943800551033,
+            0.9999963007703445,
+            0.9999991513589558
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.0000008658726227,
+            1.000003719907449,
+            1.0000056126398695
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        },
+        "Module_Body_Anatomy": {
+          "triangles": 9055,
+          "rest_area_m2": 0.14585895034777446,
+          "max_vertex_displacement_m": 0.10905396693344852,
+          "min_stretch_p01_p05_p50": [
+            0.6656540943757351,
+            0.7630217177728094,
+            0.9510934434786865
+          ],
+          "max_stretch_p50_p95_p99": [
+            1.048112906279271,
+            1.2524272583172245,
+            1.3479341647832543
+          ],
+          "area_fraction_min_stretch_below_0_5": 0.0,
+          "area_fraction_max_stretch_above_1_5": 0.0
+        }
+      }
+    }
+  }
+}

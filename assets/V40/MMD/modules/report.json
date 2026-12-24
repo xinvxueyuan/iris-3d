@@ -1,0 +1,17 @@
+{
+  "body": {
+    "vertices": 45655,
+    "triangles": 85666,
+    "materials": 8
+  },
+  "outfit": {
+    "vertices": 30178,
+    "triangles": 37883,
+    "materials": 9
+  },
+  "accessories": {
+    "vertices": 24762,
+    "triangles": 42846,
+    "materials": 6
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "modules": {
+    "body": {
+      "vertices": 45655,
+      "triangles": 85666,
+      "errors": 0
+    },
+    "outfit": {
+      "vertices": 30178,
+      "triangles": 37883,
+      "errors": 0
+    },
+    "accessories": {
+      "vertices": 24762,
+      "triangles": 42846,
+      "errors": 0
+    }
+  },
+  "errors": 0
+}

@@ -1,0 +1,21 @@
+{
+  "clearance_m": 0.005,
+  "sections": 151,
+  "angles": 64,
+  "missing_ray_samples": {
+    "L": 0,
+    "R": 0
+  },
+  "vertices_changed": 1735,
+  "displacement_m_p95_p99_max": [
+    5.118587236018392e-05,
+    0.0019632276556146807,
+    0.0038577127500506723
+  ],
+  "uv_anisotropy_p50_p95_p99": [
+    1.110077219402442,
+    1.242674797739068,
+    1.4004829616350603
+  ],
+  "limitations": "Rest-pose cross sections approximate clearance; inspect posed and rest intersections."
+}

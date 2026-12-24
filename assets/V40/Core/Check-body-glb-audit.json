@@ -1,0 +1,34 @@
+{
+  "vertices": 34423,
+  "max_weight_sum_error": 1.7881393432617188e-07,
+  "rest_max_component_error_m": 2.149964350994793e-07,
+  "animations": [
+    [
+      {
+        "time": 0.0,
+        "displacement_p95_m": 4.497752499531157e-07,
+        "displacement_max_m": 4.705585138926419e-07
+      },
+      {
+        "time": 1.100000023841858,
+        "displacement_p95_m": 0.2061509726799747,
+        "displacement_max_m": 0.4981959330101262
+      },
+      {
+        "time": 2.200000047683716,
+        "displacement_p95_m": 0.17647456482862095,
+        "displacement_max_m": 0.4326570463849385
+      },
+      {
+        "time": 3.299999952316284,
+        "displacement_p95_m": 0.10007220832232931,
+        "displacement_max_m": 0.24764562291407896
+      },
+      {
+        "time": 4.400000095367432,
+        "displacement_p95_m": 4.497752499531157e-07,
+        "displacement_max_m": 4.705585138926419e-07
+      }
+    ]
+  ]
+}
