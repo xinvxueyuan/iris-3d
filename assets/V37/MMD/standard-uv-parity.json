@@ -1,0 +1,98 @@
+{
+  "source_vertices": 55677,
+  "candidate_vertices": 65300,
+  "vertex_attribute_errors": 0,
+  "face_errors": 0,
+  "face_count_equal": true,
+  "sections_equal": {
+    "bones": true,
+    "display": true,
+    "rigids": true,
+    "joints": true
+  },
+  "material_field_errors": 0,
+  "material_count_equal": true,
+  "non_target_uv_errors": 0,
+  "morph_errors": 0,
+  "morph_count_equal": true,
+  "materials": {
+    "Blouse_3": {
+      "triangles": 4714,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 4714,
+      "anisotropy_p50_p95_p99": [
+        1.1848978293211243,
+        1.5253707666563434,
+        2.037446984152177
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Skirt_6": {
+      "triangles": 5491,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 5491,
+      "anisotropy_p50_p95_p99": [
+        3.656126080369086,
+        7.506164419450959,
+        7.755238497870939
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Skirt_3": {
+      "triangles": 7190,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 7190,
+      "anisotropy_p50_p95_p99": [
+        1.192940416044254,
+        2.5234194298027584,
+        9.573426570126273
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Sleeves_5": {
+      "triangles": 4484,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 4484,
+      "anisotropy_p50_p95_p99": [
+        1.1527106814918278,
+        1.4345818242223838,
+        1.5937260298861078
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Sleeves_3": {
+      "triangles": 5364,
+      "uv_degenerate": 24,
+      "geometry_area_below_1e_12_m2": 24,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 5340,
+      "anisotropy_p50_p95_p99": [
+        1.2948480917255245,
+        3.776476774900135,
+        15.16330703965557
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Lining_3": {
+      "triangles": 100,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 100,
+      "anisotropy_p50_p95_p99": [
+        1.1947097369911277,
+        1.6840709802044038,
+        2.239554439496021
+      ],
+      "uv_outside_unit_square": 0
+    }
+  }
+}

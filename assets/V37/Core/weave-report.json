@@ -1,0 +1,37 @@
+{
+  "size": [
+    1024,
+    1024
+  ],
+  "threads_per_tile": 64,
+  "fabric_statistics": {
+    "twill": {
+      "target_rms_degrees": 3.5,
+      "tilt_degrees_p50_p95_max": [
+        3.033729076385498,
+        5.742336392402649,
+        6.406036853790283
+      ],
+      "roughness_variation_std_before_clip": 0.018
+    },
+    "voile": {
+      "target_rms_degrees": 2.5,
+      "tilt_degrees_p50_p95_max": [
+        2.362979292869568,
+        3.7836968302726746,
+        4.198683738708496
+      ],
+      "roughness_variation_std_before_clip": 0.018
+    }
+  },
+  "method": "Periodic procedural yarn height derivatives; packed roughness in G, metalness in B.",
+  "limitations": "Artistic weave estimates, not measured fabric properties.",
+  "sha256": {
+    "twill-normal.png": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+    "twill-roughness-62.png": "48eece5c838ccc87b16a020c67387110d7eb887272cea5e26e6c520fde97a4f9",
+    "twill-roughness-66.png": "4b7fb052cf18dd5b47febe5397a145c88ed15761a44ffa51096213b76e5293b7",
+    "voile-normal.png": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+    "voile-roughness-58.png": "0b428591f4f544bc5c0a144ae3d92d0c7a5304530b604811a634922355ce59e3",
+    "voile-roughness-62.png": "f3fbf8c2a5a1e4b046e4c257c304d0476ecc3df43b03850213d1405a267adc15"
+  }
+}

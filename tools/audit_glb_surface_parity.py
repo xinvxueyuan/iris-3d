@@ -11,7 +11,11 @@ parser = argparse.ArgumentParser()
 for name in ('baseline', 'candidate'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--hair-fiber-uv', action='store_true')
+parser.add_argument('--cloth-weave-uv', action='store_true')
 args = parser.parse_args()
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
+from cloth_materials import CLOTH
 if not all(p.is_file() for p in (args.baseline, args.candidate)):
     raise SystemExit('Missing input')
 
@@ -63,6 +67,7 @@ def compare(a, b):
     if len(ma) != len(mb):
         raise ValueError('Mesh counts differ')
     corners = 0; maximum = {}; failures = {}; fiber_primitives = 0; fiber_error = 0.
+    cloth_primitives = 0; cloth_error = 0.
     for mesh_a, mesh_b in zip(ma, mb):
         if len(mesh_a['primitives']) != len(mesh_b['primitives']):
             raise ValueError('Primitive counts differ')
@@ -84,6 +89,14 @@ def compare(a, b):
                 if b.data['materials'][pb['material']]['normalTexture'].get('texCoord') != 3:
                     raise ValueError('Hair normal does not use UV3')
                 fiber_primitives += 1
+            material_name = b.data['materials'][pb['material']]['name']
+            cloth = args.cloth_weave_uv and material_name in CLOTH
+            if cloth:
+                material = b.data['materials'][pb['material']]
+                if material['normalTexture'].get('texCoord') != 2 or \
+                   material['pbrMetallicRoughness']['metallicRoughnessTexture'].get('texCoord') != 2:
+                    raise ValueError('Cloth maps do not use UV2')
+                cloth_primitives += 1
             for start in range(0, ca, 100000):
                 ia = a.indices(pa, start, start + 100000)
                 ib = b.indices(pb, start, start + 100000)
@@ -93,6 +106,11 @@ def compare(a, b):
                     scaled = b.values(pb['attributes']['TEXCOORD_3'], ib)
                     fiber_error = max(fiber_error, float(np.max(abs(
                         scaled - original * np.array([64, 16], np.float32)), initial=0)))
+                if cloth:
+                    original = b.values(pb['attributes']['TEXCOORD_0'], ib)
+                    scaled = b.values(pb['attributes']['TEXCOORD_2'], ib)
+                    cloth_error = max(cloth_error, float(np.max(abs(
+                        scaled - original * np.array(CLOTH[material_name][2:], np.float32)), initial=0)))
                 for label, xa, xb in attrs:
                     va, vb = a.values(xa, ia), b.values(xb, ib)
                     if va.shape != vb.shape:
@@ -103,7 +121,8 @@ def compare(a, b):
                         failures[label] = failures.get(label, 0) + 1
     return {'triangle_corners': corners, 'maximum_component_difference': maximum,
             'mismatched_chunks': failures, 'tolerance': 1e-6,
-            'hair_fiber_primitives': fiber_primitives, 'hair_fiber_uv_max_error': fiber_error}
+            'hair_fiber_primitives': fiber_primitives, 'hair_fiber_uv_max_error': fiber_error,
+            'cloth_primitives': cloth_primitives, 'cloth_uv_max_error': cloth_error}
 
 with args.baseline.open('rb') as fa, args.candidate.open('rb') as fb:
     with mmap.mmap(fa.fileno(), 0, access=mmap.ACCESS_READ) as am, \
@@ -111,5 +130,6 @@ with args.baseline.open('rb') as fa, args.candidate.open('rb') as fb:
         result = compare(Glb(am), Glb(bm))
 print('GLB_SURFACE_PARITY', json.dumps(result))
 if result['mismatched_chunks'] or (args.hair_fiber_uv and
-        (result['hair_fiber_primitives'] != 2 or result['hair_fiber_uv_max_error'] > 1e-6)):
+        (result['hair_fiber_primitives'] != 2 or result['hair_fiber_uv_max_error'] > 1e-6)) or (
+        args.cloth_weave_uv and (result['cloth_primitives'] != len(CLOTH) or result['cloth_uv_max_error'] > 1e-6)):
     raise SystemExit(1)

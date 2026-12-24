@@ -1,6 +1,20 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V36，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V37，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V37 资产
+
+- [Blender 工程](assets/V37/Core/Iris-Production-V37.blend) · [通用 GLB](assets/V37/Core/Iris-Production-V37.glb)
+- [Check 动作](assets/V37/Core/motion/Iris-Check.glb) · [Reach 动作](assets/V37/Core/motion/Iris-Reach.glb)
+- [MMD 标准版](assets/V37/MMD/standard/Iris-V37.pmx) · [MMD 物理版](assets/V37/MMD/physics/Iris-V37.pmx)
+- [Core 上衣近景](assets/V37/Core/preview/candidate-blouse.png) · [Core 裙摆近景](assets/V37/Core/preview/candidate-skirt.png) · [MMD 裙摆对照](assets/V37/MMD/preview/candidate-skirt.png)
+- [Core 材质审计](assets/V37/Core/pbr-audit.json) · [MMD UV 核对](assets/V37/MMD/physics-uv-parity.json) · [V37 SHA-256](assets/V37/SHA256SUMS)
+
+V37 为上衣、袖片、裙片和衬里增加织物法线与空间粗糙度贴图，使用独立的 `UV_Cloth_Weave`。原有几何、UV、蒙皮及表情保留。织纹和粗糙度为程序生成的艺术估计。三份 GLB 均为 0 错误、0 警告。
+
+MMD 衣物 UV 从 Core 表面投射并在接缝处拆分顶点。原来 17,368 个单点 UV 三角形中，17,344 个现有有效 UV，剩余 24 个对应原始接近零面积的袖片三角形。其余衣物 UV 也重新对应 Core 纹理。MMD 使用带轻微织纹的漫反射贴图，预览采用 Blender 简化光照。顶点位置、权重、表情及刚体关节均已核对。
+
+MMD Tools 的 Check / Reach 各 133 帧模拟结果与 V36 逐帧一致。原生 MMD 回放仍未验证。图像对照指标见 [Core](reports/cloth-render-core-v37.json) 和 [MMD](reports/cloth-render-mmd-v37.json)，这些指标描述变化幅度。
 
 ## V36 资产
 

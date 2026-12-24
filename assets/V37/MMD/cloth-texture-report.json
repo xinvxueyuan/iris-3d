@@ -1,0 +1,38 @@
+{
+  "fleece": {
+    "source_size": [
+      2048,
+      2048
+    ],
+    "output_size": [
+      4096,
+      4096
+    ],
+    "yarns_per_uv": 384,
+    "relative_srgb_amplitude": 0.007,
+    "sha256": "227b3b721ce70b411cfe499a93c231e706ccd24305eef0a6cee121af26d8f49f",
+    "mean_rgb_delta": [
+      -0.007686316967010498,
+      -0.0046958327293396,
+      -0.0201990008354187
+    ]
+  },
+  "voile": {
+    "source_size": [
+      4096,
+      2048
+    ],
+    "output_size": [
+      4096,
+      4096
+    ],
+    "yarns_per_uv": 512,
+    "relative_srgb_amplitude": 0.005,
+    "sha256": "b59807db3d749ebe8a786969d5d7355fa0097d3ce3d40aaf2606a49c03ff606f",
+    "mean_rgb_delta": [
+      -0.025717079639434814,
+      -0.012381494045257568,
+      -0.01983058452606201
+    ]
+  }
+}

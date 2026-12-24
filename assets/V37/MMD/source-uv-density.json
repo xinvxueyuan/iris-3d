@@ -1,0 +1,68 @@
+{
+  "coordinate_scale_m_per_pmx_unit": 0.1,
+  "materials": {
+    "Blouse_3": {
+      "triangles": 4714,
+      "valid_triangles": 0,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": null
+    },
+    "Skirt_6": {
+      "triangles": 5491,
+      "valid_triangles": 5491,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": [
+        [
+          0.3650012165272471,
+          0.26618340135786944,
+          1.260214883533837
+        ],
+        [
+          0.6198326776986356,
+          0.32350675881928737,
+          2.141629070656252
+        ],
+        [
+          1.0540075666523372,
+          0.35609763820462814,
+          4.068134431253472
+        ]
+      ]
+    },
+    "Skirt_3": {
+      "triangles": 7190,
+      "valid_triangles": 0,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": null
+    },
+    "Sleeves_5": {
+      "triangles": 4484,
+      "valid_triangles": 4483,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": [
+        [
+          0.16709203066068937,
+          0.4955542978333821,
+          1.589253209106078
+        ],
+        [
+          0.24052770658728662,
+          0.5167232619150088,
+          2.8080667135132322
+        ],
+        [
+          1.0544964420202239,
+          1.3682797892194214,
+          7.667004316130683
+        ]
+      ]
+    },
+    "Sleeves_3": {
+      "triangles": 5364,
+      "valid_triangles": 0,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": null
+    },
+    "Lining_3": {
+      "triangles": 100,
+      "valid_triangles": 0,
+      "meters_per_uv_u_v_and_anisotropy_p10_p50_p90": null
+    }
+  },
+  "limitations": "Per-triangle derivatives over all material faces. Island overlap is not measured."
+}

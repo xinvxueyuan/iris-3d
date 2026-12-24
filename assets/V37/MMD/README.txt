@@ -1,0 +1,1 @@
+Iris V37 MMD. Garment UVs are projected from Core with seam vertex splits. Vertex positions, skinning, morphs and physics are preserved. Diffuse weave is an artistic approximation for PMX. Previews use simplified Blender shading. Native MMD playback remains unverified.

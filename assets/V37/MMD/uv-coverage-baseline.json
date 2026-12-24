@@ -1,0 +1,60 @@
+{
+  "resolution": 1024,
+  "materials": {
+    "Blouse_3": {
+      "triangles": 4714,
+      "nondegenerate_uv": 0,
+      "uv_area_sum": 0.0,
+      "positive_orientation_fraction": null,
+      "covered_texels": 0,
+      "overlap_fraction_of_covered": null,
+      "max_texel_coverage": 0
+    },
+    "Skirt_6": {
+      "triangles": 5491,
+      "nondegenerate_uv": 5491,
+      "uv_area_sum": 1.9793161656157297,
+      "positive_orientation_fraction": 0.49080313239847023,
+      "covered_texels": 1039272,
+      "overlap_fraction_of_covered": 0.997091233093935,
+      "max_texel_coverage": 4
+    },
+    "Skirt_3": {
+      "triangles": 7190,
+      "nondegenerate_uv": 0,
+      "uv_area_sum": 0.0,
+      "positive_orientation_fraction": null,
+      "covered_texels": 0,
+      "overlap_fraction_of_covered": null,
+      "max_texel_coverage": 0
+    },
+    "Sleeves_5": {
+      "triangles": 4484,
+      "nondegenerate_uv": 4483,
+      "uv_area_sum": 2.925898900871206,
+      "positive_orientation_fraction": 0.502119116662949,
+      "covered_texels": 758128,
+      "overlap_fraction_of_covered": 1.0,
+      "max_texel_coverage": 12
+    },
+    "Sleeves_3": {
+      "triangles": 5364,
+      "nondegenerate_uv": 0,
+      "uv_area_sum": 0.0,
+      "positive_orientation_fraction": null,
+      "covered_texels": 0,
+      "overlap_fraction_of_covered": null,
+      "max_texel_coverage": 0
+    },
+    "Lining_3": {
+      "triangles": 100,
+      "nondegenerate_uv": 0,
+      "uv_area_sum": 0.0,
+      "positive_orientation_fraction": null,
+      "covered_texels": 0,
+      "overlap_fraction_of_covered": null,
+      "max_texel_coverage": 0
+    }
+  },
+  "limitations": "Texel-center raster estimate. Shared or mirrored atlas regions may be intentional."
+}

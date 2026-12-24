@@ -14,11 +14,15 @@ for name in ('baseline', 'candidate'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--hair-fiber-uv', action='store_true',
                     help='Verify and exclude the added UV_Hair_Fiber layer')
+parser.add_argument('--cloth-weave-uv', action='store_true',
+                    help='Verify and exclude the added UV_Cloth_Weave layer')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.is_file() for p in (args.baseline, args.candidate)):
     raise SystemExit('Missing input')
 
-uv_checks = {}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pipeline'))
+from cloth_materials import CLOTH
+uv_checks = {}; cloth_checks = {}
 def fingerprint(check_fiber=False):
     result = {}
     for obj in bpy.data.objects:
@@ -44,6 +48,23 @@ def fingerprint(check_fiber=False):
             digest.update(values.tobytes())
         digest.update(json.dumps([m.name if m else None for m in mesh.materials]).encode())
         for layer in mesh.uv_layers:
+            if args.cloth_weave_uv and layer.name == 'UV_Cloth_Weave':
+                if check_fiber:
+                    original = np.empty(len(mesh.loops) * 2, np.float32)
+                    actual = np.empty_like(original)
+                    mesh.uv_layers['UVMap'].data.foreach_get('uv', original)
+                    layer.data.foreach_get('uv', actual)
+                    mats = np.empty(len(mesh.polygons), np.int32); sizes = np.empty_like(mats)
+                    mesh.polygons.foreach_get('material_index', mats); mesh.polygons.foreach_get('loop_total', sizes)
+                    loop_mats = np.repeat(mats, sizes)
+                    scales = np.ones((len(mesh.materials), 2), np.float32)
+                    for i, mat in enumerate(mesh.materials):
+                        if mat and mat.name in CLOTH:
+                            scales[i] = CLOTH[mat.name][2:]
+                    expected = original.reshape(-1, 2) * scales[loop_mats]
+                    error = float(np.max(abs(actual.reshape(-1, 2) - expected), initial=0))
+                    cloth_checks[obj.name] = {'loops': len(mesh.loops), 'max_error': error}
+                continue
             if args.hair_fiber_uv and layer.name == 'UV_Hair_Fiber':
                 if check_fiber:
                     original = np.empty(len(mesh.loops) * 2, np.float32)
@@ -99,9 +120,33 @@ if args.hair_fiber_uv:
            v['uv_map'] != 'UV_Hair_Fiber' or v['normal_uv_map'] != 'UV_Hair_Fiber' or
            abs(v['strength'] - 1) > 1e-6 for v in material_check.values()):
         raise SystemExit('Hair material configuration differs')
+cloth_materials = {}
+if args.cloth_weave_uv:
+    for name in CLOTH:
+        tree = bpy.data.materials[name].node_tree
+        shader = next(n for n in tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        normal = shader.inputs['Normal'].links[0].from_node
+        normal_image = normal.inputs['Color'].links[0].from_node.image
+        rough_split = shader.inputs['Roughness'].links[0].from_node
+        rough_image = rough_split.inputs['Color'].links[0].from_node.image
+        cloth_materials[name] = {
+            'normal_uv': normal.uv_map, 'normal_scale': normal.inputs['Strength'].default_value,
+            'normal_sha256': hashlib.sha256(normal_image.packed_file.data).hexdigest()
+                if normal_image.packed_file else None,
+            'roughness_sha256': hashlib.sha256(rough_image.packed_file.data).hexdigest()
+                if rough_image.packed_file else None,
+            'color_spaces': [normal_image.colorspace_settings.name, rough_image.colorspace_settings.name],
+            'roughness_channel': shader.inputs['Roughness'].links[0].from_socket.name}
+    if any(v['normal_uv'] != 'UV_Cloth_Weave' or abs(v['normal_scale'] - 1) > 1e-6 or
+           not v['normal_sha256'] or not v['roughness_sha256'] or
+           v['color_spaces'] != ['Non-Color', 'Non-Color'] or v['roughness_channel'] != 'Green'
+           for v in cloth_materials.values()):
+        raise SystemExit('Cloth material configuration differs')
 different = sorted(k for k in baseline.keys() | candidate.keys() if baseline.get(k) != candidate.get(k))
 print('CORE_SURFACE_PARITY', json.dumps({'objects_compared': len(baseline), 'different': different,
-      'hair_fiber_uv': uv_checks, 'hair_materials': material_check,
+      'hair_fiber_uv': uv_checks, 'hair_materials': material_check, 'cloth_weave_uv': cloth_checks,
+      'cloth_materials': cloth_materials,
       'scope': 'positions, topology, material slots, UV layers, vertex weights, shape keys and armature rest matrices'}))
-if different or (args.hair_fiber_uv and (not uv_checks or any(x['max_error'] > 1e-6 for x in uv_checks.values()))):
+if different or (args.hair_fiber_uv and (not uv_checks or any(x['max_error'] > 1e-6 for x in uv_checks.values()))) \
+        or (args.cloth_weave_uv and (not cloth_checks or any(x['max_error'] > 1e-6 for x in cloth_checks.values()))):
     raise SystemExit(1)

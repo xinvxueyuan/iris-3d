@@ -1,0 +1,101 @@
+{
+  "objects_compared": 19,
+  "different": [],
+  "hair_fiber_uv": {},
+  "hair_materials": {},
+  "cloth_weave_uv": {
+    "Module_Hoodie_Blouse": {
+      "loops": 226272,
+      "max_error": 0.0
+    },
+    "Module_Lining_Lining": {
+      "loops": 4800,
+      "max_error": 0.0
+    },
+    "Module_Ruffle_Skirt": {
+      "loops": 345120,
+      "max_error": 0.0
+    },
+    "Module_Skirt_Skirt": {
+      "loops": 263568,
+      "max_error": 0.0
+    },
+    "Module_Sleeves_Sleeves": {
+      "loops": 215232,
+      "max_error": 0.0
+    },
+    "Module_Sleeves_Sleeves.001": {
+      "loops": 257472,
+      "max_error": 0.0
+    }
+  },
+  "cloth_materials": {
+    "Blouse_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "48eece5c838ccc87b16a020c67387110d7eb887272cea5e26e6c520fde97a4f9",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Sleeves_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "4b7fb052cf18dd5b47febe5397a145c88ed15761a44ffa51096213b76e5293b7",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Sleeves_5": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "41b2c1a47585f198ec9f6dbdc0cf251deb715261814dd93b1e06cf4f7314f2e5",
+      "roughness_sha256": "4b7fb052cf18dd5b47febe5397a145c88ed15761a44ffa51096213b76e5293b7",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skirt_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "0b428591f4f544bc5c0a144ae3d92d0c7a5304530b604811a634922355ce59e3",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skirt_6": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "0b428591f4f544bc5c0a144ae3d92d0c7a5304530b604811a634922355ce59e3",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Lining_3": {
+      "normal_uv": "UV_Cloth_Weave",
+      "normal_scale": 1.0,
+      "normal_sha256": "d2230901b21505e55a1d286ad9cab8703e1529efae92d65479e901197ba949ce",
+      "roughness_sha256": "f3fbf8c2a5a1e4b046e4c257c304d0476ecc3df43b03850213d1405a267adc15",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    }
+  },
+  "scope": "positions, topology, material slots, UV layers, vertex weights, shape keys and armature rest matrices"
+}
