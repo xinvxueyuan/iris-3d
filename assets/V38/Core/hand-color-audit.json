@@ -1,0 +1,32 @@
+{
+  "samples": 287,
+  "regions": {
+    "palm": {
+      "samples": 179,
+      "red_green_p50_p95_before": [
+        42.0,
+        72.0
+      ],
+      "red_green_p50_p95_after": [
+        40.0,
+        44.0
+      ],
+      "rgb_mae": 5.292364990689013
+    },
+    "fingers": {
+      "samples": 108,
+      "red_green_p50_p95_before": [
+        39.5,
+        47.64999999999999
+      ],
+      "red_green_p50_p95_after": [
+        39.5,
+        47.64999999999999
+      ],
+      "rgb_mae": 0.0
+    }
+  },
+  "dark_candidate_pixels": 0,
+  "limitations": "One camera view and nearest texel sampling. UV overlaps can affect other views.",
+  "candidate_sha256": "fe28a8eefcacd146a173f1530f9e6fa97a373b7b225ad4f4f264285fe47cbc68"
+}

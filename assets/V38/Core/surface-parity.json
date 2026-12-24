@@ -1,0 +1,59 @@
+{
+  "objects_compared": 19,
+  "different": [],
+  "hair_fiber_uv": {},
+  "hair_materials": {},
+  "cloth_weave_uv": {},
+  "cloth_materials": {},
+  "skin_micro_uv": {
+    "Module_Body_Skin": {
+      "loops": 107520,
+      "max_error": 0.0
+    },
+    "Module_Face_Expressions": {
+      "loops": 46782,
+      "max_error": 0.0
+    },
+    "Module_Hands_Skin": {
+      "loops": 511488,
+      "max_error": 0.0
+    }
+  },
+  "skin_materials": {
+    "Complexion_0": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 0.75,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "cd6a0ea826d9e7be1b551d600be5e90fb43abda12777abf11fdfa492d6f1b2d6",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skin_3": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 0.8999999761581421,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "af6e95e16ae2784b6465f96d64bf831950904c80f81e91c2020afa1e9a20dd84",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green"
+    },
+    "Skin_8": {
+      "normal_uv": "UV_Skin_Micro",
+      "normal_scale": 1.0,
+      "normal_sha256": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+      "roughness_sha256": "af6e95e16ae2784b6465f96d64bf831950904c80f81e91c2020afa1e9a20dd84",
+      "color_spaces": [
+        "Non-Color",
+        "Non-Color"
+      ],
+      "roughness_channel": "Green",
+      "hand_albedo_sha256": "fe28a8eefcacd146a173f1530f9e6fa97a373b7b225ad4f4f264285fe47cbc68"
+    }
+  },
+  "scope": "positions, topology, material slots, UV layers, vertex weights, shape keys and armature rest matrices"
+}

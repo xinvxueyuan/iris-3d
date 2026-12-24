@@ -10,6 +10,7 @@ parser = argparse.ArgumentParser()
 for name in ('model', 'mmd-tools', 'deps', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.exists() for p in (args.model, args.mmd_tools / '__init__.py', args.deps)) or args.output.exists():
     raise SystemExit('Missing input or output already exists')
@@ -22,7 +23,9 @@ bpy.ops.preferences.addon_enable(module='mmd_tools')
 bpy.ops.mmd_tools.import_model(filepath=str(args.model.resolve()), scale=.1,
     types={'MESH', 'ARMATURE'}, clean_model=False, remove_doubles=False, rename_bones=False)
 scene = bpy.context.scene
-names = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+names = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+         if args.region == 'cloth' else {'Complexion_0', 'Skin_3', 'Skin_8'})
+texture_terms = ('fleece', 'voile') if args.region == 'cloth' else ('face', 'hands', 'skin-')
 for obj in scene.objects:
     if obj.type == 'ARMATURE':
         obj.data.pose_position = 'REST'
@@ -31,7 +34,7 @@ for mat in bpy.data.materials:
     image = None
     if name in names:
         image = next((n.image for n in mat.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image
-                      and ('fleece' in n.image.name.lower() or 'voile' in n.image.name.lower())), None)
+                      and any(term in n.image.name.lower() for term in texture_terms)), None)
         if image is None:
             raise SystemExit(f'Missing color texture for {name}')
     mat.use_nodes = True; tree = mat.node_tree; tree.nodes.clear()
@@ -64,10 +67,16 @@ for name, energy, sx, sy in [('Key', 5, .22, .85), ('Rim', 3, .16, .65), ('Fill'
     light.size = sx; light.size_y = sy; light.energy = energy
     obj = bpy.data.objects.new(name, light); scene.collection.objects.link(obj); lights.append(obj)
 args.output.mkdir(parents=True)
-for name, target, offset, scale in [
+views = [
         ('blouse', (0, -.06, 1.16), (1, -2, .3), .30),
         ('skirt', (0, .08, .85), (1, 2, .3), .42),
-        ('wide', (0, 0, 1.), (1, -2, .3), 1.15)]:
+        ('wide', (0, 0, 1.), (1, -2, .3), 1.15)]
+if args.region == 'skin':
+    views = [('face', (0, -.085, 1.48), (.3, -2, .2), .23),
+             ('neck', (0, -.05, 1.36), (.6, -2, .3), .17),
+             ('hand', (.48, 0, 1.), (.6, -2, .3), .18),
+             ('wide', (0, -.03, 1.32), (.6, -2, .3), .65)]
+for name, target, offset, scale in views:
     target = Vector(target); offset = Vector(offset).normalized()
     cam.location = target + offset * 2
     cam.rotation_euler = (-offset).to_track_quat('-Z', 'Y').to_euler(); data.ortho_scale = scale

@@ -1,0 +1,46 @@
+{
+  "method": "Aligned RGB MAE and 7x7 box-window luminance SSIM in sRGB",
+  "limitations": "Image similarity measures change, not aesthetic quality. Render noise affects scores.",
+  "views": {
+    "face": {
+      "size": [
+        768,
+        768
+      ],
+      "rgb_mae_8bit": 0.051155938042534724,
+      "luminance_ssim": 0.9995279900513309,
+      "luminance_highpass_rms_baseline": 0.02000759688488835,
+      "luminance_highpass_rms_candidate": 0.020010856959756015
+    },
+    "neck": {
+      "size": [
+        768,
+        768
+      ],
+      "rgb_mae_8bit": 0.02677013255931713,
+      "luminance_ssim": 0.9997952726856266,
+      "luminance_highpass_rms_baseline": 0.022629040688169115,
+      "luminance_highpass_rms_candidate": 0.022631000669436397
+    },
+    "hand": {
+      "size": [
+        768,
+        768
+      ],
+      "rgb_mae_8bit": 0.4350478560836227,
+      "luminance_ssim": 0.9982210927403862,
+      "luminance_highpass_rms_baseline": 0.013927958360669913,
+      "luminance_highpass_rms_candidate": 0.013964100653633623
+    },
+    "wide": {
+      "size": [
+        768,
+        768
+      ],
+      "rgb_mae_8bit": 0.008935998987268517,
+      "luminance_ssim": 0.9999318350891448,
+      "luminance_highpass_rms_baseline": 0.015202206676520605,
+      "luminance_highpass_rms_candidate": 0.015202551296947323
+    }
+  }
+}

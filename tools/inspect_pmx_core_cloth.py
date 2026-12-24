@@ -16,6 +16,7 @@ parser = argparse.ArgumentParser()
 for name in ('core', 'pmx', 'parser', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--samples-output', type=Path)
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
 parser.add_argument('--execute', action='store_true')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.is_file() for p in (args.core, args.pmx, args.parser)) or args.output.exists():
@@ -26,7 +27,8 @@ spec = importlib.util.spec_from_file_location('pmx', str(args.parser.resolve()))
 pmx = importlib.util.module_from_spec(spec); spec.loader.exec_module(pmx)
 model = pmx.load(str(args.pmx.resolve()))
 bpy.ops.wm.open_mainfile(filepath=str(args.core.resolve()))
-names = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+names = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+         if args.region == 'cloth' else {'Complexion_0', 'Skin_3', 'Skin_8'})
 geometry = {n: {'points': [], 'faces': [], 'uv': []} for n in names}
 for obj in bpy.data.objects:
     if obj.type != 'MESH':

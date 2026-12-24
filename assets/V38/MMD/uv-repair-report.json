@@ -1,0 +1,5 @@
+{
+  "faces_repaired": 0,
+  "geometric_slivers_skipped": 0,
+  "method": "Local tangent-plane UVs for small nonzero-area triangles"
+}

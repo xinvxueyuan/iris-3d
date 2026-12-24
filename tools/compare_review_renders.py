@@ -10,9 +10,11 @@ parser = argparse.ArgumentParser()
 for name in ('baseline-dir', 'candidate-dir', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
 args = parser.parse_args()
+views = ('blouse', 'skirt', 'wide') if args.region == 'cloth' else ('face', 'neck', 'hand', 'wide')
 if args.output.exists() or not all((folder / f'{view}.png').is_file()
-        for folder in (args.baseline_dir, args.candidate_dir) for view in ('blouse', 'skirt', 'wide')):
+        for folder in (args.baseline_dir, args.candidate_dir) for view in views):
     raise SystemExit('Missing inputs or output already exists')
 
 def box(a, size=7):
@@ -28,7 +30,7 @@ def read(path):
 report = {'method': 'Aligned RGB MAE and 7x7 box-window luminance SSIM in sRGB',
           'limitations': 'Image similarity measures change, not aesthetic quality. Render noise affects scores.',
           'views': {}}
-for view in ('blouse', 'skirt', 'wide'):
+for view in views:
     a, b = read(args.baseline_dir / f'{view}.png'), read(args.candidate_dir / f'{view}.png')
     if a.shape != b.shape:
         raise SystemExit('Image dimensions differ')

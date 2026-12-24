@@ -1,0 +1,38 @@
+{
+  "version": "V38",
+  "standard": {
+    "pmx_version": 2.0,
+    "vertices": 66154,
+    "triangles": 99547,
+    "bones": 86,
+    "morphs": 22,
+    "rigid_bodies": 0,
+    "joints": 0,
+    "max_vertex_influences": 4,
+    "unweighted_vertices": 0,
+    "weight_sum_error_max": 7.12461769580841e-08,
+    "texture_count": 18,
+    "missing_textures": []
+  },
+  "physics": {
+    "pmx_version": 2.0,
+    "vertices": 66154,
+    "triangles": 99547,
+    "bones": 86,
+    "morphs": 22,
+    "rigid_bodies": 23,
+    "joints": 18,
+    "max_vertex_influences": 4,
+    "unweighted_vertices": 0,
+    "weight_sum_error_max": 7.12461769580841e-08,
+    "texture_count": 18,
+    "missing_textures": []
+  },
+  "standard_physics_geometry": {
+    "vertex_position_max_delta": 0.0,
+    "vertex_normal_max_delta": 0.0,
+    "face_index_mismatches": 0,
+    "vertex_counts_equal": true,
+    "face_counts_equal": true
+  }
+}

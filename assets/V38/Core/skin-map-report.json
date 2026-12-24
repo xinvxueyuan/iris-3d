@@ -1,0 +1,22 @@
+{
+  "size": [
+    1024,
+    1024
+  ],
+  "cells_per_tile": 64,
+  "seed": 20261226,
+  "tilt_degrees_p50_p95_p99_max": [
+    0.016476902179419994,
+    2.5657342076301575,
+    3.732914090156555,
+    5.000000476837158
+  ],
+  "slope_rms": 0.017425986006855965,
+  "method": "Periodic jittered elliptical pore depressions with bounded normal slopes",
+  "limitations": "Procedural stylized microrelief, not measured skin or a subsurface scattering model.",
+  "sha256": {
+    "skin-normal.png": "92a3697e4b80f082019e8ec7ac952cc8bf0f4f2c1ba894ed62781b75c4656aa1",
+    "skin-roughness-46.png": "af6e95e16ae2784b6465f96d64bf831950904c80f81e91c2020afa1e9a20dd84",
+    "skin-roughness-48.png": "cd6a0ea826d9e7be1b551d600be5e90fb43abda12777abf11fdfa492d6f1b2d6"
+  }
+}

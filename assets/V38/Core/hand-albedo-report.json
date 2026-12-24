@@ -1,0 +1,20 @@
+{
+  "size": [
+    2048,
+    2048
+  ],
+  "red_green_threshold": 37,
+  "strength": 0.95,
+  "method": "Palm UV mask with protected finger UVs and local unmarked-skin color fill",
+  "red_green_p50_p95_before": [
+    34.0,
+    56.0
+  ],
+  "red_green_p50_p95_after": [
+    33.0,
+    54.0
+  ],
+  "sha256": "fe28a8eefcacd146a173f1530f9e6fa97a373b7b225ad4f4f264285fe47cbc68",
+  "limitations": "Palm UV mask is estimated from rest geometry. Overlapping UVs can affect nails.",
+  "corrected_uv_fraction": 0.1538221836090088
+}

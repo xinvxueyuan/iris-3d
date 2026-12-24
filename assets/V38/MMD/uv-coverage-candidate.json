@@ -1,0 +1,33 @@
+{
+  "resolution": 1024,
+  "materials": {
+    "Complexion_0": {
+      "triangles": 6720,
+      "nondegenerate_uv": 6720,
+      "uv_area_sum": 0.9711318862577076,
+      "positive_orientation_fraction": 0.25,
+      "covered_texels": 509149,
+      "overlap_fraction_of_covered": 1.0,
+      "max_texel_coverage": 2
+    },
+    "Skin_3": {
+      "triangles": 560,
+      "nondegenerate_uv": 560,
+      "uv_area_sum": 0.4196441416722083,
+      "positive_orientation_fraction": 0.0,
+      "covered_texels": 439868,
+      "overlap_fraction_of_covered": 0.0002955432084170706,
+      "max_texel_coverage": 2
+    },
+    "Skin_8": {
+      "triangles": 2664,
+      "nondegenerate_uv": 2664,
+      "uv_area_sum": 0.3866122465480534,
+      "positive_orientation_fraction": 0.0,
+      "covered_texels": 405446,
+      "overlap_fraction_of_covered": 0.00012578740448789729,
+      "max_texel_coverage": 2
+    }
+  },
+  "limitations": "Texel-center raster estimate. Shared or mirrored atlas regions may be intentional."
+}

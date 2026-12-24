@@ -1,0 +1,59 @@
+{
+  "source_vertices": 65300,
+  "candidate_vertices": 66154,
+  "vertex_attribute_errors": 0,
+  "face_errors": 0,
+  "face_count_equal": true,
+  "sections_equal": {
+    "bones": true,
+    "display": true,
+    "rigids": true,
+    "joints": true
+  },
+  "material_field_errors": 0,
+  "material_count_equal": true,
+  "non_target_uv_errors": 0,
+  "morph_errors": 0,
+  "morph_count_equal": true,
+  "materials": {
+    "Complexion_0": {
+      "triangles": 6720,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 6720,
+      "anisotropy_p50_p95_p99": [
+        1.956464823823696,
+        37.52671289444924,
+        209.23146915560332
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Skin_3": {
+      "triangles": 560,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 560,
+      "anisotropy_p50_p95_p99": [
+        1.1713115975361044,
+        1.6776467424609383,
+        1.8087620625559016
+      ],
+      "uv_outside_unit_square": 0
+    },
+    "Skin_8": {
+      "triangles": 2664,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 2664,
+      "anisotropy_p50_p95_p99": [
+        1.1885860722637371,
+        1.3490505417337753,
+        1.5344485327238317
+      ],
+      "uv_outside_unit_square": 0
+    }
+  }
+}

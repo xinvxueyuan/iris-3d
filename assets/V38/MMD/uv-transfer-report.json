@@ -1,0 +1,33 @@
+{
+  "source_vertices": 65300,
+  "added_vertices": 854,
+  "degenerate_faces_reprojected": 0,
+  "mapped_vertices": 2498,
+  "source_uv_islands": {
+    "Skin_3": 4,
+    "Skin_8": 85
+  },
+  "nearest_distance_m_p50_p90_p99": [
+    0.0005109558987896889,
+    0.0014493051217868954,
+    0.004219893119297927
+  ],
+  "uv_area_degenerate_faces": 0,
+  "uv_per_m_p10_p50_p90": [
+    3.1650237698179744,
+    3.4632239693371796,
+    3.8128159555360934
+  ],
+  "uv_bounds": [
+    [
+      0.0017311262199655175,
+      0.0011536420788615942
+    ],
+    [
+      0.9761872291564941,
+      0.999999
+    ]
+  ],
+  "method": "Core UV projection with normal-aware nearest surface and local seam extrapolation",
+  "limitations": "Nearest-surface correspondence is approximate; UV seam placement follows PMX faces."
+}

@@ -21,11 +21,15 @@ parser = argparse.ArgumentParser()
 for name in ('core', 'standard', 'physics', 'parser', 'textures', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
+parser.add_argument('--version', default='V37')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.is_file() for p in (args.core, args.standard, args.physics, args.parser)) or args.output.exists():
     raise SystemExit('Missing input or output already exists')
-if not all((args.textures / f'{n}-weave.png').is_file() for n in ('fleece', 'voile')):
-    raise SystemExit('Missing cloth textures')
+texture_files = ({'cloth-fleece': 'fleece-weave.png', 'cloth-voile': 'voile-weave.png'}
+    if args.region == 'cloth' else {n: f'skin-{n}.png' for n in ('face', 'hands', 'neck')})
+if not all((args.textures / f).is_file() for f in texture_files.values()):
+    raise SystemExit('Missing surface textures')
 spec = importlib.util.spec_from_file_location('pmx', str(args.parser.resolve()))
 pmx = importlib.util.module_from_spec(spec); spec.loader.exec_module(pmx)
 models = {k: pmx.load(str(p.resolve())) for k, p in
@@ -34,7 +38,8 @@ base = models['physics']
 if base.faces != models['standard'].faces or any(a.co != b.co for a, b in
         zip(base.vertices, models['standard'].vertices)):
     raise SystemExit('Source geometry differs')
-names = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+names = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+         if args.region == 'cloth' else {'Skin_3', 'Skin_8'})
 bpy.ops.wm.open_mainfile(filepath=str(args.core.resolve()))
 geometry = {n: {'points': [], 'faces': [], 'uv': [], 'parent': [], 'corners': {}} for n in names}
 def root(parent, i):
@@ -192,8 +197,8 @@ args.output.mkdir(parents=True)
 for kind, source in [('standard', args.standard), ('physics', args.physics)]:
     model = models[kind]; dest = args.output / kind; dest.mkdir()
     shutil.copytree(source.parent / 'tex', dest / 'tex')
-    for fabric in ('fleece', 'voile'):
-        shutil.copy2(args.textures / f'{fabric}-weave.png', dest / 'tex')
+    for filename in texture_files.values():
+        shutil.copy2(args.textures / filename, dest / 'tex')
     originals = model.vertices
     model.vertices = list(originals) + [copy.deepcopy(originals[i]) for i in duplicates]
     for i, uv in assignments.items():
@@ -212,13 +217,16 @@ for kind, source in [('standard', args.standard), ('physics', args.physics)]:
     for texture in model.textures:
         texture.path = 'tex/' + Path(texture.path.replace('\\', '/')).name
     indices = {}
-    for fabric in ('fleece', 'voile'):
-        texture = pmx.Texture(); texture.path = f'tex/{fabric}-weave.png'
-        indices[fabric] = len(model.textures); model.textures.append(texture)
+    for key, filename in texture_files.items():
+        texture = pmx.Texture(); texture.path = f'tex/{filename}'
+        indices[key] = len(model.textures); model.textures.append(texture)
     for mat in model.materials:
-        if mat.name_e in names:
-            mat.texture = indices['fleece' if mat.name_e.startswith(('Blouse', 'Sleeves')) else 'voile']
-    pmx.save(str(dest / 'Iris-V37.pmx'), model)
+        if args.region == 'cloth' and mat.name_e in names:
+            mat.texture = indices['cloth-fleece' if mat.name_e.startswith(('Blouse', 'Sleeves')) else 'cloth-voile']
+        elif args.region == 'skin' and mat.name_e in ('Complexion_0', 'Skin_3', 'Skin_8'):
+            key = {'Complexion_0': 'face', 'Skin_3': 'neck', 'Skin_8': 'hands'}[mat.name_e]
+            mat.texture = indices[key]
+    pmx.save(str(dest / f'Iris-{args.version}.pmx'), model)
 (args.output / 'uv-transfer-report.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
 (args.output / 'vertex-source-map.json').write_text(json.dumps(duplicates, separators=(',', ':')) + '\n',
                                                    encoding='utf-8')

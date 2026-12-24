@@ -1,0 +1,1 @@
+Iris V38 MMD. Neck and hand UVs are projected from Core; the face UV is retained. Skin color textures are derived from Core and the neck swatch. Previews use simplified Blender shading. Native MMD playback remains unverified.

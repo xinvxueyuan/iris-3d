@@ -1,6 +1,17 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V37，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V38，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V38 资产
+
+- [Blender 工程](assets/V38/Core/Iris-Production-V38.blend) · [通用 GLB](assets/V38/Core/Iris-Production-V38.glb)
+- [Check 动作](assets/V38/Core/motion/Iris-Check.glb) · [Reach 动作](assets/V38/Core/motion/Iris-Reach.glb)
+- [MMD 标准版](assets/V38/MMD/standard/Iris-V38.pmx) · [MMD 物理版](assets/V38/MMD/physics/Iris-V38.pmx)
+- [Core 手部对照](assets/V38/Core/preview/candidate-hand.png) · [MMD 手部对照](assets/V38/MMD/preview/candidate-hand.png) · [V38 SHA-256](assets/V38/SHA256SUMS)
+
+V38 为皮肤增加独立微表面 UV、1024² 法线和粗糙度贴图，并局部修正手掌色彩。微表面参数为艺术估计，尚未经真实皮肤扫描校准。Core 原有几何、蒙皮和表情保持一致。三个 GLB 均为 0 错误、0 警告。
+
+MMD 的颈部和手部 UV 从 Core 重新投射，修复目标区域的退化 UV。面部保留原映射，头皮和后颈仍有拉伸。PMX 含 66,154 顶点，使用 4 字节顶点索引。MMD Tools 的物理重复运行存在波动，裙腿采样交叉为 0。原生 MMD 回放尚未验证。预览使用 Blender 简化光照。
 
 ## V37 资产
 

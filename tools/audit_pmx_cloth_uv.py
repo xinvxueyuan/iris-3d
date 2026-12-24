@@ -10,6 +10,7 @@ parser = argparse.ArgumentParser()
 for name in ('source', 'parser', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
 args = parser.parse_args()
 if not args.source.is_file() or not args.parser.is_file() or args.output.exists():
     raise SystemExit('Missing input or output already exists')
@@ -18,7 +19,8 @@ pmx = importlib.util.module_from_spec(spec); spec.loader.exec_module(pmx)
 model = pmx.load(str(args.source.resolve()))
 positions = np.array([v.co for v in model.vertices], np.float64) * .1
 uv = np.array([v.uv for v in model.vertices], np.float64)
-targets = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+targets = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+           if args.region == 'cloth' else {'Complexion_0', 'Skin_3', 'Skin_8'})
 report = {'coordinate_scale_m_per_pmx_unit': .1, 'materials': {},
           'limitations': 'Per-triangle derivatives over all material faces. Island overlap is not measured.'}
 offset = 0
@@ -39,7 +41,9 @@ for material in model.materials:
     values = np.column_stack((lengths[nonzero], singular[nonzero, 0] / singular[nonzero, 1]))
     report['materials'][material.name_e] = {'triangles': count, 'valid_triangles': len(values),
         'meters_per_uv_u_v_and_anisotropy_p10_p50_p90':
-            np.quantile(values, [.1, .5, .9], axis=0).tolist() if len(values) else None}
+            np.quantile(values, [.1, .5, .9], axis=0).tolist() if len(values) else None,
+        'anisotropy_p50_p95_p99': np.quantile(values[:, 2], [.5, .95, .99]).tolist()
+            if len(values) else None}
 print('PMX_CLOTH_UV', json.dumps({n: v['valid_triangles'] for n, v in report['materials'].items()}))
 if args.execute:
     args.output.parent.mkdir(parents=True, exist_ok=True)

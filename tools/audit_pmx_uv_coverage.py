@@ -10,6 +10,7 @@ parser = argparse.ArgumentParser()
 for name in ('source', 'parser', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--resolution', type=int, default=1024)
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
 parser.add_argument('--execute', action='store_true')
 args = parser.parse_args()
 if not args.source.is_file() or not args.parser.is_file() or args.output.exists():
@@ -19,7 +20,8 @@ if not 128 <= args.resolution <= 2048:
 spec = importlib.util.spec_from_file_location('pmx', str(args.parser.resolve()))
 pmx = importlib.util.module_from_spec(spec); spec.loader.exec_module(pmx)
 model = pmx.load(str(args.source.resolve()))
-targets = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+targets = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+           if args.region == 'cloth' else {'Complexion_0', 'Skin_3', 'Skin_8'})
 uv = np.array([v.uv for v in model.vertices], np.float64)
 n = args.resolution; offset = 0; report = {}
 for mat in model.materials:

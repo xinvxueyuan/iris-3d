@@ -12,6 +12,8 @@ parser = argparse.ArgumentParser()
 for name in ('standard', 'physics', 'mapping', 'parser', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
+parser.add_argument('--version', default='V37')
 args = parser.parse_args()
 if not all(p.is_file() for p in (args.standard, args.physics, args.mapping, args.parser)) or args.output.exists():
     raise SystemExit('Missing input or output already exists')
@@ -26,7 +28,8 @@ original_source_count = len(base.vertices) - len(mapping)
 source_indices = list(range(original_source_count)) + mapping
 if len(source_indices) != len(base.vertices):
     raise SystemExit('Invalid source mapping')
-targets = {'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+targets = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
+           if args.region == 'cloth' else {'Skin_3', 'Skin_8'})
 repairs = {}; skipped = 0; offset = 0
 for mat in base.materials:
     count = mat.vertex_count // 3
@@ -79,7 +82,7 @@ for kind, path in [('standard', args.standard), ('physics', args.physics)]:
             morph.offsets.extend(extra)
     for texture in model.textures:
         texture.path = 'tex/' + Path(texture.path.replace('\\', '/')).name
-    pmx.save(str(dest / 'Iris-V37.pmx'), model)
+    pmx.save(str(dest / f'Iris-{args.version}.pmx'), model)
     if kind == 'physics':
         source_indices.extend(source_indices[i] for i in duplicates)
 (args.output / 'vertex-source-map.json').write_text(

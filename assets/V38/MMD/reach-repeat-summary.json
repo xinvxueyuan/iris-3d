@@ -1,0 +1,25 @@
+{
+  "runs": {
+    "initial": {
+      "distinct_pairs_absent_at_rest": 355,
+      "max_hair_rigid_speed_mps": 0.26994681020147177,
+      "skirt_overlap_sample_count": 0
+    },
+    "baseline": {
+      "distinct_pairs_absent_at_rest": 351,
+      "max_hair_rigid_speed_mps": 0.26051475986251804,
+      "skirt_overlap_sample_count": 0
+    },
+    "candidate-a": {
+      "distinct_pairs_absent_at_rest": 351,
+      "max_hair_rigid_speed_mps": 0.26051475986251804,
+      "skirt_overlap_sample_count": 0
+    },
+    "candidate-b": {
+      "distinct_pairs_absent_at_rest": 351,
+      "max_hair_rigid_speed_mps": 0.26051475986251804,
+      "skirt_overlap_sample_count": 0
+    }
+  },
+  "limitations": "MMD Tools simulation varied across runs. Native MMD playback is unverified."
+}
