@@ -20,7 +20,8 @@ def digest(path):
         if match: return match[1].decode()
         stream.seek(0)
         return hashlib.file_digest(stream,'sha256').hexdigest()
-paths=sorted(p for folder in ('assets','source') for p in (ROOT/folder).rglob('*') if p.is_file())
+paths=sorted((p for folder in ('assets','source') for p in (ROOT/folder).rglob('*') if p.is_file()),
+             key=lambda p:p.relative_to(ROOT).as_posix())
 if not paths: raise SystemExit('No assets found')
 rows=[]
 for p in paths:
@@ -30,7 +31,7 @@ data='\n'.join(rows)+'\n'
 if args.create:
     with MANIFEST.open('x',encoding='utf-8',newline='\n') as stream: stream.write(data)
     print(f'Created {MANIFEST.name} for {len(rows)} files')
-elif not MANIFEST.is_file() or MANIFEST.read_text(encoding='utf-8')!=data:
+elif not MANIFEST.is_file() or sorted(MANIFEST.read_text(encoding='utf-8').splitlines())!=sorted(rows):
     raise SystemExit('Delivery manifest missing or mismatched')
 else:
     print(f'Delivery SHA-256 verified for {len(rows)} files')
