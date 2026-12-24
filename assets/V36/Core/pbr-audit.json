@@ -1,0 +1,381 @@
+{
+  "sha256": "b294fb7cc17f8a331679de0c032a692160dee229f80bb6437b67cc4c0f3ab015",
+  "images": [
+    {
+      "index": 0,
+      "name": "normal_hands",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 24907
+    },
+    {
+      "index": 1,
+      "name": "hands.png.001",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 59831
+    },
+    {
+      "index": 2,
+      "name": "face.png.001",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 87962
+    },
+    {
+      "index": 3,
+      "name": "swatches.png.001",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 28001
+    },
+    {
+      "index": 4,
+      "name": "iris.png.001",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 629571
+    },
+    {
+      "index": 5,
+      "name": "normal_strands",
+      "width": 4096,
+      "height": 2048,
+      "encoded_bytes": 30543
+    },
+    {
+      "index": 6,
+      "name": "strands.png.001",
+      "width": 4096,
+      "height": 2048,
+      "encoded_bytes": 347681
+    },
+    {
+      "index": 7,
+      "name": "pearl.png.001",
+      "width": 2048,
+      "height": 1536,
+      "encoded_bytes": 276186
+    },
+    {
+      "index": 8,
+      "name": "normal_fleece",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 21344
+    },
+    {
+      "index": 9,
+      "name": "fleece.png.001",
+      "width": 2048,
+      "height": 2048,
+      "encoded_bytes": 173097
+    },
+    {
+      "index": 10,
+      "name": "voile.png.001",
+      "width": 4096,
+      "height": 2048,
+      "encoded_bytes": 629724
+    },
+    {
+      "index": 11,
+      "name": "normal_voile",
+      "width": 4096,
+      "height": 2048,
+      "encoded_bytes": 206126
+    },
+    {
+      "index": 12,
+      "name": "silk",
+      "width": 1024,
+      "height": 1024,
+      "encoded_bytes": 5798
+    },
+    {
+      "index": 13,
+      "name": "wisps.png.001",
+      "width": 1024,
+      "height": 4096,
+      "encoded_bytes": 939925
+    },
+    {
+      "index": 14,
+      "name": "hair-fiber-normal",
+      "width": 4096,
+      "height": 2048,
+      "encoded_bytes": 2044536
+    }
+  ],
+  "materials": [
+    {
+      "name": "Skin_3",
+      "base_color_image": 1,
+      "normal_image": 0,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.46000000834465027,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Complexion_0",
+      "base_color_image": 2,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.47999998927116394,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Face_3",
+      "base_color_image": 3,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.6200000047683716,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Iris_1",
+      "base_color_image": 4,
+      "normal_image": 0,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.2199999988079071,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Mouth_3",
+      "base_color_image": 3,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.6200000047683716,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Eyes_3",
+      "base_color_image": 3,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.6200000047683716,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Flowers_3",
+      "base_color_image": 3,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.5,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Hair_3",
+      "base_color_image": 6,
+      "normal_image": 14,
+      "normal_scale": 1.0,
+      "roughness_image": null,
+      "roughness_factor": 0.3799999952316284,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Hair_2",
+      "base_color_image": 7,
+      "normal_image": 5,
+      "normal_scale": 0.25999999046325684,
+      "roughness_image": null,
+      "roughness_factor": 0.3799999952316284,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Hair_4",
+      "base_color_image": 6,
+      "normal_image": 14,
+      "normal_scale": 1.0,
+      "roughness_image": null,
+      "roughness_factor": 0.3799999952316284,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Skin_8",
+      "base_color_image": 1,
+      "normal_image": 0,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.46000000834465027,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Blouse_3",
+      "base_color_image": 9,
+      "normal_image": 8,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.6200000047683716,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Lining_3",
+      "base_color_image": 10,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.6200000047683716,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Ribbon_3",
+      "base_color_image": null,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.36000001430511475,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Skirt_3",
+      "base_color_image": 10,
+      "normal_image": 11,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.5799999833106995,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Shoes_3",
+      "base_color_image": 12,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.41999998688697815,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Skirt_6",
+      "base_color_image": 10,
+      "normal_image": 11,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.5799999833106995,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Sleeves_5",
+      "base_color_image": 9,
+      "normal_image": 8,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.6600000262260437,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Sleeves_3",
+      "base_color_image": 9,
+      "normal_image": 8,
+      "normal_scale": 0.14000000059604645,
+      "roughness_image": null,
+      "roughness_factor": 0.6600000262260437,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Tights_3",
+      "base_color_image": 12,
+      "normal_image": null,
+      "normal_scale": null,
+      "roughness_image": null,
+      "roughness_factor": 0.7200000286102295,
+      "metallic_factor": 0,
+      "alpha_mode": "OPAQUE"
+    },
+    {
+      "name": "Hair_7",
+      "base_color_image": 13,
+      "normal_image": 5,
+      "normal_scale": 0.25999999046325684,
+      "roughness_image": null,
+      "roughness_factor": 0.3799999952316284,
+      "metallic_factor": 0,
+      "alpha_mode": "BLEND"
+    }
+  ],
+  "normal_statistics": [
+    {
+      "image": 0,
+      "scale": 0.14000000059604645,
+      "xy_128_fraction": 0.9869413375854492,
+      "tilt_degrees_p50_p95_p99_max": [
+        0.052763503044843674,
+        0.052763503044843674,
+        0.11798157542943954,
+        1.0079269409179688
+      ]
+    },
+    {
+      "image": 14,
+      "scale": 1.0,
+      "xy_128_fraction": 0.03855001926422119,
+      "tilt_degrees_p50_p95_p99_max": [
+        2.0337939262390137,
+        6.095658302307129,
+        8.323237419128418,
+        13.917104721069336
+      ]
+    },
+    {
+      "image": 5,
+      "scale": 0.25999999046325684,
+      "xy_128_fraction": 0.9982362985610962,
+      "tilt_degrees_p50_p95_p99_max": [
+        0.0979892909526825,
+        0.0979892909526825,
+        0.0979892909526825,
+        1.041512131690979
+      ]
+    },
+    {
+      "image": 8,
+      "scale": 0.14000000059604645,
+      "xy_128_fraction": 0.9739151000976562,
+      "tilt_degrees_p50_p95_p99_max": [
+        0.052763503044843674,
+        0.052763503044843674,
+        0.11798157542943954,
+        0.7098140120506287
+      ]
+    },
+    {
+      "image": 11,
+      "scale": 0.14000000059604645,
+      "xy_128_fraction": 0.972858190536499,
+      "tilt_degrees_p50_p95_p99_max": [
+        0.052763503044843674,
+        0.052763503044843674,
+        0.8588510155677795,
+        6.203656196594238
+      ]
+    }
+  ],
+  "method": "Embedded RGB normals decoded to [-1,1], XY scaled by normalTexture.scale, tilt measured from +Z. Roughness image denotes the glTF packed metallic-roughness map.",
+  "limitations": "Tilt statistics describe texture samples, not perceptual quality or measured material properties."
+}

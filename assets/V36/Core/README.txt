@@ -1,0 +1,1 @@
+Iris V36 Core. Hair_3/Hair_4 use a packed directional normal on UV_Hair_Fiber. The original UV layers and geometry are retained. Original normal images use Non-Color. The generated relief is an artistic estimate.

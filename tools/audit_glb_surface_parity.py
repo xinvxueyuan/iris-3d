@@ -10,6 +10,7 @@ import numpy as np
 parser = argparse.ArgumentParser()
 for name in ('baseline', 'candidate'):
     parser.add_argument('--' + name, type=Path, required=True)
+parser.add_argument('--hair-fiber-uv', action='store_true')
 args = parser.parse_args()
 if not all(p.is_file() for p in (args.baseline, args.candidate)):
     raise SystemExit('Missing input')
@@ -61,7 +62,7 @@ def compare(a, b):
     ma, mb = a.data['meshes'], b.data['meshes']
     if len(ma) != len(mb):
         raise ValueError('Mesh counts differ')
-    corners = 0; maximum = {}; failures = {}
+    corners = 0; maximum = {}; failures = {}; fiber_primitives = 0; fiber_error = 0.
     for mesh_a, mesh_b in zip(ma, mb):
         if len(mesh_a['primitives']) != len(mesh_b['primitives']):
             raise ValueError('Primitive counts differ')
@@ -78,10 +79,20 @@ def compare(a, b):
                 raise ValueError('Morph target counts differ')
             for target_a, target_b in zip(ta, tb):
                 attrs.extend(('morph_' + key, idx, target_b[key]) for key, idx in target_a.items())
+            fiber = args.hair_fiber_uv and b.data['materials'][pb['material']]['name'] in ('Hair_3', 'Hair_4')
+            if fiber:
+                if b.data['materials'][pb['material']]['normalTexture'].get('texCoord') != 3:
+                    raise ValueError('Hair normal does not use UV3')
+                fiber_primitives += 1
             for start in range(0, ca, 100000):
                 ia = a.indices(pa, start, start + 100000)
                 ib = b.indices(pb, start, start + 100000)
                 corners += len(ia)
+                if fiber:
+                    original = b.values(pb['attributes']['TEXCOORD_0'], ib)
+                    scaled = b.values(pb['attributes']['TEXCOORD_3'], ib)
+                    fiber_error = max(fiber_error, float(np.max(abs(
+                        scaled - original * np.array([64, 16], np.float32)), initial=0)))
                 for label, xa, xb in attrs:
                     va, vb = a.values(xa, ia), b.values(xb, ib)
                     if va.shape != vb.shape:
@@ -91,12 +102,14 @@ def compare(a, b):
                     if delta > 1e-6:
                         failures[label] = failures.get(label, 0) + 1
     return {'triangle_corners': corners, 'maximum_component_difference': maximum,
-            'mismatched_chunks': failures, 'tolerance': 1e-6}
+            'mismatched_chunks': failures, 'tolerance': 1e-6,
+            'hair_fiber_primitives': fiber_primitives, 'hair_fiber_uv_max_error': fiber_error}
 
 with args.baseline.open('rb') as fa, args.candidate.open('rb') as fb:
     with mmap.mmap(fa.fileno(), 0, access=mmap.ACCESS_READ) as am, \
          mmap.mmap(fb.fileno(), 0, access=mmap.ACCESS_READ) as bm:
         result = compare(Glb(am), Glb(bm))
 print('GLB_SURFACE_PARITY', json.dumps(result))
-if result['mismatched_chunks']:
+if result['mismatched_chunks'] or (args.hair_fiber_uv and
+        (result['hair_fiber_primitives'] != 2 or result['hair_fiber_uv_max_error'] > 1e-6)):
     raise SystemExit(1)

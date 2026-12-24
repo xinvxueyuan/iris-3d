@@ -1,0 +1,22 @@
+{
+  "source_size": [
+    512,
+    1024
+  ],
+  "output_size": [
+    2048,
+    4096
+  ],
+  "seed": 20261225,
+  "strength": 0.012,
+  "encoded_bytes": 808363,
+  "sha256": "c4a7c6deccb79d4b1fda00e7227aea59a3cd2720f229d5bc41323c10807ef6f6",
+  "mean_rgb_delta": [
+    0.006496071815490723,
+    0.00690150260925293,
+    0.003111720085144043
+  ],
+  "material": "Hair_4",
+  "method": "Lanczos source resampling with periodic directional diffuse variation",
+  "limitations": "Added detail is an artistic approximation for PMX diffuse shading."
+}

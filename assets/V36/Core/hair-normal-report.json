@@ -1,0 +1,23 @@
+{
+  "width": 4096,
+  "height": 2048,
+  "seed": 20261225,
+  "target_rms_degrees": 3.0,
+  "added_tilt_degrees_p50_p95_p99": [
+    1.896304052528133,
+    6.000517447073131,
+    8.257276028826366
+  ],
+  "actual_slope_rms": 0.0524003840982914,
+  "maximum_added_tilt_degrees": 14.0,
+  "gradient_rms_u": 0.05223463103175163,
+  "gradient_rms_v": 0.004164539743214846,
+  "materials": [
+    "Hair_3",
+    "Hair_4"
+  ],
+  "normal_scale": 1.0,
+  "method": "Periodic multiscale directional noise derivatives combined with source normal slopes",
+  "limitations": "Procedural relief is an artistic estimate in UV space.",
+  "sha256": "c1db44aa043a2e9acb814c8d6cb7a22a76dd3d2d6c57e30a793a9e957fd22db9"
+}

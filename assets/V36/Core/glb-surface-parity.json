@@ -1,0 +1,19 @@
+{
+  "triangle_corners": 34596630,
+  "maximum_component_difference": {
+    "POSITION": 0,
+    "NORMAL": 0,
+    "TEXCOORD_0": 0,
+    "TEXCOORD_1": 0,
+    "TANGENT": 0,
+    "JOINTS_0": 0,
+    "WEIGHTS_0": 0,
+    "morph_POSITION": 0,
+    "morph_NORMAL": 0,
+    "TEXCOORD_2": 0
+  },
+  "mismatched_chunks": {},
+  "tolerance": 1e-06,
+  "hair_fiber_primitives": 2,
+  "hair_fiber_uv_max_error": 0.0
+}

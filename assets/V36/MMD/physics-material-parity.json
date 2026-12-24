@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "vertices": {
+      "count": 55677,
+      "equal": true
+    },
+    "faces": {
+      "count": 99547,
+      "equal": true
+    },
+    "bones": {
+      "count": 86,
+      "equal": true
+    },
+    "morphs": {
+      "count": 22,
+      "equal": true
+    },
+    "display": {
+      "count": 12,
+      "equal": true
+    },
+    "rigids": {
+      "count": 23,
+      "equal": true
+    },
+    "joints": {
+      "count": 18,
+      "equal": true
+    }
+  },
+  "other_material_fields_equal": true,
+  "hair_texture_name": "hair-fiber-diffuse.png",
+  "hair_texture_exists": true,
+  "texture_count_delta": 1
+}

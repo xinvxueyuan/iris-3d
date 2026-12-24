@@ -1,0 +1,31 @@
+{
+  "objects_compared": 19,
+  "different": [],
+  "hair_fiber_uv": {
+    "Module_Hair_Hair": {
+      "loops": 448896,
+      "max_error": 0.0
+    },
+    "Module_Hair_Hair.002": {
+      "loops": 18247680,
+      "max_error": 0.0
+    }
+  },
+  "hair_materials": {
+    "Hair_3": {
+      "color_space": "Non-Color",
+      "packed": true,
+      "uv_map": "UV_Hair_Fiber",
+      "normal_uv_map": "UV_Hair_Fiber",
+      "strength": 1.0
+    },
+    "Hair_4": {
+      "color_space": "Non-Color",
+      "packed": true,
+      "uv_map": "UV_Hair_Fiber",
+      "normal_uv_map": "UV_Hair_Fiber",
+      "strength": 1.0
+    }
+  },
+  "scope": "positions, topology, material slots, UV layers, vertex weights, shape keys and armature rest matrices"
+}

@@ -1,0 +1,1 @@
+Iris V36 MMD. Hair_4 uses a directional diffuse texture derived from the V34 source. PMX geometry, weights, morphs and physics are unchanged. Preview uses simplified Blender lighting. Native MMD playback remains unverified.

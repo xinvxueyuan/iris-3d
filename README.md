@@ -1,6 +1,20 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V35，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V36，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V36 资产
+
+- [Blender 工程](assets/V36/Core/Iris-Production-V36.blend) · [通用 GLB](assets/V36/Core/Iris-Production-V36.glb)
+- [Check 动作 GLB](assets/V36/Core/motion/Iris-Check.glb) · [Reach 动作 GLB](assets/V36/Core/motion/Iris-Reach.glb)
+- [MMD 标准版](assets/V36/MMD/standard/Iris-V36.pmx) · [MMD 物理版](assets/V36/MMD/physics/Iris-V36.pmx)
+- [Core 斜后预览](assets/V36/Core/preview/V36-wide.png) · [Core 近景](assets/V36/Core/preview/V36-close.png) · [MMD 材质对照](assets/V36/MMD/preview/candidate.png)
+- [发丝法线](assets/V36/Core/textures/hair-fiber-normal.png) · [UV 密度审计](assets/V36/Core/source-uv-density.json) · [材质审计](assets/V36/Core/pbr-audit.json) · [V36 SHA-256](assets/V36/SHA256SUMS)
+
+V36 为主体长发增加独立的发丝 UV 和方向性法线，原有 UV、几何、权重与表情保留。Blender 中原有法线图改为 Non-Color 读取。新法线贴图的倾角中位数约 2.03°，95 分位约 6.10°。该纹理由程序生成，属于艺术估计。
+
+MMD 的 Hair_4 使用从原漫反射贴图重采样并加入轻微纵向细节的贴图。原图为 512×1024，新图为 2048×4096。MMD 标准版与物理版的几何、骨骼、表情、权重和物理参数已与 V34 核对一致。MMD 预览采用 Blender 简化光照，原生 MMD 回放仍未验证。
+
+三个 V36 GLB 的验证结果均为 0 错误、0 警告。Check 和 Reach 的 MMD Tools 模拟分别保留 444 和 351 对新增表面交叉，逐帧结果与 V34 一致。检查范围与局限见 [物理报告](assets/V36/MMD/hair-motion-summary.json)。
 
 ## V35 资产
 
@@ -57,4 +71,4 @@ V34 使用 `tools/shape_hair_clearance.py` 和 `tools/shape_hair_clearance_core.
 
 [头发碰撞实验](reports/hair-collision-study.json) 按发束骨骼汇总了剩余交叉，并比较袖子碰撞体、末端半径和关节角度限制。候选未同时改善两段动作，公开资产继续使用 V34。可用 `tools/audit_hair_motion.py --segment-report` 复核分组统计。
 
-此交付分支包含 V32 至 V35 资产和复建工具。更早的实验资产保留在本地开发历史中。
+此交付分支包含 V32 至 V36 资产和复建工具。更早的实验资产保留在本地开发历史中。

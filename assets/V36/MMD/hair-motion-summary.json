@@ -1,0 +1,37 @@
+{
+  "method": "MMD Tools with PMX mask compatibility",
+  "motions": {
+    "Check": {
+      "frames": 133,
+      "rest_crossing_pairs": 0,
+      "distinct_pairs_absent_at_rest": 444,
+      "worst_frame": {
+        "frame": 40,
+        "crossing_pairs": 72,
+        "pairs_absent_at_rest": 72,
+        "new_since_previous_frame": 39,
+        "by_target": {
+          "Skirt_6": 32,
+          "Skirt_3": 40
+        }
+      },
+      "skirt_overlap_sample_count": 0
+    },
+    "Reach": {
+      "frames": 133,
+      "rest_crossing_pairs": 0,
+      "distinct_pairs_absent_at_rest": 351,
+      "worst_frame": {
+        "frame": 46,
+        "crossing_pairs": 49,
+        "pairs_absent_at_rest": 49,
+        "new_since_previous_frame": 2,
+        "by_target": {
+          "Sleeves_5": 49
+        }
+      },
+      "skirt_overlap_sample_count": 0
+    }
+  },
+  "limitations": "Native MMD playback remains unverified."
+}
