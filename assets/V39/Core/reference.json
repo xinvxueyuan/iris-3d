@@ -1,0 +1,11 @@
+{
+  "version": "V38",
+  "unchanged": true,
+  "sha256": {
+    "assets/V38/Core/Iris-Production-V38.blend": "2f1db48aba22c213bef2a412858d466ab152e8414f4d154feb70a4af89b72875",
+    "assets/V38/Core/Iris-Production-V38.glb": "a3c214e179c83b47162091a74afc2facf4f9b8293e1442dbee7d3a13d969a2fb",
+    "assets/V38/Core/motion/Iris-Check.glb": "6b4b94c64eb57e47dff35203c9c4d9f44937f8fd450cf7dcb7f70e6ffe649fd9",
+    "assets/V38/Core/motion/Iris-Reach.glb": "2a839470ac248b9f17a688b02bcd8dbfc791e9b3a9db1a344c1f6d0ddb7d04b3"
+  },
+  "reason": "Core head UV is retained; its V38 complexion has low measured distortion."
+}

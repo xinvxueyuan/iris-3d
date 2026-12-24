@@ -11,7 +11,7 @@ import numpy as np
 parser = argparse.ArgumentParser()
 for name in ('baseline', 'candidate', 'mapping', 'parser'):
     parser.add_argument('--' + name, type=Path, required=True)
-parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
+parser.add_argument('--region', choices=('cloth', 'skin', 'head'), default='cloth')
 args = parser.parse_args()
 if not all(p.is_file() for p in (args.baseline, args.candidate, args.mapping, args.parser)):
     raise SystemExit('Missing input')
@@ -49,7 +49,8 @@ for x, y in zip(a.morphs, b.morphs):
                 clone = copy.deepcopy(item); clone.index = index; expected.offsets.append(clone)
     morph_errors += encode(expected) != encode(y)
 targets = ({'Blouse_3', 'Sleeves_3', 'Sleeves_5', 'Skirt_3', 'Skirt_6', 'Lining_3'}
-           if args.region == 'cloth' else {'Complexion_0', 'Skin_3', 'Skin_8'})
+           if args.region == 'cloth' else {'Complexion_0'} if args.region == 'head'
+           else {'Complexion_0', 'Skin_3', 'Skin_8'})
 material_errors = 0
 for left, right in zip(a.materials, b.materials):
     x, y = dict(vars(left)), dict(vars(right))

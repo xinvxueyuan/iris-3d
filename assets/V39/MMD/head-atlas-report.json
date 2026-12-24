@@ -1,0 +1,18 @@
+{
+  "resolution": [
+    2048,
+    2048
+  ],
+  "triangles": 6720,
+  "covered_texels": 2090154,
+  "overlap_texels": 0,
+  "gutter_texels": 85390,
+  "sample_count": 26880,
+  "rgb_mae_8bit": 0.07333319138075525,
+  "rgb_absolute_error_p50_p95_p99": [
+    0.0,
+    0.4262072366102877,
+    0.6833844604492276
+  ],
+  "limitations": "Four interior samples per face; does not measure rendered appearance or mip levels."
+}

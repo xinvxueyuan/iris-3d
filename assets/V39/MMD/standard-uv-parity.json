@@ -1,0 +1,33 @@
+{
+  "source_vertices": 66154,
+  "candidate_vertices": 66213,
+  "vertex_attribute_errors": 0,
+  "face_errors": 0,
+  "face_count_equal": true,
+  "sections_equal": {
+    "bones": true,
+    "display": true,
+    "rigids": true,
+    "joints": true
+  },
+  "material_field_errors": 0,
+  "material_count_equal": true,
+  "non_target_uv_errors": 0,
+  "morph_errors": 0,
+  "morph_count_equal": true,
+  "materials": {
+    "Complexion_0": {
+      "triangles": 6720,
+      "uv_degenerate": 0,
+      "geometry_area_below_1e_12_m2": 0,
+      "uv_degenerate_with_nonzero_geometry": 0,
+      "valid_derivatives": 6720,
+      "anisotropy_p50_p95_p99": [
+        1.0312333270818366,
+        1.159950526007536,
+        1.5180417724782138
+      ],
+      "uv_outside_unit_square": 0
+    }
+  }
+}

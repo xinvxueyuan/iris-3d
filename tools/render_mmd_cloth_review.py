@@ -10,7 +10,7 @@ parser = argparse.ArgumentParser()
 for name in ('model', 'mmd-tools', 'deps', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
-parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
+parser.add_argument('--region', choices=('cloth', 'skin', 'head'), default='cloth')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not all(p.exists() for p in (args.model, args.mmd_tools / '__init__.py', args.deps)) or args.output.exists():
     raise SystemExit('Missing input or output already exists')
@@ -76,6 +76,11 @@ if args.region == 'skin':
              ('neck', (0, -.05, 1.36), (.6, -2, .3), .17),
              ('hand', (.48, 0, 1.), (.6, -2, .3), .18),
              ('wide', (0, -.03, 1.32), (.6, -2, .3), .65)]
+elif args.region == 'head':
+    views = [('front', (0, -.075, 1.51), (0, -2, .1), .32),
+             ('quarter', (0, -.075, 1.51), (1, -2, .2), .32),
+             ('profile', (0, -.075, 1.51), (2, 0, .1), .32),
+             ('rear', (0, -.075, 1.51), (.2, 2, .3), .32)]
 for name, target, offset, scale in views:
     target = Vector(target); offset = Vector(offset).normalized()
     cam.location = target + offset * 2

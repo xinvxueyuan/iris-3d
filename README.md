@@ -1,6 +1,16 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V38，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V39，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V39 资产
+
+- [Core Blender 工程](assets/V38/Core/Iris-Production-V38.blend) · [Core GLB](assets/V38/Core/Iris-Production-V38.glb) · [Core 版本与哈希](assets/V39/Core/reference.json)
+- [MMD 标准版](assets/V39/MMD/standard/Iris-V39.pmx) · [MMD 物理版](assets/V39/MMD/physics/Iris-V39.pmx)
+- [头部四视角对照](assets/V39/MMD/preview/candidate-quarter.png) · [展开报告](assets/V39/MMD/head-unwrap-report.json) · [烘焙报告](assets/V39/MMD/head-atlas-report.json) · [V39 SHA-256](assets/V39/SHA256SUMS)
+
+V39 为 MMD 头部建立后脑接缝并重新展开 6,720 个三角形，使用原贴图重烘焙 2048² 色彩图。UV 各向异性 p95 从 37.53 降至 1.16，2048² 纹理中心采样未发现重叠。新增 59 个接缝顶点，几何、蒙皮、表情及物理参数已核对。Core 沿用 V38，原头部 UV 的各向异性 p90 约 1.37。
+
+四视角简化 Blender 渲染的亮度 SSIM 均高于 0.9998。MMD Tools 的 Check 和 Reach 各模拟 133 帧，裙腿采样交叉为 0。原生 MMD 回放尚未验证。重烘焙误差和 UV 指标详见报告。
 
 ## V38 资产
 

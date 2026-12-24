@@ -1,0 +1,27 @@
+{
+  "triangles": 6720,
+  "welded_vertices": 3420,
+  "boundary_loops": 2,
+  "seam_edges": 87,
+  "method": "Blender angle-based unwrap, rear midline seam, packed",
+  "baseline": {
+    "degenerate_uv": 0,
+    "anisotropy_p50_p95_p99_max": [
+      1.956464823823695,
+      37.52671289444925,
+      209.23146915560386,
+      5069.227369770103
+    ],
+    "uv_area": 0.9711318862577076
+  },
+  "candidate": {
+    "degenerate_uv": 0,
+    "anisotropy_p50_p95_p99_max": [
+      1.031239486758031,
+      1.1599508636634979,
+      1.5180417724782127,
+      6.848053672828933
+    ],
+    "uv_area": 0.4983264450701425
+  }
+}

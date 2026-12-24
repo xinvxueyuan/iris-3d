@@ -10,9 +10,11 @@ parser = argparse.ArgumentParser()
 for name in ('baseline-dir', 'candidate-dir', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
-parser.add_argument('--region', choices=('cloth', 'skin'), default='cloth')
+parser.add_argument('--region', choices=('cloth', 'skin', 'head'), default='cloth')
 args = parser.parse_args()
-views = ('blouse', 'skirt', 'wide') if args.region == 'cloth' else ('face', 'neck', 'hand', 'wide')
+views = (('blouse', 'skirt', 'wide') if args.region == 'cloth' else
+         ('front', 'quarter', 'profile', 'rear') if args.region == 'head' else
+         ('face', 'neck', 'hand', 'wide'))
 if args.output.exists() or not all((folder / f'{view}.png').is_file()
         for folder in (args.baseline_dir, args.candidate_dir) for view in views):
     raise SystemExit('Missing inputs or output already exists')

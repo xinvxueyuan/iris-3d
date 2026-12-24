@@ -1,0 +1,1 @@
+V39 re-unwraps the complexion with a rear seam and rebakes the V38 color texture. Previews use simplified Blender shading. Native MMD playback is unverified. Check and Reach use MMD Tools simulation.
