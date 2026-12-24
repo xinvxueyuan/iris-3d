@@ -1,0 +1,123 @@
+{
+  "method": "MMD Tools with PMX non-collision mask compatibility mapping, 133 frames at 30 fps",
+  "mmd_tools_commit": "b0ba6ae12fcf4e827f679f2a858875f0a0a4905a",
+  "scope": "Hair_4/Hair_7 below rest height 13.4 PMX units vs body and clothing surfaces",
+  "comparison": {
+    "Check": {
+      "V32": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 9254,
+        "worst_frame_by_new_pairs": {
+          "frame": 86,
+          "crossing_pairs": 900,
+          "pairs_absent_at_rest": 890,
+          "new_since_previous_frame": 284,
+          "by_target": {
+            "Skirt_6": 178,
+            "Skirt_3": 521,
+            "Blouse_3": 188,
+            "Belt_3": 13
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.2295599595463019,
+        "max_hair_angular_speed_radps": 0.8205804415047169
+      },
+      "radius_0.85": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 675,
+        "worst_frame_by_new_pairs": {
+          "frame": 42,
+          "crossing_pairs": 216,
+          "pairs_absent_at_rest": 212,
+          "new_since_previous_frame": 73,
+          "by_target": {
+            "Skirt_3": 76,
+            "Blouse_3": 121,
+            "Skirt_6": 19
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.3275864436629704,
+        "max_hair_angular_speed_radps": 1.3118589296936989
+      },
+      "radius_1.0": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 313,
+        "worst_frame_by_new_pairs": {
+          "frame": 87,
+          "crossing_pairs": 116,
+          "pairs_absent_at_rest": 116,
+          "new_since_previous_frame": 37,
+          "by_target": {
+            "Blouse_3": 116
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.9539262137572695,
+        "max_hair_angular_speed_radps": 4.070146679878235
+      }
+    },
+    "Reach": {
+      "V32": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 6861,
+        "worst_frame_by_new_pairs": {
+          "frame": 7,
+          "crossing_pairs": 468,
+          "pairs_absent_at_rest": 423,
+          "new_since_previous_frame": 176,
+          "by_target": {
+            "Skirt_3": 134,
+            "Blouse_3": 171,
+            "Skirt_6": 163
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.2212158300264584,
+        "max_hair_angular_speed_radps": 0.7560687325894833
+      },
+      "radius_0.85": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 1498,
+        "worst_frame_by_new_pairs": {
+          "frame": 43,
+          "crossing_pairs": 177,
+          "pairs_absent_at_rest": 177,
+          "new_since_previous_frame": 19,
+          "by_target": {
+            "Blouse_3": 128,
+            "Sleeves_5": 49
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.26051475986251804,
+        "max_hair_angular_speed_radps": 1.1556673049926758
+      },
+      "radius_1.0": {
+        "frames": 133,
+        "rest_crossing_pairs": 198,
+        "distinct_pairs_absent_at_rest": 1002,
+        "worst_frame_by_new_pairs": {
+          "frame": 45,
+          "crossing_pairs": 119,
+          "pairs_absent_at_rest": 119,
+          "new_since_previous_frame": 4,
+          "by_target": {
+            "Sleeves_5": 50,
+            "Blouse_3": 69
+          }
+        },
+        "skirt_overlap_sample_count": 0,
+        "max_hair_rigid_speed_mps": 0.8672784859961381,
+        "max_hair_angular_speed_radps": 3.887736350297928
+      }
+    }
+  },
+  "limitations": "Surface crossings only. Rest intersections remain. Native MMD unverified."
+}

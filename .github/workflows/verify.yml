@@ -17,6 +17,6 @@ jobs:
       - name: Require SHA-256 Git object format
         run: test "$(git rev-parse --show-object-format)" = sha256
       - name: Check asset bytes and Git LFS SHA-256 pointers
-        run: python3 tools/checksums.py --pointers
+        run: python3 tools/check_delivery_checksums.py
       - name: Check Python syntax
         run: python3 -m compileall -q pipeline tools

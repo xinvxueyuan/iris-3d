@@ -1,0 +1,7 @@
+{
+  "source": "assets\\V32\\Core\\Iris-Production-V32.blend",
+  "geometry_changed": false,
+  "display_uv_changed": false,
+  "bake_uv_changed": false,
+  "operation": "copy unchanged Core geometry and UVs"
+}

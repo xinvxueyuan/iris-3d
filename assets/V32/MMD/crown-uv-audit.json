@@ -1,0 +1,38 @@
+[
+  {
+    "material": "Hair_3",
+    "vertices": 2756,
+    "triangles": 2338,
+    "unique_uv": 2756,
+    "zero_uv_faces": 0,
+    "positive_winding": 2338,
+    "negative_winding": 0,
+    "winding_centroid_bounds_x_height_depth": {
+      "positive": [
+        [
+          -1.437367558479309,
+          1.4389150540033977
+        ],
+        [
+          13.876056989034018,
+          16.731571833292644
+        ],
+        [
+          -1.872687856356303,
+          1.521865685780843
+        ]
+      ],
+      "negative": []
+    },
+    "median_uv_area": 7.875089108175248e-05,
+    "total_uv_area": 0.3347846639167634
+  },
+  {
+    "overlap_pairs": 0,
+    "pairwise_overlap_area": 0
+  },
+  {
+    "island_count": 379,
+    "hits": []
+  }
+]

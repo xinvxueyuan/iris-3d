@@ -5,7 +5,7 @@ import mmd_tools
 mmd_tools.register()
 bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
 scene=bpy.context.scene
-path=os.path.abspath('outputs/Iris-V6/MMD/')
+path=os.path.abspath('outputs/Iris-V11/MMD/')
 assert bpy.ops.mmd_tools.import_model(filepath=path+'/Iris.pmx',scale=.08,rename_bones=False,clean_model=False,remove_doubles=False,log_level='WARNING')=={'FINISHED'}
 rig=next(o for o in scene.objects if o.type=='ARMATURE')
 mesh=max((o for o in scene.objects if o.type=='MESH'),key=lambda o:len(o.data.vertices))
@@ -38,5 +38,5 @@ for area in bpy.context.screen.areas:
   s=area.spaces.active;s.overlay.show_overlays=False;s.region_3d.view_perspective='CAMERA';s.shading.type='MATERIAL'
 bpy.ops.file.pack_all()
 scene.render.filepath='//Iris-Check.png'
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('outputs/Iris-V6/MMD/Iris-Motion.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('outputs/Iris-V11/MMD/Iris-Motion.blend'),compress=True)
 pose(84);assert mesh.data.shape_keys.key_blocks['ウィンク'].value>.95

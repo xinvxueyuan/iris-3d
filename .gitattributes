@@ -9,3 +9,5 @@ source/** -text
 *.pmx filter=lfs diff=lfs merge=lfs -text
 assets/** whitespace=cr-at-eol
 source/** whitespace=cr-at-eol
+*.vrm filter=lfs diff=lfs merge=lfs -text
+assets/**/Iris-Viewer.html filter=lfs diff=lfs merge=lfs -text

@@ -5,3 +5,4 @@
 __pycache__/
 *.pyc
 .env*
+/viewer/node_modules/

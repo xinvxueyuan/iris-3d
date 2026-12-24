@@ -1,0 +1,653 @@
+{
+  "version": "V20",
+  "source": "build/production-v20b/Iris-Production-V20.blend",
+  "topology": {
+    "mesh_objects": 18,
+    "vertices": 5790337,
+    "faces": 5778846,
+    "triangles": 11542098
+  },
+  "per_object": [
+    {
+      "name": "Module_Belt_Belt",
+      "vertices": 4948,
+      "faces": 4944,
+      "triangles": 9888,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 1,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": true
+    },
+    {
+      "name": "Module_Hair_Hair",
+      "vertices": 112252,
+      "faces": 112224,
+      "triangles": 224448,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Hair_Hair.001",
+      "vertices": 164006,
+      "faces": 163968,
+      "triangles": 327936,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Hair_Hair.002",
+      "vertices": 4568480,
+      "faces": 4561920,
+      "triangles": 9123840,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 3,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Ruffle_Skirt",
+      "vertices": 89149,
+      "faces": 86280,
+      "triangles": 172560,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 4,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Body_Skin",
+      "vertices": 27104,
+      "faces": 26880,
+      "triangles": 53760,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Hands_Skin",
+      "vertices": 127876,
+      "faces": 127872,
+      "triangles": 255744,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 3,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Hoodie_Blouse",
+      "vertices": 56582,
+      "faces": 56568,
+      "triangles": 113136,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Tights_Tights",
+      "vertices": 170884,
+      "faces": 170880,
+      "triangles": 341760,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Wisps_Hair",
+      "vertices": 40044,
+      "faces": 36864,
+      "triangles": 73728,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 3,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Ribbons_Ribbon",
+      "vertices": 79170,
+      "faces": 77040,
+      "triangles": 154080,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 4,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Sleeves_Sleeves",
+      "vertices": 53812,
+      "faces": 53808,
+      "triangles": 107616,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 3,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Sleeves_Sleeves.001",
+      "vertices": 64437,
+      "faces": 64368,
+      "triangles": 128736,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 2,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Shoes_Shoes",
+      "vertices": 80880,
+      "faces": 78816,
+      "triangles": 157632,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 1,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Skirt_Skirt",
+      "vertices": 66806,
+      "faces": 65892,
+      "triangles": 131784,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 4,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Flowers_Flowers",
+      "vertices": 74030,
+      "faces": 73728,
+      "triangles": 147456,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 3,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Lining_Lining",
+      "vertices": 1202,
+      "faces": 1200,
+      "triangles": 2400,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 1,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 0,
+      "hide_render": false
+    },
+    {
+      "name": "Module_Face_Expressions",
+      "vertices": 8675,
+      "faces": 15594,
+      "triangles": 15594,
+      "unweighted_vertices": 0,
+      "weight_sum_errors_gt_0_001": 0,
+      "max_influences": 1,
+      "vertices_over_four_influences": 0,
+      "dropped_weight_if_top4_normalized_sum": 0.0,
+      "max_dropped_weight_if_top4_normalized": 0.0,
+      "uv_layers": [
+        "UVMap",
+        "UV_PBR"
+      ],
+      "shape_keys": 22,
+      "hide_render": false
+    }
+  ],
+  "weights": {
+    "vertices": 5790337,
+    "unweighted_vertices": 0,
+    "weight_sum_errors_gt_0_001": 0,
+    "max_influences": 4,
+    "vertices_over_four_influences": 0,
+    "maximum_weight_sum_error": 5.0029484555125237e-08
+  },
+  "top4_pruning": {
+    "dropped_weight_total_over_affected_vertices": 0.0,
+    "max_dropped_weight_per_vertex": 0.0,
+    "mean_dropped_weight_per_affected_vertex": 0.0
+  },
+  "skeleton": {
+    "bones": 93,
+    "deform_bones": 76,
+    "zero_length_bones": [],
+    "neck_length_m": 0.03869998827576637,
+    "head_length_m": 0.16200007498264313
+  },
+  "shape_keys": {
+    "objects": {
+      "Module_Face_Expressions": 22
+    },
+    "face_key_count": 22
+  },
+  "materials": {
+    "count": 22,
+    "records": [
+      {
+        "name": "Belt_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Blouse_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Complexion_0",
+        "roughness": 0.47999998927116394,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Eyes_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Face_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Flowers_3",
+        "roughness": 0.5,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Hair_2",
+        "roughness": 0.3799999952316284,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Hair_3",
+        "roughness": 0.3799999952316284,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Hair_4",
+        "roughness": 0.3799999952316284,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Hair_7",
+        "roughness": 0.3799999952316284,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Iris_1",
+        "roughness": 0.2199999988079071,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Lining_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Mouth_3",
+        "roughness": 0.6200000047683716,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Ribbon_3",
+        "roughness": 0.36000001430511475,
+        "metallic": 0.0,
+        "base_color_link": null,
+        "normal_link": null
+      },
+      {
+        "name": "Shoes_3",
+        "roughness": 0.41999998688697815,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      },
+      {
+        "name": "Skin_3",
+        "roughness": 0.46000000834465027,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Skin_8",
+        "roughness": 0.46000000834465027,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Skirt_3",
+        "roughness": 0.5799999833106995,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Skirt_6",
+        "roughness": 0.5799999833106995,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Sleeves_3",
+        "roughness": 0.6600000262260437,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Sleeves_5",
+        "roughness": 0.6600000262260437,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": "Normal Map"
+      },
+      {
+        "name": "Tights_3",
+        "roughness": 0.7200000286102295,
+        "metallic": 0.0,
+        "base_color_link": "Image Texture",
+        "normal_link": null
+      }
+    ],
+    "textures": {
+      "silk.png": {
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "fleece.png.001": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "normal_fleece.png": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "face.png.001": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "swatches.png.001": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "pearl.png.001": {
+        "size": [
+          2048,
+          1536
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "normal_strands.png": {
+        "size": [
+          4096,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "strands.png.001": {
+        "size": [
+          4096,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "wisps.png.001": {
+        "size": [
+          1024,
+          4096
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "iris.png.001": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "normal_hands.png": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "voile.png.001": {
+        "size": [
+          4096,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "hands.png.001": {
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      },
+      "normal_voile.png": {
+        "size": [
+          4096,
+          2048
+        ],
+        "channels": 4,
+        "packed": true,
+        "colorspace": "sRGB"
+      }
+    }
+  },
+  "assembly": {
+    "optional_belt_hidden_in_render": true,
+    "default_camera": "Camera"
+  }
+}

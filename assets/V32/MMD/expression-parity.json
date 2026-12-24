@@ -1,0 +1,342 @@
+{
+  "core": "assets/V32/Core/Iris-Production-V32.blend",
+  "pmx": "assets/V32/MMD/standard/Iris-V32.pmx",
+  "shape_key_count": 22,
+  "morph_count": 22,
+  "name_missing_in_pmx": [],
+  "name_extra_in_pmx": [],
+  "vertex_count_equal_all": true,
+  "max_abs_delta_difference_m": 1.2204419459977203e-07,
+  "morphs": {
+    "Brow_up": {
+      "core": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.003640396607923102,
+        "mean_delta_m": 0.003640276404107639
+      },
+      "mmd": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.003640274563728502,
+        "mean_delta_m": 0.0036402745637285016
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.2204419459977203e-07,
+      "mean_delta_difference_m": 1.8403791372800793e-09
+    },
+    "Brow_down": {
+      "core": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.0036403943984533445,
+        "mean_delta_m": 0.003640276404109194
+      },
+      "mmd": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.003640274563728502,
+        "mean_delta_m": 0.0036402745637285016
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.198347248424457e-07,
+      "mean_delta_difference_m": 1.8403806924596755e-09
+    },
+    "Concern": {
+      "core": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.004743182731518972,
+        "mean_delta_m": 0.002030831402960865
+      },
+      "mmd": {
+        "vertices_changed": 92,
+        "max_delta_m": 0.004743195652199082,
+        "mean_delta_m": 0.0020308297719455314
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.292068010916303e-08,
+      "mean_delta_difference_m": 1.6310153336425437e-09
+    },
+    "Wink_L": {
+      "core": {
+        "vertices_changed": 1531,
+        "max_delta_m": 0.026015211739733438,
+        "mean_delta_m": 0.011208571779196362
+      },
+      "mmd": {
+        "vertices_changed": 1531,
+        "max_delta_m": 0.02601523903810172,
+        "mean_delta_m": 0.011208571327663303
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.7298368281136742e-08,
+      "mean_delta_difference_m": 4.515330592064215e-10
+    },
+    "Wink_R": {
+      "core": {
+        "vertices_changed": 1531,
+        "max_delta_m": 0.02560820615715896,
+        "mean_delta_m": 0.010952623435801345
+      },
+      "mmd": {
+        "vertices_changed": 1531,
+        "max_delta_m": 0.025608149348135757,
+        "mean_delta_m": 0.010952624055139012
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 5.680902320434611e-08,
+      "mean_delta_difference_m": 6.1933766795641e-10
+    },
+    "Smile": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.004304233940259532,
+        "mean_delta_m": 0.0019403116386806048
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0043042453450438485,
+        "mean_delta_m": 0.001940312780163632
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.1404784316590422e-08,
+      "mean_delta_difference_m": 1.1414830272411108e-09
+    },
+    "Look_left": {
+      "core": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.004526483512153208,
+        "mean_delta_m": 0.003906734418533859
+      },
+      "mmd": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.0045264821471909765,
+        "mean_delta_m": 0.003906734386556646
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.3649622317840615e-09,
+      "mean_delta_difference_m": 3.197721254455388e-11
+    },
+    "Look_right": {
+      "core": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.0044674315791621115,
+        "mean_delta_m": 0.003903980905898744
+      },
+      "mmd": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.004467432147427624,
+        "mean_delta_m": 0.003903980866892804
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 5.682655127708935e-10,
+      "mean_delta_difference_m": 3.9005939971026304e-11
+    },
+    "Look_up": {
+      "core": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.002812726441036611,
+        "mean_delta_m": 0.002726074127472292
+      },
+      "mmd": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.0028126992576963375,
+        "mean_delta_m": 0.002726060753511433
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.7183340273618378e-08,
+      "mean_delta_difference_m": 1.3373960858903411e-08
+    },
+    "Look_down": {
+      "core": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.0028471639461866696,
+        "mean_delta_m": 0.0027272734957467823
+      },
+      "mmd": {
+        "vertices_changed": 728,
+        "max_delta_m": 0.0028471412848239267,
+        "mean_delta_m": 0.0027272602726180523
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.2661362742912305e-08,
+      "mean_delta_difference_m": 1.322312872999859e-08
+    },
+    "Blink": {
+      "core": {
+        "vertices_changed": 3062,
+        "max_delta_m": 0.026015211739733438,
+        "mean_delta_m": 0.011080597607498853
+      },
+      "mmd": {
+        "vertices_changed": 3062,
+        "max_delta_m": 0.02601523903810172,
+        "mean_delta_m": 0.011080597691401158
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.7298368281136742e-08,
+      "mean_delta_difference_m": 8.390230524235598e-11
+    },
+    "Happy": {
+      "core": {
+        "vertices_changed": 3285,
+        "max_delta_m": 0.026015211739733438,
+        "mean_delta_m": 0.010460115485414692
+      },
+      "mmd": {
+        "vertices_changed": 3285,
+        "max_delta_m": 0.02601523903810172,
+        "mean_delta_m": 0.010460115641110147
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.7298368281136742e-08,
+      "mean_delta_difference_m": 1.5569545479265923e-10
+    },
+    "Half_lids": {
+      "core": {
+        "vertices_changed": 3062,
+        "max_delta_m": 0.011966953979590862,
+        "mean_delta_m": 0.0050970727405641545
+      },
+      "mmd": {
+        "vertices_changed": 3062,
+        "max_delta_m": 0.01196700970106478,
+        "mean_delta_m": 0.005097074950749625
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 5.572147391760818e-08,
+      "mean_delta_difference_m": 2.2101854704054125e-09
+    },
+    "Soft_smile": {
+      "core": {
+        "vertices_changed": 3285,
+        "max_delta_m": 0.019511438264506218,
+        "mean_delta_m": 0.007833231544311602
+      },
+      "mmd": {
+        "vertices_changed": 3285,
+        "max_delta_m": 0.019511428581719736,
+        "mean_delta_m": 0.00783323221461704
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 9.68278648233456e-09,
+      "mean_delta_difference_m": 6.70305437891483e-10
+    },
+    "A": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.006521545985981365,
+        "mean_delta_m": 0.00317463741856302
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.006521488268183645,
+        "mean_delta_m": 0.0031746402109643574
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 5.7717797720055475e-08,
+      "mean_delta_difference_m": 2.7924013375028867e-09
+    },
+    "I": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.004193811673378934,
+        "mean_delta_m": 0.0023964737161120565
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0041938202823039224,
+        "mean_delta_m": 0.0023964744508325093
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 8.608924988683098e-09,
+      "mean_delta_difference_m": 7.347204528801443e-10
+    },
+    "U": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0034763256578967546,
+        "mean_delta_m": 0.0023081056051296994
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0034763232883607033,
+        "mean_delta_m": 0.0023081056680174477
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.3695360513130426e-09,
+      "mean_delta_difference_m": 6.288774839421918e-11
+    },
+    "E": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.004094944560994169,
+        "mean_delta_m": 0.002465392122902481
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.004094971716051043,
+        "mean_delta_m": 0.0024653933579287957
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.7155056874124395e-08,
+      "mean_delta_difference_m": 1.235026314723442e-09
+    },
+    "O": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.005913786921566373,
+        "mean_delta_m": 0.0030563828064862466
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.005913807712504115,
+        "mean_delta_m": 0.0030563807486213936
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 2.079093774139812e-08,
+      "mean_delta_difference_m": 2.0578648529147314e-09
+    },
+    "Grin": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.005194041031557583,
+        "mean_delta_m": 0.0030912120706581415
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.005194024006937942,
+        "mean_delta_m": 0.003091212916193534
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.7024619641120564e-08,
+      "mean_delta_difference_m": 8.455353925698739e-10
+    },
+    "Frown": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0035387687755422605,
+        "mean_delta_m": 0.0016158554416983843
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0035387593948318754,
+        "mean_delta_m": 0.0016158556718604746
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 9.380710385125529e-09,
+      "mean_delta_difference_m": 2.3016209034151802e-10
+    },
+    "Purse": {
+      "core": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.0035698812922692457,
+        "mean_delta_m": 0.0018981209384429135
+      },
+      "mmd": {
+        "vertices_changed": 223,
+        "max_delta_m": 0.003569894678288785,
+        "mean_delta_m": 0.0018981206250931945
+      },
+      "vertex_count_equal": true,
+      "max_delta_difference_m": 1.3386019539346483e-08,
+      "mean_delta_difference_m": 3.1334971900207065e-10
+    }
+  }
+}

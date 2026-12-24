@@ -88,18 +88,6 @@ def body(n,c,p,f=None,k=64,m=5):
 def thread(n,c,pts,r):
  return stroke(n,c,[(*v,r,r) for v in pts],4,8)
 
-def sleeve(n,c,p):
- pts=list(spline(p,5));R=[]
- for i,(x,y,d,a,b) in enumerate(pts):
-  t=i/(len(pts)-1)
-  left=pts[max(i-1,0)];right=pts[min(i+1,len(pts)-1)]
-  ang=atan2(right[0]-left[0],right[1]-left[1])
-  def pt(u):
-   f=(.055*sin(7*u+3*sin(t*6))+.042*cos(11*u+t*7)+.072*cos(15*t+4*sin(u*3+4*t)))*sin(pi*t)**.55
-   h=(1+f)*cos(u)*a
-   return x+h*cos(ang),y-h*sin(ang),d+(1+f)*b*sin(u)
-  R.append([pt(tau*j/36) for j in range(36)])
- rings(n,c,R)
 def flower(x,y,d,r,c=W,rot=0):
  for j in range(5):
   u=tau*j/5+rot
@@ -121,24 +109,44 @@ scene=bpy.context.scene
 initial=set(scene.objects)
 hands={}
 def arm(s,t,k=0,d=0):return (675+s*(125+t*.8-k*.6),427+t*.6+k*.8,d)
-for s in [-1,1]:
- sleeve('V5.Sleeve',I,[(*arm(s,t,0,d),w,h) for t,w,h,d in [(-40,12,17,0),(-18,54,55,0),(42,65,68,0),(148,58,58,4),(262,69,70,9),(356,75,77,8),(442,82,82,6),(480,67,67,5),(503,43,44,4)]])
- rings('V5.Cuff',L,[[arm(s,486+6*i,(45+2*cos(24*u))*cos(u),4+(45+2*cos(24*u))*sin(u)) for u in [tau*j/72 for j in range(72)]] for i in range(8)])
- x,y,d=arm(s,310,-7,89)
- bow(x,y,d,32,2);flower(x,y,d+12,12)
+# Cloth and ribbon anchors use the same sleeve coordinates.
+def tailored(s):
+ profiles=list(spline([(-47,5,9),(-29,49,52),(8,64,63),(71,61,68),
+                       (147,54,57),(205,58,62),(248,65,65),(282,67,72),
+                       (338,71,79),(396,80,81),(453,82,82),(481,69,68),(503,42,43)],5))
+ def surface(t,u,h=0):
+  w,b=[np.interp(t,[p[0] for p in profiles],[p[j] for p in profiles]) for j in (1,2)]
+  creases=.043*cos(7*u+.011*t)+.026*cos(12*u-.017*t)
+  folds=.073*cos(3*u+.075*t)*exp(-((t-265)/45)**2)+.098*cos(6*u-.072*t)*exp(-((t-466)/35)**2)
+  return arm(s,t,cos(u)*(w*(1+creases+folds)+h),5+sin(u)*(b*(1+creases+folds)+h))
+ rings('V8.Sleeve',I,[[surface(t,tau*j/40) for j in range(40)] for t,_,_ in profiles])
+ for t in [86,92,471]:
+  thread('V8.Seam',L if t!=92 else W,[surface(t,tau*j/48,.55) for j in range(49)],1.6 if t!=92 else 1.1)
  for j in range(3):
-  stroke('V5.Lacing',B,[(*arm(s,208+j*32+t*25,(1-2*t)*15*(-1)**j,78-6*abs(2*t-1)),5,2) for t in [0,.5,1]])
- stroke('V5.Palm',F,[(*arm(s,t,k,6),w,r) for t,w,r,k in [(510,17,15,0),(533,19,14,0),(562,26,13,1),(582,25,11,3),(589,17,7,4)]],4,16)
- for j,(k,l) in enumerate([(-16,57),(-3,62),(10,57),(22,45)]):
-  path=[arm(s,t,k+(t-580)*k*.009,d) for t,d in [(576,5),(580+l*.4,4),(580+l*.72,7),(580+l,12)]]
-  hands[s,j]=path
-  stroke('V5.Digit'+str(j),F,[(*p,w,w*.96) for p,w in zip(path+[tuple(Vector(path[-1])+(Vector(path[-1])-Vector(path[-2]))*.19)],[6.65,5.8,5,4.2,.3])],3,9)
- path=[arm(s,t,k,d) for t,k,d in [(542,-10,9),(556,-24,12),(572,-34,16),(591,-40,21)]]
- hands[s,4]=path
- stroke('V5.Digit4',F,[(*p,w,w) for p,w in zip(path+[arm(s,595,-40,22)],[10,9,7,5,.5])],3,10)
- body('V5.Leg','fff3f5',[(675+s*a,y,d,r,b) for a,y,d,r,b in [(76,851,0,63,70),(80,940,-3,79,82),(79,1085,5,76,80),(78,1190,12,59,66),(79,1277,20,49,55),(79,1324,21,47,51),(80,1370,9,46,50),(82,1465,-13,53,56),(83,1580,-12,40,44),(85,1727,-6,28,33),(85,1820,-2,34,39)]],None,32,4)
+  for sg in [-1,1]:
+   R=[]
+   for k in range(15):
+    v=k/14
+    t=191+36*(j+v)
+    u=pi/2+sg*.31*(1-2*v)
+    R.append([surface(t+3.7*cos(a),u+sg*.045*cos(a),2.6+1.25*sg*sin(pi*v)+1.2*sin(a)) for a in [tau*q/8 for q in range(8)]])
+   rings('V8.Lacing',D if sg==1 else B,R)
+ for j in range(4):
+  for sg in [-1,1]:
+   x,y,d=surface(191+36*j,pi/2+.31*sg,2.4)
+   oval('V8.Eyelet',L,x,y,d,5.9,5.9,2.2)
+   oval('V8.Stud',G,x,y,d+2,2.5,2.5,1.7)
+ x,y,d=surface(310,pi/2,6)
+ bow(x,y,d,36,2.35);flower(x,y,d+15,14)
+ for t,w,c in [(485,46,L),(491,46.5,W),(524,46.5,W),(530,46,L)]:
+  rings('V8.Cuff',c,[[arm(s,t+dt,(w+1.9*cos(24*u))*cos(u),4+(w+1.9*cos(24*u))*sin(u)) for u in [tau*j/72 for j in range(72)]] for dt in [-1.4,1.4]])
+
+for s in [-1,1]:
+ tailored(s)
+ rings('V8.Cuff',L,[[arm(s,486+6*i,(45+2*cos(24*u))*cos(u),4+(45+2*cos(24*u))*sin(u)) for u in [tau*j/72 for j in range(72)]] for i in range(8)])
+ body('V8.Leg','fff3f5',[(675+s*a,y,d,r,b) for a,y,d,r,b in [(76,851,0,63,70),(80,940,-3,79,82),(79,1085,5,76,80),(78,1190,12,59,66),(79,1277,20,49,55),(79,1324,21,47,51),(80,1370,9,46,50),(82,1465,-13,53,56),(83,1580,-12,40,44),(85,1727,-6,28,33),(85,1820,-2,34,39)]],None,32,4)
 # underlying garment closure
-body('V5.Inner',L,[(675,738,0,115,93),(675,829,0,147,105),(675,902,0,146,101),(675,936,0,125,84)],None,32,3)
+body('V8.Inner',L,[(675,738,0,115,93),(675,829,0,147,105),(675,902,0,146,101),(675,936,0,125,84)],None,32,3)
 bpy.context.view_layer.update()
 def local(a):return np.column_stack((640+a[:,0]*10000,1900-a[:,2]*10000,-a[:,1]*10000))
 def world(o,v):
@@ -152,7 +160,9 @@ def classify(o):
  if y>1510:return 'Foot' if x>605 else None
  if n.startswith(('Hands','Legs','Blouse.Left','Blouse.Right','Blouse.Raised','Blouse.Ribbing','Filigree.Thread','Hair.Fine','Hair.Gloss','Hair.Silk','Flora.Stamen','Skirt.Scallop','Ribbons.Edge')):return None
  if n.startswith(('Flora','Ribbons')) and (x<521 or x>850) and 356<y<850:return None
- if n.startswith(('Hair','Filigree')):return 'Hair'
+ if n.startswith(('Hair','Filigree')):
+  if n.startswith(('Hair.Fringe','Hair.Under','Hair.Crown','Hair.Baby','Filigree.Sweep')):return 'Hair'
+  return None
  if n.startswith('Face.Neck'):return 'Neck'
  if n.startswith(('Face','Eyes','Expressions')) or y<340:return 'Head'
  if n.startswith('Skirt') and not n.startswith(('Skirt.Lining','Skirt.Waist','Skirt.Loop')):return 'Skirt'
@@ -163,9 +173,17 @@ for o,g in objs:
  if not g:continue
  o.modifiers.clear()
  if o.name.startswith('Face.Porcelain') or o.data.shape_keys or o.name.startswith('Eyes.Sclera'):continue
- ratio=.27 if g=='Hair' else (.36 if len(o.data.vertices)>320 else .55)
- if g in ('Leg','Sleeve','Cuff','Palm') or g.startswith('Digit'):ratio=1
- if g=='Skirt':ratio=.64
+ # Keep joint loops and tiny silhouette changes; budget non-deforming details separately.
+ ratio={'Hair':.145,'Skirt':.26,'Top':.175,'Waist':.12,'Foot':.12,
+        'Leg':.68,'Sleeve':.46,'Palm':.85,'Cuff':.42,'Lacing':.36,
+        'Eyelet':.09,'Stud':.06,'Seam':.095,'Petal':.21}.get(g,.16)
+ if g.startswith('Digit'):ratio=.78
+ if o.name.startswith('Skirt.Lace'):ratio=.105
+ if o.name.startswith('Flora.Pearl'):ratio=.08
+ if o.name.startswith('Eyes.Brow'):ratio=.28
+ if o.name.startswith(('tread.','welt.','trim.')):ratio=.36
+ if o.name.startswith(('Skirt.Petticoat','Skirt.Ruffle')):ratio=.36
+ if o.name.startswith('Hair.Under'):ratio=.106
  if ratio<1:
   mod=o.modifiers.new('Budget','DECIMATE');mod.ratio=ratio
 deps=bpy.context.evaluated_depsgraph_get()
@@ -191,28 +209,66 @@ def posed(p,g):
   return np.column_stack((x-675+31*t,y-.108*(x-650),d))
  return p-[676,0,0]
 out=[]
+def reduce_patch(ids,triangles,rows,cols,stride_y,stride_x):
+ # Preserve patch boundaries and the same vertex order for every morph.
+ assert len(ids)%(rows*cols)==0
+ grid=ids.reshape(-1,rows,cols)
+ take=lambda n,stride:np.unique(np.r_[np.arange(0,n,stride),n-1])
+ sample=grid[:,take(rows,stride_y)][:,:,take(cols,stride_x)]
+ idx=np.arange(sample.size).reshape(sample.shape)
+ a=idx[:,:-1,:-1].ravel()
+ b=a+1;c=a+sample.shape[2];d=c+1
+ faces=np.vstack([np.column_stack((a,b,d)),np.column_stack((a,d,c))])
+ # Blender's face orientation may differ between the mirrored patches.
+ original=ids[triangles.reshape(-1,3)]
+ for j,patch in enumerate(grid):
+  old=original[np.isin(original[:,0],patch)]
+  selected=faces[:,0]//idx[j].size==j
+  tri=q[old]
+  prev=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]).sum(0)
+  tri=q[sample.ravel()[faces[selected]]]
+  new=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]).sum(0)
+  if np.dot(prev,new)<0:faces[selected]=faces[selected,::-1]
+ return sample.ravel(),faces
+
 for o,g in objs:
  if not g:continue
  mesh=o.evaluated_get(deps).data if o.modifiers else o.data
  p=world(o,points(mesh))
  q=posed(p,g)
  if g=='Top' and o not in initial:q=p-[675,0,0]
+ if o.name=='Face.Porcelain':
+  X=q[:,0]-675
+  Y=q[:,1]
+  jaw=np.clip((Y-276)/92,0,1)
+  jaw=jaw*jaw*(3-2*jaw)
+  q[:,0]-=X*.065*jaw
+  cheek=np.exp(-((X/65)**2)-((Y-267)/55)**2)
+  q[:,2]+=3.7*cheek
+  nose=np.exp(-((X/10.5)**2)-((Y-257)/20)**2)
+  q[:,2]+=4.6*nose
+  mouth=np.exp(-((X/18)**2)-((Y-301)/9)**2)
+  q[:,2]+=2.1*mouth
+ if o.name=='Expressions':
+  # V13 eye proportion pass. Keep the eyelid and iris correspondence while
+  # bringing the eye mass closer to the reference face.
+  for cx in (-55,45):
+   mask=np.exp(-((q[:,0]-cx)/27)**2-((q[:,1]-241)/28)**2)
+   q[:,0]=q[:,0]*(1-.07*mask)+cx*.07*mask
+   q[:,1]=q[:,1]*(1-.07*mask)+241*.07*mask
  mesh.calc_loop_triangles()
  tri=np.empty(len(mesh.loop_triangles)*3,dtype='i');mesh.loop_triangles.foreach_get('vertices',tri)
  tri=tri.reshape(-1,3)
  mi=np.empty(len(tri),dtype='i');mesh.loop_triangles.foreach_get('material_index',mi)
  if o.name=='Face.Porcelain':
   # preserve face surface with adaptive grid
-  cols=np.arange(0,688,4)
-  rows=np.unique(np.r_[np.arange(0,110,6),np.arange(110,415,3),np.arange(415,441,4),440])
+  cols=np.unique(np.r_[np.arange(0,116,6),np.arange(116,573,23),np.arange(573,688,6)])
+  rows=np.unique(np.r_[np.arange(0,110,14),np.arange(110,415,7),np.arange(415,441,8),440])
   ix=(rows[:,None]*688+cols[None,:])
   a=ix[:-1].ravel();b=np.roll(ix[:-1],-1,axis=1).ravel();c=ix[1:].ravel();e=np.roll(ix[1:],-1,axis=1).ravel()
   tri=np.vstack((np.column_stack([a,b,c]),np.column_stack([b,e,c])))
   mi=np.zeros(len(tri),int)
   if np.cross(q[tri[0,1]]-q[tri[0,0]],q[tri[0,2]]-q[tri[0,0]])[2]>0:tri=tri[:,::-1]
- if o.name=='Face.Porcelain':
-  # q x, down, front is left handed
-  pass
  keys={}
  if mesh.shape_keys:
   for key in list(mesh.shape_keys.key_blocks)[1:]:
@@ -223,9 +279,33 @@ for o,g in objs:
   name=mesh.materials[m].name.split('.')[0] if mesh.materials else 'fffafa'
   if mesh.materials[m].name.startswith('Eyes.Iris'):name='Iris'
   if len(name)!=6 and name!='Iris':name='fffafa'
+  if name in ('ffede8','ffebe8') and o.name=='Expressions':
+   ids,inds=reduce_patch(ids,inds,24,85,3,2)
+  if o.name.startswith('Eyes.Sclera'):
+   ids,inds=reduce_patch(ids,inds,33,69,3,2)
+  if name=='Iris':
+   # One centre, concentric rings; preserve the same correspondence in every key.
+   assert len(ids)==67*133
+   rings=ids.reshape(67,133)[6::6,:132:4]
+   ids=np.r_[ids[0],rings.ravel()]
+   k=rings.shape[1]
+   a=np.arange((len(rings)-1)*k)
+   b=a-a%k+(a+1)%k
+   ts=np.vstack([np.column_stack((np.zeros(k,int),a[:k]+1,b[:k]+1)),
+                 np.stack((a,b,a+k),1)+1,np.stack((b,b+k,a+k),1)+1])
+   if q[ids[0],0]>0:ts=ts[:,::-1]
+   inds=ts
   entry=(o.name,g,name,q[ids],inds.reshape(-1,3),{k:v[ids] for k,v in keys.items()})
   out.append(entry)
   if g=='Foot':
    out.append((o.name,g,name,q[ids]*[-1,1,1],inds.reshape(-1,3)[:,::-1],{}))
-pickle.dump((out,hands),open('work/parts.bin','wb'))
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from hand_mesh import hand
+for s in [-1,1]:
+ part,joints=hand(s)
+ hands.update(joints)
+ out.append(part)
+ print('Connected hand',s,len(part[3]),len(part[4]))
+pickle.dump((out,hands),open('work/parts11.bin','wb'))
 print(len(out),sum(len(v[3]) for v in out),'vertices',sum(len(v[4]) for v in out),'triangles')

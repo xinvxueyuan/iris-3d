@@ -1,6 +1,7 @@
-"""Isolated V6 build. Requires Python 3.11+, git and Blender with NumPy."""
+"""Isolated V9 build. Requires Python 3.11+, git and Blender with NumPy."""
 from pathlib import Path
 import argparse
+import os
 import subprocess
 import hashlib
 import shutil
@@ -13,18 +14,22 @@ WHEEL = "41b3b92943c7bed291f448e9c7fad4b577c8c2eae30fcfe5a74edf8818493aa6"
 cli = argparse.ArgumentParser()
 cli.add_argument("--blender",default="blender")
 cli.add_argument("--mmd",type=Path,help="optional existing checkout of blender_mmd_tools")
+cli.add_argument("--preview",action="store_true",help="render and encode the VMD preview with ffmpeg")
 args = cli.parse_args()
+if args.preview:
+    os.environ["IRIS_FRAMES"]="1"
 root = ROOT / "build"
 root.mkdir(exist_ok=True)
-stage = Path(tempfile.mkdtemp(prefix="v6-",dir=root))
+stage = Path(tempfile.mkdtemp(prefix="v9-",dir=root))
 work = stage / "work"
 work.mkdir()
 print(f"Build directory: {stage}",flush=True)
 def run(*cmd):
     subprocess.run(cmd, cwd=stage, check=True)
 
-def blender(script, *inputs):
-    run(args.blender,"-b","--factory-startup",*inputs,"--python-exit-code","1","-P",ROOT/"pipeline"/script)
+def blender(script, *inputs, motion=None):
+    tail = ["--", motion] if motion else []
+    run(args.blender,"-b","--factory-startup",*inputs,"--python-exit-code","1","-P",ROOT/"pipeline"/script,*tail)
 
 repo = work/"mmd"
 if args.mmd:
@@ -39,10 +44,18 @@ if hashlib.sha256(wheel.read_bytes()).hexdigest()!=WHEEL:
 with zipfile.ZipFile(wheel) as z:
     z.extractall(work/"deps")
 blender("geometry.py", ROOT/"source/Iris-V4.blend")
-for script in ("export6.py","stat6.py","general6.py","checkgen.py","mmdproject.py","sim6.py"):
+for script in ("export_mmd.py","validate_mmd.py","export_universal.py","toon.py","checkgen.py","mmdproject.py"):
     blender(script)
-dest=stage/"outputs/Iris-V6"
-for name in ("Compare.png","MMD/README.txt","Universal/README.txt"):
-    shutil.copyfile(ROOT/"assets/V6"/name,dest/name)
-blender("pack6.py")
+for motion in ("Check","Reach"):
+    for script in ("motion_check.py","bake_motion.py","test_motion.py"):
+        blender(script, motion=motion)
+blender("studio_motion.py")
+dest=stage/"outputs/Iris-V9"
+for name in ("MMD/README.txt","Universal/README.txt"):
+    shutil.copyfile(ROOT/"assets/V9"/name,dest/name)
+if args.preview:
+    for name,pattern in (("Check","v9"),("Reach","portable"),("Toon","toon")):
+        run("ffmpeg","-v","error","-framerate","10","-i",f"work/frames/{pattern}-%03d.png",
+        "-c:v","libx264","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",dest/(name+".mp4"))
+blender("pack.py")
 print(f"Built and checked: {stage/'outputs'}")

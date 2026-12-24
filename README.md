@@ -1,55 +1,31 @@
 # Iris · 通用角色与 MMD 资产
 
-私有工作库。当前基线为 V6，两条产品线共用 A 姿势、缩短后的颈部和 17 个表情。未经确认请勿对外分发。
+Iris 角色资产公开供查看。当前交付为 V33，V32 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
 
-![V6 通用版](assets/V6/Universal-A.png)
+## V33 资产
 
-## Git 对象格式
+- [Blender 工程](assets/V33/Core/Iris-Production-V33.blend) · [通用 GLB](assets/V33/Core/Iris-Production-V33.glb)
+- [MMD 标准版](assets/V33/MMD/standard/Iris-V33.pmx) · [MMD 物理版](assets/V33/MMD/physics/Iris-V33.pmx)
+- [Check 动作 GLB](assets/V33/Core/motion/Iris-Check.glb) · [Reach 动作 GLB](assets/V33/Core/motion/Iris-Reach.glb)
+- [头发运动比较](assets/V33/MMD/hair-motion-comparison.json) · [物理参数](assets/V33/Core/hair-physics-profile.json)
+- [V33 SHA-256](assets/V33/SHA256SUMS) · [V32 SHA-256](assets/V32/SHA256SUMS)
 
-此仓库采用 **Git SHA-256**。提交、树、标签、文件对象使用 SHA-256 标识。Git LFS 内容和发布包的 SHA-256 分别核验。使用 Git 2.30+；新建同格式仓库时显式声明算法。
+V33 调整头发刚体碰撞组与代理尺寸。使用 MMD Tools 掩码兼容映射后，Check 的新增交集面配对去重数由 9,254 降至 675，Reach 由 6,861 降至 1,513。静止姿态仍有 198 对表面交集。原生 MMD 回放尚未验证。两段 GLB 为 133 帧、30 FPS，包含骨骼和表情动画。GLB 本身不定义运行时刚体，物理参数以 PMX 坐标和单位单独提供。
+
+## Git 与校验
+
+仓库使用 Git SHA-256 对象格式，模型大文件由 Git LFS 管理。克隆后执行 `git lfs pull` 获取完整资产。根目录的 `DELIVERY-SHA256SUMS` 覆盖本分支的 assets 和 source。每个版本另有自己的 SHA-256 清单。
 
 ```sh
 git rev-parse --show-object-format
 gh api repos/xinvxueyuan/iris-3d/hash-algorithm --jq .hash_algorithm
+python3 tools/check_delivery_checksums.py
 ```
 
-两个命令均应输出 `sha256`。创建新仓库使用 `git init --object-format=sha256` 和 `gh repo create OWNER/NAME --private --hash-algorithm sha256`。详见 [GitHub 仓库对象格式说明](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories)。
+前两个命令应输出 `sha256`。最后一个命令可校验完整文件或 Git LFS 指针。CI 使用相同的检查。
 
-## 下载与完整性
+## 复建与复核
 
-在 [v6.0.0](https://github.com/xinvxueyuan/iris-3d/releases/tag/v6.0.0) 中下载独立 ZIP。保留 MMD 包里的 tex 目录。历史存档 V1 到 V5 各自内含文件校验表。
+V33 的 Core 静态资产沿用 V32 几何与 UV。头发运动通过 MMD Tools 解算，使用 `source/core-bone-map.json` 和 `source/core-expressions.json` 转入 Core。工具默认只读，生成文件需显式传入 `--execute`。需要 Blender、MMD Tools 和其依赖。生成运动后用 `tools/bake_core_motion_v33.py` 写入 GLB，再用 `tools/audit_core_motion_glb.py` 回读。
 
-| V6 下载包 | SHA-256 |
-|---|---|
-| Iris-Universal-V6.zip | `46571dad9282da79d5aa4849966a5586dcf2a3a753768cea5afa7157f3542a24` |
-| Iris-MMD-V6.zip | `18abe0541ac9339d52766f80db7b0c6e7be97f80aaa7eba10b0ef4ce892d4e9a` |
-
-- [SHA256SUMS](SHA256SUMS) 记录 assets 和 source 下每个文件的完整字节摘要。Git LFS 对象的 SHA-256 与对应文件的摘要相同。
-- [RELEASE-SHA256SUMS](RELEASE-SHA256SUMS) 记录七个发布包的摘要，内容与发行附件 SHA256SUMS 一致。GitHub 自动生成的源码压缩包不在清单中。
-- 可用 `Get-FileHash -Algorithm SHA256 文件名` 逐个核验，或下载全部附件后在下载目录运行 `sha256sum -c SHA256SUMS`。校验时以签名标签中的清单为准。
-
-## 工作区
-
-```sh
-git lfs install
-git clone git@github.com:xinvxueyuan/iris-3d.git
-cd iris-3d
-git lfs pull
-python tools/checksums.py
-```
-
-| 路径 | 内容 |
-|---|---|
-| [Universal](assets/V6/Universal/README.txt) | 76 骨 FK，GLB、FBX、原生 Blender 工程 |
-| [MMD](assets/V6/MMD/README.txt) | 86 骨，PMX 基础版及物理版、VMD、贴图、动作工程 |
-| source | V4 骨架工程输入，初代 Sculta 脚本及硬件配件 |
-| pipeline | 几何处理、PMX 与 VMD 写出、通用转换、回读检查和打包 |
-| tools | 隔离构建与完整性检查 |
-
-## 构建与验证
-
-使用 Python 3.11+、Git 和 Blender 5.3.1。运行 `python tools/build.py`，也可用 `--blender` 指定 Blender 可执行文件，`--mmd` 指向含指定提交的本地 MMD Tools 仓库。构建从 source/Iris-V4.blend 开始，写入独立的 build/v6-* 目录，不会覆盖基线。V5/V6 对比图与使用说明复用现有文件。只加载可信输入，管线中间文件使用 pickle。
-
-首次在线构建会获取 [MMD Tools](https://github.com/MMD-Blender/blender_mmd_tools/tree/b0ba6ae12fcf4e827f679f2a858875f0a0a4905a) 的固定提交并核验 OpenCC wheel。依赖仅在构建目录中使用。原生 MMD、PMXEditor 和其他引擎的表现需另行验证。
-
-资产变更后运行 `python tools/checksums.py --write` 再审查差异。CI 检查普通文件内容和 LFS 指针，不下载大文件。本地完整校验会拒绝未展开的指针。Blender 文件与 ZIP 可能携带路径、时间和版本信息；新构建的字节摘要可能不同，应为新的发布重新计算，保留历史清单。
+此交付分支包含 V32/V33 资产和复建工具。更早的实验资产保留在本地开发历史中。

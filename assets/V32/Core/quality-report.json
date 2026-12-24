@@ -1,0 +1,8 @@
+{
+  "version": "V32",
+  "source": "V31",
+  "geometry_changed": false,
+  "display_uv_changed": false,
+  "operation": "repair intersecting Hair_3 bake UV polygons",
+  "repair_plan": "repair-plan.json"
+}

@@ -1,0 +1,1 @@
+Iris V33 Core. Static geometry and UVs are unchanged from V32. Motion GLBs contain Check and Reach baked from the V33 MMD Tools simulation. The hair physics profile is in PMX units for runtime integration.
