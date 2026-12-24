@@ -1,6 +1,18 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V33，V32 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V34，V33 和 V32 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V34 资产
+
+- [Blender 工程](assets/V34/Core/Iris-Production-V34.blend) · [通用 GLB](assets/V34/Core/Iris-Production-V34.glb)
+- [MMD 标准版](assets/V34/MMD/standard/Iris-V34.pmx) · [MMD 物理版](assets/V34/MMD/physics/Iris-V34.pmx)
+- [Check 动作 GLB](assets/V34/Core/motion/Iris-Check.glb) · [Reach 动作 GLB](assets/V34/Core/motion/Iris-Reach.glb)
+- [头发运动比较](assets/V34/MMD/hair-motion-comparison.json) · [通用版静止交叉检测](assets/V34/Core/hair-rest-audit.json) · [表面与权重校验](assets/V34/Core/surface-parity.json)
+- [斜后预览](assets/V34/Core/preview/quarter.png) · [侧面预览](assets/V34/Core/preview/side.png) · [V34 SHA-256](assets/V34/SHA256SUMS)
+
+V34 调整后发与衣物的间距。Core 高精度模型在指定背发区域的静止表面交叉由 V33 的 11,394 对降至 0 对。MMD 物理版采用掩码兼容映射后，133 帧 Check 和 Reach 的新增交集面配对去重数分别为 444 和 351，V33 分别为 675 和 1,513。检测无法识别完全包裹或测定最小间隙。原生 MMD 回放尚未验证。
+
+Core 工程默认使用 FK，原有 15 个约束保留并静音，配置记录在 Iris 骨架的自定义属性中。可按需重新启用并调整控制器。UV、拓扑、权重和骨架静止矩阵已与 V33 逐项核对。三个 GLB 的验证器均报告 0 错误、29 警告和 27 信息项，主要涉及运行时生成切线等情况。动作 GLB 包含 133 帧、30 FPS 的骨骼与表情动画。
 
 ## V33 资产
 
@@ -28,4 +40,6 @@ python3 tools/check_delivery_checksums.py
 
 V33 的 Core 静态资产沿用 V32 几何与 UV。头发运动通过 MMD Tools 解算，使用 `source/core-bone-map.json` 和 `source/core-expressions.json` 转入 Core。工具默认只读，生成文件需显式传入 `--execute`。需要 Blender、MMD Tools 和其依赖。生成运动后用 `tools/bake_core_motion_v33.py` 写入 GLB，再用 `tools/audit_core_motion_glb.py` 回读。
 
-此交付分支包含 V32/V33 资产和复建工具。更早的实验资产保留在本地开发历史中。
+V34 使用 `tools/shape_hair_clearance.py` 和 `tools/shape_hair_clearance_core.py` 生成初始候选，再使用 `tools/refine_core_hair_clearance.py` 按 Core 衣物表面进行局部修整。使用 `tools/prepare_core_fk.py` 准备可编辑的 FK 默认姿态。表面、表情及动作审计结果随资产提供。
+
+此交付分支包含 V32 至 V34 资产和复建工具。更早的实验资产保留在本地开发历史中。

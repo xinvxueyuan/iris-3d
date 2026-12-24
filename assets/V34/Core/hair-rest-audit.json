@@ -1,0 +1,7 @@
+{
+  "hair_triangles_tested": 5737710,
+  "crossing_pairs": 0,
+  "by_target": {},
+  "scope": "rest mesh-local Hair_4/Hair_7, rear Y > 0.03 m, Z 0.65–1.4 m",
+  "method": "polygon fan triangulation and BVH surface intersections"
+}

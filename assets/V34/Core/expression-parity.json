@@ -1,0 +1,8 @@
+{
+  "core_count": 22,
+  "pmx_count": 22,
+  "names_equal": true,
+  "changed_vertex_counts_equal": true,
+  "maximum_delta_difference_m": 1.2195676691272028e-07,
+  "scope": "names, changed vertex counts and displacement magnitudes"
+}

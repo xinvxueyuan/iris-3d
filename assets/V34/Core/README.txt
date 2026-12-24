@@ -1,0 +1,1 @@
+Iris V34 Core. Rear hair is refined against clothing surfaces. FK is the default. Existing constraints are muted and their configuration is recorded on the Iris armature. Check and Reach are baked from the V34 MMD Tools simulation.

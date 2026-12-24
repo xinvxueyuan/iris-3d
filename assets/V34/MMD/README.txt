@@ -1,0 +1,1 @@
+Iris V34 MMD. Standard and physics models share geometry. Physics checks use MMD Tools with PMX collision-mask compatibility mapping. Native MMD playback remains unverified. Surface intersections do not detect containment or minimum clearance.
