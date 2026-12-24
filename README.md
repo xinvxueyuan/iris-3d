@@ -13,6 +13,8 @@ V35 为 GLB 兼容性修订。导出显式切线，将 17 个蒙皮网格移到�
 
 显式切线使静态 GLB 从约 555 MB 增至约 655 MB。Blender 源工程、MMD 文件和动作来源沿用 V34，文件名保留 V34。原生 MMD 回放仍未验证。
 
+[V35 材质审计](reports/pbr-audit-v35.json) 记录了 14 张嵌入贴图的分辨率、21 个材质的 PBR 参数和法线倾角统计。当前材质使用常量粗糙度，未配置独立的金属度粗糙度贴图。法线贴图大部分像素的 XY 接近中性值，后续需要结合参考和渲染验证微表面细节。
+
 ## V34 资产
 
 - [Blender 工程](assets/V34/Core/Iris-Production-V34.blend) · [通用 GLB](assets/V34/Core/Iris-Production-V34.glb)
