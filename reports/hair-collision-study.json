@@ -1,0 +1,205 @@
+{
+  "method": "MMD Tools simulation with PMX mask compatibility, 133 frames at 30 fps",
+  "metric": "Distinct triangle pairs absent at rest; surface crossings only",
+  "decision": "Retain V34. None of the tested candidates improved both motions without a regression.",
+  "variants": {
+    "V34": {
+      "settings": {},
+      "motions": {
+        "check": {
+          "distinct_pairs_absent_at_rest": 444,
+          "worst_frame_pairs": 72,
+          "max_hair_speed_mps": 0.327586,
+          "max_hair_angular_speed_radps": 1.311859,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪3 / Skirt_3": {
+              "frame_sum": 740,
+              "distinct_pairs": 282
+            },
+            "右髪3 / Skirt_6": {
+              "frame_sum": 733,
+              "distinct_pairs": 162
+            }
+          }
+        },
+        "reach": {
+          "distinct_pairs_absent_at_rest": 351,
+          "worst_frame_pairs": 49,
+          "max_hair_speed_mps": 0.260515,
+          "max_hair_angular_speed_radps": 1.155667,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪2 / Sleeves_5": {
+              "frame_sum": 599,
+              "distinct_pairs": 102
+            },
+            "右髪3 / Sleeves_5": {
+              "frame_sum": 37,
+              "distinct_pairs": 8
+            },
+            "左髪2 / Sleeves_5": {
+              "frame_sum": 955,
+              "distinct_pairs": 233
+            },
+            "左髪3 / Sleeves_5": {
+              "frame_sum": 22,
+              "distinct_pairs": 8
+            }
+          }
+        }
+      }
+    },
+    "sleeves_all": {
+      "settings": {
+        "sleeve_capsules": 4,
+        "hair_segments": [
+          1,
+          2,
+          3
+        ]
+      },
+      "motions": {
+        "check": {
+          "distinct_pairs_absent_at_rest": 1688,
+          "worst_frame_pairs": 102,
+          "max_hair_speed_mps": 1.002366,
+          "max_hair_angular_speed_radps": 4.161042,
+          "skirt_overlap_sample_count": 0
+        },
+        "reach": {
+          "distinct_pairs_absent_at_rest": 2581,
+          "worst_frame_pairs": 102,
+          "max_hair_speed_mps": 0.925654,
+          "max_hair_angular_speed_radps": 3.984084,
+          "skirt_overlap_sample_count": 0
+        }
+      }
+    },
+    "sleeves_distal": {
+      "settings": {
+        "sleeve_capsules": 4,
+        "hair_segments": [
+          2,
+          3
+        ]
+      },
+      "motions": {
+        "check": {
+          "distinct_pairs_absent_at_rest": 459,
+          "worst_frame_pairs": 80,
+          "max_hair_speed_mps": 0.327233,
+          "max_hair_angular_speed_radps": 1.311859,
+          "skirt_overlap_sample_count": 0
+        },
+        "reach": {
+          "distinct_pairs_absent_at_rest": 349,
+          "worst_frame_pairs": 49,
+          "max_hair_speed_mps": 0.269695,
+          "max_hair_angular_speed_radps": 1.187537,
+          "skirt_overlap_sample_count": 0
+        }
+      }
+    },
+    "terminal_radius_095": {
+      "settings": {
+        "segment": 3,
+        "radius_pmx": 0.95
+      },
+      "motions": {
+        "check": {
+          "distinct_pairs_absent_at_rest": 452,
+          "worst_frame_pairs": 74,
+          "max_hair_speed_mps": 0.32662,
+          "max_hair_angular_speed_radps": 1.311859,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪3 / Skirt_3": {
+              "frame_sum": 732,
+              "distinct_pairs": 286
+            },
+            "右髪3 / Skirt_6": {
+              "frame_sum": 714,
+              "distinct_pairs": 166
+            }
+          }
+        },
+        "reach": {
+          "distinct_pairs_absent_at_rest": 350,
+          "worst_frame_pairs": 49,
+          "max_hair_speed_mps": 0.259661,
+          "max_hair_angular_speed_radps": 1.155667,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪2 / Sleeves_5": {
+              "frame_sum": 597,
+              "distinct_pairs": 102
+            },
+            "右髪3 / Sleeves_5": {
+              "frame_sum": 41,
+              "distinct_pairs": 8
+            },
+            "左髪2 / Sleeves_5": {
+              "frame_sum": 956,
+              "distinct_pairs": 232
+            },
+            "左髪3 / Sleeves_5": {
+              "frame_sum": 22,
+              "distinct_pairs": 8
+            }
+          }
+        }
+      }
+    },
+    "terminal_joint_limits_075": {
+      "settings": {
+        "segment": 3,
+        "angular_limit_scale": 0.75
+      },
+      "motions": {
+        "check": {
+          "distinct_pairs_absent_at_rest": 444,
+          "worst_frame_pairs": 72,
+          "max_hair_speed_mps": 0.327586,
+          "max_hair_angular_speed_radps": 1.311859,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪3 / Skirt_3": {
+              "frame_sum": 740,
+              "distinct_pairs": 282
+            },
+            "右髪3 / Skirt_6": {
+              "frame_sum": 733,
+              "distinct_pairs": 162
+            }
+          }
+        },
+        "reach": {
+          "distinct_pairs_absent_at_rest": 351,
+          "worst_frame_pairs": 49,
+          "max_hair_speed_mps": 0.260515,
+          "max_hair_angular_speed_radps": 1.155667,
+          "skirt_overlap_sample_count": 0,
+          "hair_segment_crossings": {
+            "右髪2 / Sleeves_5": {
+              "frame_sum": 599,
+              "distinct_pairs": 102
+            },
+            "右髪3 / Sleeves_5": {
+              "frame_sum": 37,
+              "distinct_pairs": 8
+            },
+            "左髪2 / Sleeves_5": {
+              "frame_sum": 955,
+              "distinct_pairs": 233
+            },
+            "左髪3 / Sleeves_5": {
+              "frame_sum": 22,
+              "distinct_pairs": 8
+            }
+          }
+        }
+      }
+    }
+  }
+}

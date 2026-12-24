@@ -21,6 +21,8 @@ parser.add_argument('--execute',action='store_true')
 parser.add_argument('--pmx-mask-compat',action='store_true',
     help='Interpret PMX non-collision bits directly before building the MMD Tools rig')
 parser.add_argument('--frames',type=int,default=133,choices=range(1,134))
+parser.add_argument('--segment-report',action='store_true',
+    help='Count crossings by dominant hair-bone weight and target material')
 parser.add_argument('--gravity',type=float,default=-9.81,help='Blender gravity Z for diagnostic runs')
 parser.add_argument('--preview-dir',type=Path,help='New directory for diagnostic renders')
 parser.add_argument('--preview-frames',type=int,nargs='+',default=[])
@@ -86,6 +88,17 @@ target_ids,target_index=np.unique(np.array(target_faces,np.int32).ravel(),return
 hair_index=hair_index.reshape(-1,3).tolist()
 target_index=target_index.reshape(-1,3).tolist()
 target_labels=list(target_labels)
+segment_labels=[]
+if args.segment_report:
+    for face in hair_faces:
+        weights={}
+        for i in face:
+            for group in mesh.data.vertices[i].groups:
+                name=mesh.vertex_groups[group.group].name
+                if '髪' in name:
+                    weights[name]=weights.get(name,0.)+group.weight
+        segment_labels.append(max(weights,key=weights.get) if weights else 'unassigned')
+segment_crossings={}; segment_pairs={}
 def crossings(coords):
     a=BVHTree.FromPolygons(coords[hair_ids].tolist(),hair_index,all_triangles=True)
     b=BVHTree.FromPolygons(coords[target_ids].tolist(),target_index,all_triangles=True)
@@ -170,6 +183,11 @@ for frame in range(1,args.frames+1):
     labels={}
     for _,target in hits:
         label=target_labels[target]; labels[label]=labels.get(label,0)+1
+    if args.segment_report:
+        for hair,target in hits:
+            key=segment_labels[hair]+' / '+target_labels[target]
+            segment_crossings[key]=segment_crossings.get(key,0)+1
+            segment_pairs.setdefault(key,set()).add((hair,target))
     row={'frame':frame,'crossing_pairs':len(hits),'pairs_absent_at_rest':len(new),
          'new_since_previous_frame':len(hits-previous),'by_target':labels}
     frames.append(row)
@@ -200,6 +218,9 @@ report={'model':str(args.model),'motion':str(args.motion),'frames':args.frames,'
         'rest_crossing_pairs':len(rest),'distinct_pairs_absent_at_rest':len(all_new),
         'worst_frame':worst,'frame_results':frames,
         'limitations':'Surface crossings only; containment and clearance without crossings are not detected.'}
+if args.segment_report:
+    report['hair_segment_crossings']={key:{'frame_sum':value,'distinct_pairs':len(segment_pairs[key])}
+                                      for key,value in sorted(segment_crossings.items())}
 args.output.parent.mkdir(parents=True,exist_ok=True)
 args.output.write_text(json.dumps(report,indent=2),encoding='utf-8')
 if args.pose_output:
