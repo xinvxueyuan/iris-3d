@@ -1,0 +1,1860 @@
+{
+  "model": "physics/Iris-V34.pmx",
+  "motion": "Reach.vmd",
+  "frames": 133,
+  "fps": 30,
+  "pmx_mask_compat": true,
+  "mask_objects": 23,
+  "hair_mask_samples": {
+    "右髪1": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "右髪2": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "右髪3": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "左髪1": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "左髪2": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "左髪3": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "rigid_constraints": 92,
+  "disabled_collision_constraints": 92,
+  "skirt_overlap_samples": [
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      16,
+      0
+    ],
+    [
+      19,
+      0
+    ],
+    [
+      22,
+      0
+    ],
+    [
+      25,
+      0
+    ],
+    [
+      28,
+      0
+    ],
+    [
+      31,
+      0
+    ],
+    [
+      34,
+      0
+    ],
+    [
+      37,
+      0
+    ],
+    [
+      40,
+      0
+    ],
+    [
+      43,
+      0
+    ],
+    [
+      46,
+      0
+    ],
+    [
+      49,
+      0
+    ],
+    [
+      52,
+      0
+    ],
+    [
+      55,
+      0
+    ],
+    [
+      58,
+      0
+    ],
+    [
+      61,
+      0
+    ],
+    [
+      64,
+      0
+    ],
+    [
+      67,
+      0
+    ],
+    [
+      70,
+      0
+    ],
+    [
+      73,
+      0
+    ],
+    [
+      76,
+      0
+    ],
+    [
+      79,
+      0
+    ],
+    [
+      82,
+      0
+    ],
+    [
+      85,
+      0
+    ],
+    [
+      88,
+      0
+    ],
+    [
+      91,
+      0
+    ],
+    [
+      94,
+      0
+    ],
+    [
+      97,
+      0
+    ],
+    [
+      100,
+      0
+    ],
+    [
+      103,
+      0
+    ],
+    [
+      106,
+      0
+    ],
+    [
+      109,
+      0
+    ],
+    [
+      112,
+      0
+    ],
+    [
+      115,
+      0
+    ],
+    [
+      118,
+      0
+    ],
+    [
+      121,
+      0
+    ],
+    [
+      124,
+      0
+    ],
+    [
+      127,
+      0
+    ],
+    [
+      130,
+      0
+    ],
+    [
+      133,
+      0
+    ]
+  ],
+  "skirt_overlap_sample_count": 0,
+  "max_hair_rigid_speed_mps": 0.26051475986251804,
+  "max_hair_angular_speed_radps": 1.1556673049926758,
+  "hair_rigid_positions": {
+    "1": {
+      "右髪1": [
+        -0.09936,
+        0.0885601,
+        1.0871999
+      ],
+      "右髪2": [
+        -0.1584,
+        0.16272,
+        0.9194399
+      ],
+      "右髪3": [
+        -0.18,
+        0.17712,
+        0.7595999
+      ],
+      "左髪1": [
+        0.09936,
+        0.0885601,
+        1.0871999
+      ],
+      "左髪2": [
+        0.1584,
+        0.16272,
+        0.9194399
+      ],
+      "左髪3": [
+        0.18,
+        0.17712,
+        0.7595999
+      ]
+    },
+    "2": {
+      "右髪1": [
+        -0.1016789,
+        0.09048,
+        1.0880507
+      ],
+      "右髪2": [
+        -0.163939,
+        0.1671238,
+        0.9232913
+      ],
+      "右髪3": [
+        -0.186055,
+        0.1818582,
+        0.7634529
+      ],
+      "左髪1": [
+        0.1016785,
+        0.0904807,
+        1.0880507
+      ],
+      "左髪2": [
+        0.163939,
+        0.1671237,
+        0.9232844
+      ],
+      "左髪3": [
+        0.1860519,
+        0.1818514,
+        0.7634618
+      ]
+    },
+    "3": {
+      "右髪1": [
+        -0.1019798,
+        0.090624,
+        1.0849885
+      ],
+      "右髪2": [
+        -0.1665264,
+        0.1688768,
+        0.9212397
+      ],
+      "右髪3": [
+        -0.1929533,
+        0.1870211,
+        0.762474
+      ],
+      "左髪1": [
+        0.1019792,
+        0.0906246,
+        1.0849886
+      ],
+      "左髪2": [
+        0.1665304,
+        0.1688793,
+        0.9212365
+      ],
+      "左髪3": [
+        0.1929621,
+        0.1870186,
+        0.7624831
+      ]
+    },
+    "7": {
+      "右髪1": [
+        -0.1021765,
+        0.090467,
+        1.0733545
+      ],
+      "右髪2": [
+        -0.1667424,
+        0.1677261,
+        0.9093508
+      ],
+      "右髪3": [
+        -0.1925298,
+        0.1840041,
+        0.7502348
+      ],
+      "左髪1": [
+        0.1021765,
+        0.090467,
+        1.0733545
+      ],
+      "左髪2": [
+        0.1667437,
+        0.1677244,
+        0.9093437
+      ],
+      "左髪3": [
+        0.1925289,
+        0.1839935,
+        0.7502444
+      ]
+    },
+    "35": {
+      "右髪1": [
+        -0.0357681,
+        0.0762258,
+        1.0613986
+      ],
+      "右髪2": [
+        -0.1212428,
+        0.1498844,
+        0.9055046
+      ],
+      "右髪3": [
+        -0.1596627,
+        0.168509,
+        0.749218
+      ],
+      "左髪1": [
+        0.1661832,
+        0.1016803,
+        1.0495325
+      ],
+      "左髪2": [
+        0.2082162,
+        0.1870094,
+        0.8821408
+      ],
+      "左髪3": [
+        0.2211303,
+        0.2066908,
+        0.7218653
+      ]
+    },
+    "44": {
+      "右髪1": [
+        -0.0358144,
+        0.076167,
+        1.0659884
+      ],
+      "右髪2": [
+        -0.1214467,
+        0.1495313,
+        0.9100571
+      ],
+      "右髪3": [
+        -0.1599972,
+        0.1677901,
+        0.7537605
+      ],
+      "左髪1": [
+        0.1661274,
+        0.1017272,
+        1.0541317
+      ],
+      "左髪2": [
+        0.2079691,
+        0.187276,
+        0.8867959
+      ],
+      "左髪3": [
+        0.2206643,
+        0.2072852,
+        0.7265501
+      ]
+    },
+    "133": {
+      "右髪1": [
+        -0.1021458,
+        0.0905005,
+        1.0913309
+      ],
+      "右髪2": [
+        -0.166739,
+        0.1680295,
+        0.927411
+      ],
+      "右髪3": [
+        -0.1926937,
+        0.184773,
+        0.7683761
+      ],
+      "左髪1": [
+        0.1021226,
+        0.0905264,
+        1.0913314
+      ],
+      "左髪2": [
+        0.1666302,
+        0.1681466,
+        0.9274169
+      ],
+      "左髪3": [
+        0.1924569,
+        0.1850204,
+        0.7683964
+      ]
+    }
+  },
+  "hair_rigid_rotations": {
+    "1": {
+      "右髪1": [
+        1.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "右髪2": [
+        1.0,
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "右髪3": [
+        1.0,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "左髪1": [
+        1.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "左髪2": [
+        1.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "左髪3": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2": {
+      "右髪1": [
+        0.9998145,
+        0.0125418,
+        0.0145532,
+        0.0013603
+      ],
+      "右髪2": [
+        0.9999919,
+        0.0025909,
+        0.0030527,
+        0.0004111
+      ],
+      "右髪3": [
+        0.9999998,
+        -0.0005339,
+        2.58e-05,
+        0.0002612
+      ],
+      "左髪1": [
+        0.9998146,
+        0.0125447,
+        -0.0145492,
+        -0.0013597
+      ],
+      "左髪2": [
+        0.9999919,
+        0.0025847,
+        -0.0030549,
+        -0.0004116
+      ],
+      "左髪3": [
+        0.9999998,
+        -0.0005414,
+        -1.82e-05,
+        -0.0002711
+      ]
+    },
+    "3": {
+      "右髪1": [
+        0.9997714,
+        0.0135894,
+        0.0164044,
+        0.0018647
+      ],
+      "右髪2": [
+        0.9998094,
+        0.0123433,
+        0.0150432,
+        0.0016229
+      ],
+      "右髪3": [
+        0.9998209,
+        0.0116422,
+        0.0147891,
+        0.0019831
+      ],
+      "左髪1": [
+        0.9997714,
+        0.013594,
+        -0.016401,
+        -0.0018651
+      ],
+      "左髪2": [
+        0.9998088,
+        0.0123513,
+        -0.0150701,
+        -0.001625
+      ],
+      "左髪3": [
+        0.9998207,
+        0.0116314,
+        -0.014809,
+        -0.0020014
+      ]
+    },
+    "7": {
+      "右髪1": [
+        0.9997649,
+        0.0125787,
+        0.0175306,
+        0.002187
+      ],
+      "右髪2": [
+        0.9998794,
+        0.0073939,
+        0.0134412,
+        0.0024144
+      ],
+      "右髪3": [
+        0.9999092,
+        0.0050075,
+        0.0122475,
+        0.0025489
+      ],
+      "左髪1": [
+        0.9997648,
+        0.0125784,
+        -0.0175304,
+        -0.0021892
+      ],
+      "左髪2": [
+        0.9998795,
+        0.007388,
+        -0.0134385,
+        -0.0024275
+      ],
+      "左髪3": [
+        0.9999091,
+        0.004999,
+        -0.0122479,
+        -0.0025947
+      ]
+    },
+    "35": {
+      "右髪1": [
+        0.9956994,
+        0.0315593,
+        0.0517328,
+        0.0700742
+      ],
+      "右髪2": [
+        0.996115,
+        0.027546,
+        0.0468615,
+        0.0692829
+      ],
+      "右髪3": [
+        0.9962911,
+        0.0252387,
+        0.0446004,
+        0.0691221
+      ],
+      "左髪1": [
+        0.9975055,
+        0.0155785,
+        0.0184773,
+        0.0663229
+      ],
+      "左髪2": [
+        0.9975736,
+        0.0105551,
+        0.0198603,
+        0.0658874
+      ],
+      "左髪3": [
+        0.9976167,
+        0.0081204,
+        0.0203959,
+        0.0654137
+      ]
+    },
+    "44": {
+      "右髪1": [
+        0.9956588,
+        0.0313109,
+        0.0519048,
+        0.0706329
+      ],
+      "右髪2": [
+        0.9960431,
+        0.0266376,
+        0.0470913,
+        0.0705045
+      ],
+      "右髪3": [
+        0.9962103,
+        0.0243431,
+        0.0451189,
+        0.0702629
+      ],
+      "左髪1": [
+        0.9974715,
+        0.0158781,
+        0.0186976,
+        0.0667008
+      ],
+      "左髪2": [
+        0.9975213,
+        0.0114451,
+        0.0203207,
+        0.0663876
+      ],
+      "左髪3": [
+        0.9975482,
+        0.0092435,
+        0.0210117,
+        0.0661107
+      ]
+    },
+    "133": {
+      "右髪1": [
+        0.9997648,
+        0.0127666,
+        0.0174265,
+        0.0019102
+      ],
+      "右髪2": [
+        0.9998614,
+        0.0086713,
+        0.014085,
+        0.0018759
+      ],
+      "右髪3": [
+        0.9998954,
+        0.0064702,
+        0.0128066,
+        0.0018039
+      ],
+      "左髪1": [
+        0.9997651,
+        0.0129237,
+        -0.0173063,
+        -0.0018227
+      ],
+      "左髪2": [
+        0.9998631,
+        0.0089997,
+        -0.0137788,
+        -0.001691
+      ],
+      "左髪3": [
+        0.9998981,
+        0.0069148,
+        -0.0124013,
+        -0.0014683
+      ]
+    }
+  },
+  "gravity_z": -9.81,
+  "scope": "Hair_4/Hair_7 below rest height 13.4 PMX units against body and clothing surfaces",
+  "hair_triangles": 15214,
+  "target_triangles": 41259,
+  "rest_crossing_pairs": 0,
+  "distinct_pairs_absent_at_rest": 351,
+  "worst_frame": {
+    "frame": 46,
+    "crossing_pairs": 49,
+    "pairs_absent_at_rest": 49,
+    "new_since_previous_frame": 2,
+    "by_target": {
+      "Sleeves_5": 49
+    }
+  },
+  "frame_results": [
+    {
+      "frame": 1,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 2,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 3,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 4,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 5,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 6,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 7,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 8,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 9,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 10,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 11,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 12,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 13,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 14,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 15,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 16,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 17,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 18,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 19,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 20,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 21,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 22,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 23,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 24,
+      "crossing_pairs": 9,
+      "pairs_absent_at_rest": 9,
+      "new_since_previous_frame": 9,
+      "by_target": {
+        "Sleeves_5": 9
+      }
+    },
+    {
+      "frame": 25,
+      "crossing_pairs": 19,
+      "pairs_absent_at_rest": 19,
+      "new_since_previous_frame": 15,
+      "by_target": {
+        "Sleeves_5": 19
+      }
+    },
+    {
+      "frame": 26,
+      "crossing_pairs": 29,
+      "pairs_absent_at_rest": 29,
+      "new_since_previous_frame": 24,
+      "by_target": {
+        "Sleeves_5": 29
+      }
+    },
+    {
+      "frame": 27,
+      "crossing_pairs": 21,
+      "pairs_absent_at_rest": 21,
+      "new_since_previous_frame": 14,
+      "by_target": {
+        "Sleeves_5": 21
+      }
+    },
+    {
+      "frame": 28,
+      "crossing_pairs": 33,
+      "pairs_absent_at_rest": 33,
+      "new_since_previous_frame": 26,
+      "by_target": {
+        "Sleeves_5": 33
+      }
+    },
+    {
+      "frame": 29,
+      "crossing_pairs": 41,
+      "pairs_absent_at_rest": 41,
+      "new_since_previous_frame": 23,
+      "by_target": {
+        "Sleeves_5": 41
+      }
+    },
+    {
+      "frame": 30,
+      "crossing_pairs": 32,
+      "pairs_absent_at_rest": 32,
+      "new_since_previous_frame": 25,
+      "by_target": {
+        "Sleeves_5": 32
+      }
+    },
+    {
+      "frame": 31,
+      "crossing_pairs": 34,
+      "pairs_absent_at_rest": 34,
+      "new_since_previous_frame": 23,
+      "by_target": {
+        "Sleeves_5": 34
+      }
+    },
+    {
+      "frame": 32,
+      "crossing_pairs": 36,
+      "pairs_absent_at_rest": 36,
+      "new_since_previous_frame": 6,
+      "by_target": {
+        "Sleeves_5": 36
+      }
+    },
+    {
+      "frame": 33,
+      "crossing_pairs": 33,
+      "pairs_absent_at_rest": 33,
+      "new_since_previous_frame": 2,
+      "by_target": {
+        "Sleeves_5": 33
+      }
+    },
+    {
+      "frame": 34,
+      "crossing_pairs": 35,
+      "pairs_absent_at_rest": 35,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 35
+      }
+    },
+    {
+      "frame": 35,
+      "crossing_pairs": 39,
+      "pairs_absent_at_rest": 39,
+      "new_since_previous_frame": 4,
+      "by_target": {
+        "Sleeves_5": 39
+      }
+    },
+    {
+      "frame": 36,
+      "crossing_pairs": 37,
+      "pairs_absent_at_rest": 37,
+      "new_since_previous_frame": 0,
+      "by_target": {
+        "Sleeves_5": 37
+      }
+    },
+    {
+      "frame": 37,
+      "crossing_pairs": 36,
+      "pairs_absent_at_rest": 36,
+      "new_since_previous_frame": 0,
+      "by_target": {
+        "Sleeves_5": 36
+      }
+    },
+    {
+      "frame": 38,
+      "crossing_pairs": 37,
+      "pairs_absent_at_rest": 37,
+      "new_since_previous_frame": 5,
+      "by_target": {
+        "Sleeves_5": 37
+      }
+    },
+    {
+      "frame": 39,
+      "crossing_pairs": 37,
+      "pairs_absent_at_rest": 37,
+      "new_since_previous_frame": 0,
+      "by_target": {
+        "Sleeves_5": 37
+      }
+    },
+    {
+      "frame": 40,
+      "crossing_pairs": 38,
+      "pairs_absent_at_rest": 38,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 38
+      }
+    },
+    {
+      "frame": 41,
+      "crossing_pairs": 41,
+      "pairs_absent_at_rest": 41,
+      "new_since_previous_frame": 5,
+      "by_target": {
+        "Sleeves_5": 41
+      }
+    },
+    {
+      "frame": 42,
+      "crossing_pairs": 41,
+      "pairs_absent_at_rest": 41,
+      "new_since_previous_frame": 1,
+      "by_target": {
+        "Sleeves_5": 41
+      }
+    },
+    {
+      "frame": 43,
+      "crossing_pairs": 47,
+      "pairs_absent_at_rest": 47,
+      "new_since_previous_frame": 13,
+      "by_target": {
+        "Sleeves_5": 47
+      }
+    },
+    {
+      "frame": 44,
+      "crossing_pairs": 46,
+      "pairs_absent_at_rest": 46,
+      "new_since_previous_frame": 9,
+      "by_target": {
+        "Sleeves_5": 46
+      }
+    },
+    {
+      "frame": 45,
+      "crossing_pairs": 48,
+      "pairs_absent_at_rest": 48,
+      "new_since_previous_frame": 6,
+      "by_target": {
+        "Sleeves_5": 48
+      }
+    },
+    {
+      "frame": 46,
+      "crossing_pairs": 49,
+      "pairs_absent_at_rest": 49,
+      "new_since_previous_frame": 2,
+      "by_target": {
+        "Sleeves_5": 49
+      }
+    },
+    {
+      "frame": 47,
+      "crossing_pairs": 28,
+      "pairs_absent_at_rest": 28,
+      "new_since_previous_frame": 21,
+      "by_target": {
+        "Sleeves_5": 28
+      }
+    },
+    {
+      "frame": 48,
+      "crossing_pairs": 35,
+      "pairs_absent_at_rest": 35,
+      "new_since_previous_frame": 24,
+      "by_target": {
+        "Sleeves_5": 35
+      }
+    },
+    {
+      "frame": 49,
+      "crossing_pairs": 34,
+      "pairs_absent_at_rest": 34,
+      "new_since_previous_frame": 25,
+      "by_target": {
+        "Sleeves_5": 34
+      }
+    },
+    {
+      "frame": 50,
+      "crossing_pairs": 23,
+      "pairs_absent_at_rest": 23,
+      "new_since_previous_frame": 14,
+      "by_target": {
+        "Sleeves_5": 23
+      }
+    },
+    {
+      "frame": 51,
+      "crossing_pairs": 23,
+      "pairs_absent_at_rest": 23,
+      "new_since_previous_frame": 22,
+      "by_target": {
+        "Sleeves_5": 23
+      }
+    },
+    {
+      "frame": 52,
+      "crossing_pairs": 14,
+      "pairs_absent_at_rest": 14,
+      "new_since_previous_frame": 9,
+      "by_target": {
+        "Sleeves_5": 14
+      }
+    },
+    {
+      "frame": 53,
+      "crossing_pairs": 2,
+      "pairs_absent_at_rest": 2,
+      "new_since_previous_frame": 2,
+      "by_target": {
+        "Sleeves_5": 2
+      }
+    },
+    {
+      "frame": 54,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 55,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 56,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 57,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 58,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 59,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 60,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 61,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 62,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 63,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 64,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 65,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 66,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 67,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 68,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 69,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 70,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 71,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 72,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 73,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 74,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 75,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 76,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 77,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 78,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 79,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 80,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 81,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 82,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 83,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 84,
+      "crossing_pairs": 10,
+      "pairs_absent_at_rest": 10,
+      "new_since_previous_frame": 10,
+      "by_target": {
+        "Sleeves_5": 10
+      }
+    },
+    {
+      "frame": 85,
+      "crossing_pairs": 13,
+      "pairs_absent_at_rest": 13,
+      "new_since_previous_frame": 11,
+      "by_target": {
+        "Sleeves_5": 13
+      }
+    },
+    {
+      "frame": 86,
+      "crossing_pairs": 12,
+      "pairs_absent_at_rest": 12,
+      "new_since_previous_frame": 11,
+      "by_target": {
+        "Sleeves_5": 12
+      }
+    },
+    {
+      "frame": 87,
+      "crossing_pairs": 17,
+      "pairs_absent_at_rest": 17,
+      "new_since_previous_frame": 13,
+      "by_target": {
+        "Sleeves_5": 17
+      }
+    },
+    {
+      "frame": 88,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 26,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 89,
+      "crossing_pairs": 32,
+      "pairs_absent_at_rest": 32,
+      "new_since_previous_frame": 2,
+      "by_target": {
+        "Sleeves_5": 32
+      }
+    },
+    {
+      "frame": 90,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 91,
+      "crossing_pairs": 30,
+      "pairs_absent_at_rest": 30,
+      "new_since_previous_frame": 4,
+      "by_target": {
+        "Sleeves_5": 30
+      }
+    },
+    {
+      "frame": 92,
+      "crossing_pairs": 30,
+      "pairs_absent_at_rest": 30,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 30
+      }
+    },
+    {
+      "frame": 93,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 1,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 94,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 95,
+      "crossing_pairs": 32,
+      "pairs_absent_at_rest": 32,
+      "new_since_previous_frame": 5,
+      "by_target": {
+        "Sleeves_5": 32
+      }
+    },
+    {
+      "frame": 96,
+      "crossing_pairs": 32,
+      "pairs_absent_at_rest": 32,
+      "new_since_previous_frame": 4,
+      "by_target": {
+        "Sleeves_5": 32
+      }
+    },
+    {
+      "frame": 97,
+      "crossing_pairs": 30,
+      "pairs_absent_at_rest": 30,
+      "new_since_previous_frame": 5,
+      "by_target": {
+        "Sleeves_5": 30
+      }
+    },
+    {
+      "frame": 98,
+      "crossing_pairs": 30,
+      "pairs_absent_at_rest": 30,
+      "new_since_previous_frame": 3,
+      "by_target": {
+        "Sleeves_5": 30
+      }
+    },
+    {
+      "frame": 99,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 1,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 100,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 0,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 101,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 0,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 102,
+      "crossing_pairs": 31,
+      "pairs_absent_at_rest": 31,
+      "new_since_previous_frame": 1,
+      "by_target": {
+        "Sleeves_5": 31
+      }
+    },
+    {
+      "frame": 103,
+      "crossing_pairs": 29,
+      "pairs_absent_at_rest": 29,
+      "new_since_previous_frame": 1,
+      "by_target": {
+        "Sleeves_5": 29
+      }
+    },
+    {
+      "frame": 104,
+      "crossing_pairs": 23,
+      "pairs_absent_at_rest": 23,
+      "new_since_previous_frame": 14,
+      "by_target": {
+        "Sleeves_5": 23
+      }
+    },
+    {
+      "frame": 105,
+      "crossing_pairs": 16,
+      "pairs_absent_at_rest": 16,
+      "new_since_previous_frame": 8,
+      "by_target": {
+        "Sleeves_5": 16
+      }
+    },
+    {
+      "frame": 106,
+      "crossing_pairs": 12,
+      "pairs_absent_at_rest": 12,
+      "new_since_previous_frame": 7,
+      "by_target": {
+        "Sleeves_5": 12
+      }
+    },
+    {
+      "frame": 107,
+      "crossing_pairs": 15,
+      "pairs_absent_at_rest": 15,
+      "new_since_previous_frame": 9,
+      "by_target": {
+        "Sleeves_5": 15
+      }
+    },
+    {
+      "frame": 108,
+      "crossing_pairs": 15,
+      "pairs_absent_at_rest": 15,
+      "new_since_previous_frame": 11,
+      "by_target": {
+        "Sleeves_5": 15
+      }
+    },
+    {
+      "frame": 109,
+      "crossing_pairs": 10,
+      "pairs_absent_at_rest": 10,
+      "new_since_previous_frame": 7,
+      "by_target": {
+        "Sleeves_5": 10
+      }
+    },
+    {
+      "frame": 110,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 111,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 112,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 113,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 114,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 115,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 116,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 117,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 118,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 119,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 120,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 121,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 122,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 123,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 124,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 125,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 126,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 127,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 128,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 129,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 130,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 131,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 132,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    },
+    {
+      "frame": 133,
+      "crossing_pairs": 0,
+      "pairs_absent_at_rest": 0,
+      "new_since_previous_frame": 0,
+      "by_target": {}
+    }
+  ],
+  "limitations": "Surface crossings only; containment and clearance without crossings are not detected."
+}

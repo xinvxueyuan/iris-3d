@@ -10,6 +10,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--source', type=Path, required=True)
 parser.add_argument('--glb', type=Path)
 parser.add_argument('--previews', type=Path)
+parser.add_argument('--tangents', action='store_true', help='Include explicit glTF tangent attributes')
 parser.add_argument('--execute', action='store_true')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 outputs = [p for p in (args.glb, args.previews) if p]
@@ -31,7 +32,8 @@ if args.glb:
     args.glb.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=str(args.glb.resolve()), export_format='GLB',
         export_skins=True, export_morph=True, export_animations=False,
-        export_yup=True, export_cameras=False, export_lights=False, use_selection=True)
+        export_yup=True, export_cameras=False, export_lights=False, use_selection=True,
+        export_tangents=args.tangents)
 if args.previews:
     scene = bpy.context.scene
     scene.render.engine = 'BLENDER_WORKBENCH'

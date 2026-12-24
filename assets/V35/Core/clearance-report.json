@@ -1,0 +1,12 @@
+{
+  "initial_crossings": 146,
+  "seeds": 4,
+  "maximum_shift_m": 0.007655183784663677,
+  "vertices_above_1um": {
+    "Module_Hair_Hair": 0,
+    "Module_Hair_Hair.001": 0,
+    "Module_Hair_Hair.002": 396999,
+    "Module_Wisps_Hair": 3440
+  },
+  "method": "rear surface ray constraints with Gaussian falloff"
+}

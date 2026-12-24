@@ -1,6 +1,17 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。当前交付为 V34，V33 和 V32 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。当前交付为 V35，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V35 资产
+
+- [通用 GLB](assets/V35/Core/Iris-Production-V35.glb) · [Blender 源工程](assets/V35/Core/Iris-Production-V34.blend)
+- [Check 动作 GLB](assets/V35/Core/motion/Iris-Check.glb) · [Reach 动作 GLB](assets/V35/Core/motion/Iris-Reach.glb)
+- [MMD 标准版](assets/V35/MMD/standard/Iris-V34.pmx) · [MMD 物理版](assets/V35/MMD/physics/Iris-V34.pmx)
+- [GLB 表面一致性检查](assets/V35/Core/glb-surface-parity.json) · [验证报告](assets/V35/Core/gltf-validation.json) · [V35 SHA-256](assets/V35/SHA256SUMS)
+
+V35 为 GLB 兼容性修订。导出显式切线，将 17 个蒙皮网格移到场景根节点，并为 90 个非单位切线生成垂直于法线的备用方向。静态及两份动作 GLB 均为 0 错误、0 警告，仍有 36 个信息项。与 V34 对照的 34,596,630 个三角形角点中，位置、法线、UV、蒙皮及表情属性的最大分量差均为 0。
+
+显式切线使静态 GLB 从约 555 MB 增至约 655 MB。Blender 源工程、MMD 文件和动作来源沿用 V34，文件名保留 V34。原生 MMD 回放仍未验证。
 
 ## V34 资产
 
@@ -44,4 +55,4 @@ V34 使用 `tools/shape_hair_clearance.py` 和 `tools/shape_hair_clearance_core.
 
 [头发碰撞实验](reports/hair-collision-study.json) 按发束骨骼汇总了剩余交叉，并比较袖子碰撞体、末端半径和关节角度限制。候选未同时改善两段动作，公开资产继续使用 V34。可用 `tools/audit_hair_motion.py --segment-report` 复核分组统计。
 
-此交付分支包含 V32 至 V34 资产和复建工具。更早的实验资产保留在本地开发历史中。
+此交付分支包含 V32 至 V35 资产和复建工具。更早的实验资产保留在本地开发历史中。

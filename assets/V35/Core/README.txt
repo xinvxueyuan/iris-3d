@@ -1,0 +1,1 @@
+Iris V35 GLB. Explicit tangents and root-level skinned meshes improve glTF portability. The Blender source and geometry are inherited from V34. Check and Reach use V34 motion. The MMD package is unchanged from V34.
