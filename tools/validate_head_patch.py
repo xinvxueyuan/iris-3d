@@ -28,7 +28,8 @@ report = {'glb':record(glb,'EYE_GLB_VALIDATION '),'pmx':{}}
 for kind in ('standard','physics'):
     output = run([root/'tools/apply_eye_patch_pmx.py','--source',root/f'assets/V68/MMD/{kind}/Iris-V68.pmx',
         '--parser',a.parser.resolve(),'--patch',a.patch.resolve(),
-        '--expressions',root/'source/core-expressions.json','--output',a.output.with_suffix('.pmx').resolve(),
+        '--expressions',root/'source/core-expressions.json',
+        '--output',(a.output.with_suffix('')/'model.pmx').resolve(),
         '--validate-memory'])
     report['pmx'][kind] = record(output,'EYE_PMX_ROUNDTRIP ')
 log = a.review_log.read_text(encoding='utf-8-sig')

@@ -1,0 +1,29 @@
+{
+  "patch_sha256": "43bb20b0ab6f46d4523e608ea1882e7f56c1e8d4d98e075841fd8421e9d5558f",
+  "vertices": 17415,
+  "max_weight_error": 2.9802322387695312e-08,
+  "max_sum_error": 4.316780177759938e-08,
+  "max_influences": 4,
+  "orientation": {
+    "Iris_1": {
+      "triangles": 1386,
+      "opposed_normals": 0,
+      "minimum_dot": 0.99557785091975
+    },
+    "EyePatch_Sclera": {
+      "triangles": 7936,
+      "opposed_normals": 0,
+      "minimum_dot": 0.9968785505662627
+    },
+    "EyePatch_Lash": {
+      "triangles": 164,
+      "opposed_normals": 0,
+      "minimum_dot": 0.04086782686484971
+    },
+    "Iris_Ears": {
+      "triangles": 26164,
+      "opposed_normals": 42,
+      "minimum_dot": -0.4884528019659709
+    }
+  }
+}

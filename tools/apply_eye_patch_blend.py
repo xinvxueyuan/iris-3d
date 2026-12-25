@@ -18,6 +18,7 @@ p.add_argument('--execute', action='store_true')
 p.add_argument('--verify', action='store_true')
 p.add_argument('--review', action='store_true', help='Render small review images to the output directory')
 p.add_argument('--review-skin-only', action='store_true', help='Hide the source face during diagnostic review')
+p.add_argument('--review-no-legacy-neck', action='store_true', help='Review the Core body without the legacy neck')
 p.add_argument('--review-labels', nargs='+')
 p.add_argument('--samples', type=int, default=16)
 a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -25,6 +26,12 @@ if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
     raise SystemExit('Invalid paths')
 bpy.ops.wm.open_mainfile(filepath=str(a.source.resolve()))
 patch = load_patch(a.patch)
+if 'neck_interface_version' in patch:
+    if int(patch['neck_interface_version']) not in (1, 2):
+        raise ValueError('Unsupported neck interface')
+    legacy_neck = bpy.data.objects['Module_Body_Skin']
+    legacy_neck.hide_render = True
+    legacy_neck.hide_viewport = True
 lookup = SourceLookup(patch)
 obj = bpy.data.objects['Module_Face_Expressions']
 mesh = obj.data
@@ -165,15 +172,25 @@ data.normals_split_custom_set_from_vertices(patch['normals'].tolist())
 new = bpy.data.objects.new('Module_Eye_Patch', data)
 bpy.context.scene.collection.objects.link(new)
 rig = bpy.data.objects['Iris']
-group = new.vertex_groups.new(name='Head')
-if 'head_weights' in patch:
+if 'skin_joint_weights' in patch:
+    names = list(map(str, patch['skin_joint_names']))
+    if any(name not in rig.data.bones for name in names):
+        raise ValueError('Missing skin joint')
+    groups = [new.vertex_groups.new(name=name) for name in names]
+    for i, (ids, weights) in enumerate(zip(patch['skin_joint_ids'], patch['skin_joint_weights'])):
+        for j, w in zip(ids, weights):
+            if w > 1e-7:
+                groups[j].add([i], float(w), 'REPLACE')
+else:
+    group = new.vertex_groups.new(name='Head')
+if 'skin_joint_weights' not in patch and 'head_weights' in patch:
     neck_group = new.vertex_groups.new(name='Neck')
     for i,w in enumerate(patch['head_weights']):
         if w>1e-6:
             group.add([i],float(w),'REPLACE')
         if w<1-1e-6:
             neck_group.add([i],float(1-w),'REPLACE')
-else:
+elif 'skin_joint_weights' not in patch:
     group.add(list(range(len(data.vertices))), 1., 'REPLACE')
 mod = new.modifiers.new('Skin', 'ARMATURE')
 mod.object = rig
@@ -234,6 +251,8 @@ if a.execute and a.review:
             ob.hide_render = True
     if a.review_skin_only:
         obj.hide_render = True
+    if 'neck_interface_version' in patch or a.review_no_legacy_neck:
+        bpy.data.objects['Module_Body_Skin'].hide_render = True
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = max(1,min(64,a.samples))
     scene.cycles.use_denoising = True
@@ -260,6 +279,8 @@ if a.execute and a.review:
     a.output.mkdir(parents=True)
     for label, direction, pose, gaze in [
             ('body-quarter',(.8,-2,.12),None,None),
+            ('neck-front',(0,-2,.1),None,None), ('neck-side',(2,0,.1),None,None),
+            ('neck-rear',(.15,2,.1),None,None), ('neck-quarter',(.8,-2,.2),None,None),
             ('front-open',(0,-2,0),None,None), ('quarter-open',(.8,-2,.12),None,None),
             ('side-open',(2,-.12,.08),None,None),
             ('front-half',(0,-2,0),'Blink',None), ('quarter-closed',(.8,-2,.12),'Blink',None),
@@ -277,6 +298,10 @@ if a.execute and a.review:
             target = Vector((0,0,.80))
             cam.data.ortho_scale = 1.85
             scene.render.resolution_x, scene.render.resolution_y = 720, 900
+        elif label.startswith('neck-'):
+            target = Vector((0,-.015,1.375))
+            cam.data.ortho_scale = .24
+            scene.render.resolution_x, scene.render.resolution_y = 640, 560
         else:
             target = Vector((0,-.06,1.485))
             cam.data.ortho_scale = .36

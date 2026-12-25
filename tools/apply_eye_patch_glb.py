@@ -12,6 +12,7 @@ import numpy as np
 from eye_patch_common import FaceCuts, SourceLookup, blender_from_gltf, gltf, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import face_uv
+from patch_normals import morph_normal_deltas
 
 p = argparse.ArgumentParser()
 for name in ('source', 'patch', 'output'):
@@ -22,6 +23,7 @@ a = p.parse_args()
 if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
     raise SystemExit('Invalid paths')
 patch = load_patch(a.patch)
+patch_normal_morphs = morph_normal_deltas(patch) if 'neck_interface_version' in patch else None
 lookup = SourceLookup(patch)
 cuts = FaceCuts(patch['cut_faces']) if 'cut_faces' in patch else None
 payloads = []
@@ -157,12 +159,38 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
         attrs['POSITION'] = add(xyz.astype('<f4'), 5126, 'VEC3', 34962, True)
         nd = gltf(patch['normal_delta'][src])
         normal = read(attrs['NORMAL'])
+        source_tangent = read(attrs['TANGENT']) if mat == 'Iris_1' and 'TANGENT' in attrs else None
         if np.any(nd):
             normal[ids] += nd
             normal[ids] /= np.maximum(np.linalg.norm(normal[ids],axis=1)[:,None],1e-12)
             attrs['NORMAL'] = add(normal.astype('<f4'),5126,'VEC3',34962)
             if 'TANGENT' in attrs:
                 tangent = read(attrs['TANGENT'])
+                t = tangent[ids,:3]
+                t -= normal[ids]*np.sum(t*normal[ids],axis=1)[:,None]
+                tangent[ids,:3] = t/np.maximum(np.linalg.norm(t,axis=1)[:,None],1e-12)
+                attrs['TANGENT'] = add(tangent.astype('<f4'),5126,'VEC4',34962)
+        if mat == 'Iris_1' and 'cut_faces' in patch:
+            sphere = patch['vertices'][np.unique(patch['triangles'][patch['slots'] == 0])]
+            centers = []
+            for side in (-1, 1):
+                half = sphere[(sphere[:,0]+.0045)*side > 0]
+                centers.append((half.min(axis=0)+half.max(axis=0))*.5)
+            pos = blender_from_gltf(xyz[ids])
+            center = np.where((pos[:,0] > -.0045)[:,None], centers[1], centers[0])
+            analytic = (pos-center)/np.array((.021**2,.0206**2,.0168**2))
+            analytic /= np.maximum(np.linalg.norm(analytic,axis=1)[:,None],1e-12)
+            normal[ids] = gltf(analytic)
+            attrs['NORMAL'] = add(normal.astype('<f4'),5126,'VEC3',34962)
+            tri = read(prim['indices']).reshape(-1,3).astype(int)
+            q = xyz[tri]
+            cross = np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])
+            flip = (cross*normal[tri].mean(axis=1)).sum(axis=1) < 0
+            tri[flip] = tri[flip,::-1]
+            dtype = '<u2' if len(xyz)<65536 else '<u4'
+            prim['indices'] = add(tri.reshape(-1).astype(dtype),5123 if dtype=='<u2' else 5125,'SCALAR',34963)
+            if source_tangent is not None:
+                tangent = source_tangent
                 t = tangent[ids,:3]
                 t -= normal[ids]*np.sum(t*normal[ids],axis=1)[:,None]
                 tangent[ids,:3] = t/np.maximum(np.linalg.norm(t,axis=1)[:,None],1e-12)
@@ -184,6 +212,15 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
             delta = read(target['POSITION'])
             delta[ids] += gltf(correction[j+1]-correction[0])
             target['POSITION'] = add(delta.astype('<f4'), 5126, 'VEC3', 34962, True)
+            if mat == 'Iris_1' and 'cut_faces' in patch:
+                posed = blender_from_gltf(xyz[ids]+delta[ids])
+                center = np.where((posed[:,0] > -.0045)[:,None], centers[1], centers[0])
+                pn = (posed-center)/np.array((.021**2,.0206**2,.0168**2))
+                pn /= np.maximum(np.linalg.norm(pn,axis=1)[:,None],1e-12)
+                ndelta = (read(target['NORMAL']) if 'NORMAL' in target
+                          else np.zeros_like(normal))
+                ndelta[ids] = gltf(pn)-normal[ids]
+                target['NORMAL'] = add(ndelta.astype('<f4'),5126,'VEC3',34962)
         if mat == 'Face_3':
             triangles = read(prim['indices']).reshape(-1,3)
             brow = blender[triangles,2].mean(axis=1)>1.49
@@ -229,7 +266,16 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
         joints[:,0] = head
         weights = np.zeros((len(ids),4), '<f4')
         weights[:,0] = 1
-        if 'head_weights' in patch:
+        if 'skin_joint_weights' in patch:
+            joint_lookup = {doc['nodes'][node].get('name'): i for i, node in enumerate(skin['joints'])}
+            names = list(map(str, patch['skin_joint_names']))
+            if not set(names) <= joint_lookup.keys():
+                raise ValueError('Missing patch skin joints')
+            indices_by_name = np.array([joint_lookup[name] for name in names], dtype='<u2')
+            weights = patch['skin_joint_weights'][ids].astype('<f4')
+            joints = indices_by_name[patch['skin_joint_ids'][ids]]
+            joints[weights == 0] = 0
+        elif 'head_weights' in patch:
             neck = next(i for i,n in enumerate(skin['joints']) if doc['nodes'][n].get('name')=='Neck')
             weights[:,0] = patch['head_weights'][ids]
             joints[:,1] = neck
@@ -268,8 +314,12 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
             tangent /= np.maximum(np.linalg.norm(tangent,axis=1)[:,None],1e-12)
             sign = np.where(np.sum(np.cross(normal,tangent)*bitangent,axis=1)<0,-1.,1.)
             attrs['TANGENT'] = add(np.column_stack((tangent,sign)).astype('<f4'),5126,'VEC4',34962)
-        targets = [{'POSITION': add(gltf(d[ids]).astype('<f4'), 5126, 'VEC3', 34962, True)}
-                   for d in patch['morphs']]
+        targets = []
+        for k,d in enumerate(patch['morphs']):
+            target = {'POSITION': add(gltf(d[ids]).astype('<f4'), 5126, 'VEC3', 34962, True)}
+            if patch_normal_morphs is not None:
+                target['NORMAL'] = add(gltf(patch_normal_morphs[k,ids]).astype('<f4'),5126,'VEC3',34962)
+            targets.append(target)
         mesh['primitives'].append({'attributes': attrs, 'indices': add(indices,
             5123 if indices.dtype.itemsize == 2 else 5125, 'SCALAR', 34963),
             'material': material, 'mode': 4, 'targets': targets})

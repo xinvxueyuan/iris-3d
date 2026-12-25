@@ -98,6 +98,37 @@ for i, j in changed.items():
     if patch['source_materials'][j] == 'Iris_1':
         u, v = iris_uv(patch['source_positions'][j])
         model.vertices[i].uv = (float(u), float(1-v))
+if 'cut_faces' in patch:
+    # The source iris has mixed winding after reprojection onto the new globe.
+    # Orient each face outward and use the ellipsoid's analytic normal.
+    sphere = patch['vertices'][np.unique(patch['triangles'][patch['slots'] == 0])]
+    centers = {}
+    for side in (-1, 1):
+        half = sphere[(sphere[:, 0]+.0045)*side > 0]
+        centers[side] = (half.min(axis=0)+half.max(axis=0))*.5
+    offset = 0
+    for mat in model.materials:
+        count = mat.vertex_count//3
+        if mat.name_e == 'Iris_1':
+            faces = model.faces[offset:offset+count]
+            ids = {i for face in faces for i in face}
+            analytic = {}
+            for i in ids:
+                pos = from_pmx(model.vertices[i].co)
+                c = centers[1 if pos[0] > -.0045 else -1]
+                normal = (pos-c)/np.array((.021**2, .0206**2, .0168**2))
+                normal /= max(np.linalg.norm(normal), 1e-12)
+                analytic[i] = normal
+                model.vertices[i].normal = tuple(normal[[0, 2, 1]])
+            fixed = []
+            for face in faces:
+                q = np.array([from_pmx(model.vertices[i].co) for i in face])
+                cross = np.cross(q[1]-q[0], q[2]-q[0])
+                normal = sum(analytic[i] for i in face)
+                fixed.append(tuple(reversed(face)) if np.dot(cross, normal) < 0 else face)
+            model.faces[offset:offset+count] = fixed
+            break
+        offset += count
 texture_path = a.output.resolve().parent/'Iris-EyePatch-Color.png'
 texture_bytes = png_bytes(patch['iris_rgb'])
 if texture_path.exists() and texture_path.read_bytes() != texture_bytes:
@@ -125,6 +156,12 @@ model.textures.append(skin_texture)
 head = next(i for i,b in enumerate(model.bones) if b.name_e == 'Head')
 start = len(model.vertices)
 neck = next((i for i,b in enumerate(model.bones) if b.name_e=='Neck'),None)
+if 'skin_joint_weights' in patch:
+    mapping = json.loads((Path(__file__).resolve().parents[1]/'source/core-bone-map.json').read_text(encoding='utf-8'))
+    bone_lookup = {mapping[b.name]: i for i,b in enumerate(model.bones) if b.name in mapping}
+    joint_names = list(map(str, patch['skin_joint_names']))
+    if not set(joint_names) <= bone_lookup.keys():
+        raise ValueError('Missing PMX skin joint')
 for index,(pos, normal, uv) in enumerate(zip(patch['vertices'], patch['normals'], patch['uv'])):
     v = pmx.Vertex()
     v.co = tuple(to_pmx(pos))
@@ -132,7 +169,24 @@ for index,(pos, normal, uv) in enumerate(zip(patch['vertices'], patch['normals']
     v.uv = (float(uv[0]),float(1-uv[1]))
     v.weight = pmx.BoneWeight()
     w = float(patch['head_weights'][index]) if 'head_weights' in patch else 1.
-    if w<1-1e-6:
+    if 'skin_joint_weights' in patch:
+        active = [(bone_lookup[joint_names[j]], float(w)) for j,w in
+                  zip(patch['skin_joint_ids'][index], patch['skin_joint_weights'][index]) if w > 1e-7]
+        if len(active) == 1:
+            v.weight.type = pmx.BoneWeight.BDEF1
+            v.weight.bones = [active[0][0]]
+        elif len(active) == 2:
+            v.weight.type = pmx.BoneWeight.BDEF2
+            v.weight.bones = [b for b,w in active]
+            v.weight.weights = [active[0][1]]
+        else:
+            if len(active) < 3:
+                raise ValueError('Unweighted PMX vertex')
+            active += [(active[0][0], 0.)]*(4-len(active))
+            v.weight.type = pmx.BoneWeight.BDEF4
+            v.weight.bones = [b for b,w in active]
+            v.weight.weights = [w for b,w in active]
+    elif w<1-1e-6:
         if neck is None:
             raise ValueError('Missing neck bone')
         v.weight.type = pmx.BoneWeight.BDEF2
@@ -156,6 +210,12 @@ for slot, name, color in [(0,'EyePatch_Sclera',(.82,.78,.74,1)),
     mat.edge_color = (0,0,0,0)
     mat.enabled_toon_edge = False
     mat.enabled_drop_shadow = slot==2
+    if slot == 2 and 'neck_interface_version' in patch:
+        if int(patch['neck_interface_version']) not in (1, 2):
+            raise ValueError('Unsupported neck interface')
+        body = next(m for m in model.materials if m.name_e == 'Iris_Body_Skin')
+        mat.diffuse, mat.ambient = body.diffuse, body.ambient
+        mat.specular, mat.shininess = body.specular, body.shininess
     mat.vertex_count = 0
     for face in patch['triangles'][patch['slots']==slot]:
         model.faces.append(tuple(start+int(i) for i in face[::-1]))

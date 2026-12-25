@@ -1,6 +1,30 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 与 V73 提供头部与眼部实验候选。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 与 V73 提供头部与眼部实验候选，V74 改进头颈连接。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V74 头颈连接实验候选
+
+[Core 斜视](assets/V74/core-neck-quarter.png) · [Core 侧视](assets/V74/core-neck-side.png) · [Core 后视](assets/V74/core-neck-rear.png) · [MMD 斜视](assets/V74/pmx-neck-quarter.png) · [全身](assets/V74/core-body-quarter.png)
+
+[V73 Core 对照](assets/V74/baseline-core-quarter.png) · [V73 MMD 对照](assets/V74/baseline-pmx-quarter.png) · [连接与 UV](assets/V74/neck-boundary.json) · [动作审计](assets/V74/neck-motion.json) · [格式验证](assets/V74/validation.json) · [SHA-256](assets/V74/SHA256SUMS)
+
+V74 将头部边缘拟合到身体表面，匹配接触区蒙皮与肤色。Core 隐藏旧颈部模块，MMD 使用同一独立身体。补丁包含 V73 的头部重建，直接应用于 V68。生成过程还拆分了头后方的圆柱 UV 接缝。
+
+Blender 骨骼测试中，接触区相对位移差的 95 分位在转头、颈弯、抬肩和组合动作下分别由 2.893、4.644、1.373、3.670 mm 降至 0.610、0.537、0.032、0.648 mm。颈部边缘 2,108 个采样均位于身体内。头皮 26,164 个三角面无跨 UV 接缝或退化 UV。表面法线审计仍有 42 个三角面与平均顶点法线方向相反，局部光照需要继续检查。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/fit_neck_interface.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --patch assets/V73/head-patch.npz --output Iris-neck-V74.npz --match-weights --smooth-contact --match-contact --seal-rim --split-uv --compact-vertices
+```
+
+以上命令仅检查。添加 `--execute` 才写入新补丁。应用到 Core 和 MMD 的命令如下，添加 `--execute` 写入新文件。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/apply_eye_patch_blend.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --patch assets/V74/head-patch.npz --output Iris-V74.blend
+python tools/apply_eye_patch_glb.py --source assets/V68/Core/Iris-Bare-Head-V68.glb --patch assets/V74/head-patch.npz --output Iris-V74.glb
+python tools/apply_eye_patch_pmx.py --source assets/V68/MMD/standard/Iris-V68.pmx --parser $env:PMX_PARSER --patch assets/V74/head-patch.npz --expressions source/core-expressions.json --output Iris-V74.pmx
+```
+
+物理版使用 `assets/V68/MMD/physics/Iris-V68.pmx`。预览使用 Blender 光照，MMD 图由实际 PMX 转换结果渲染。原生 MMD 回放、极端动作和完整物理模拟仍需验证。头部与身体保持独立网格，接触区仍可能出现细微接缝。
 
 ## V73 解剖头部实验候选
 

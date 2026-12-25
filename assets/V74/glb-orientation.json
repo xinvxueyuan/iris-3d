@@ -1,0 +1,50 @@
+{
+  "patch_sha256": "43bb20b0ab6f46d4523e608ea1882e7f56c1e8d4d98e075841fd8421e9d5558f",
+  "materials": {
+    "Iris_1": {
+      "triangles": 1386,
+      "degenerate": 0,
+      "opposed_normals": 0,
+      "minimum_dot": 0.9955790042877197,
+      "morph_normal_length_error": 5.960464477539063e-08
+    },
+    "EyePatch_Sclera": {
+      "triangles": 7936,
+      "degenerate": 0,
+      "opposed_normals": 0,
+      "minimum_dot": 0.9968786835670471,
+      "morph_normal_length_error": 1.1920928955078125e-07
+    },
+    "EyePatch_Lash": {
+      "triangles": 164,
+      "degenerate": 0,
+      "opposed_normals": 0,
+      "minimum_dot": 0.0408686064183712,
+      "morph_normal_length_error": 1.1920928955078125e-07
+    },
+    "Iris_Face_Skin": {
+      "triangles": 26164,
+      "degenerate": 0,
+      "opposed_normals": 42,
+      "minimum_dot": -0.4889471232891083,
+      "morph_normal_length_error": 1.7881393432617188e-07
+    }
+  },
+  "weights": {
+    "EyePatch_Sclera": {
+      "vertices": 3972,
+      "max_weight_error": 0.0,
+      "max_influences": 1
+    },
+    "EyePatch_Lash": {
+      "vertices": 168,
+      "max_weight_error": 0.0,
+      "max_influences": 1
+    },
+    "Iris_Face_Skin": {
+      "vertices": 13275,
+      "max_weight_error": 0.0,
+      "max_influences": 4
+    }
+  }
+}
