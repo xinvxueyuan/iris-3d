@@ -11,6 +11,8 @@ from mathutils.bvhtree import BVHTree
 p=argparse.ArgumentParser()
 for n in ('source','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--execute',action='store_true')
+p.add_argument('--smooth-transition',action='store_true')
+p.add_argument('--preview-render',action='store_true',help='Write a small review image instead of a Blender project')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 if not a.source.is_file() or a.output.exists():raise SystemExit('Invalid paths')
 bpy.ops.wm.open_mainfile(filepath=str(a.source.resolve()))
@@ -114,6 +116,16 @@ for i in brow_ids:
     change=np.array((0.,hit.y-.0012-pos[1],0.))
     verts[i]=pos+change
     for values in key_co:values[i]=np.array(values[i])+change
+if a.smooth_transition:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'pipeline'))
+    from scalp_smoothing import smooth_scalp
+    skin_faces=[f for f,mat in zip(faces,material_ids) if mat==cap_mat]
+    change=smooth_scalp(np.array(verts),skin_faces)
+    # Only the complexion participates; leave eyes, brows and mouth unchanged.
+    skin_ids={i for f in skin_faces for i in f}
+    for i in skin_ids:
+        verts[i]=np.array(verts[i])+change[i]
+        for values in key_co:values[i]=np.array(values[i])+change[i]
 mesh=bpy.data.meshes.new('Continuous bare head')
 mesh.from_pydata(np.array(verts).tolist(),[],faces);mesh.update()
 for mat in mats:mesh.materials.append(mat)
@@ -141,5 +153,25 @@ report={'boundary_vertices':len(rim),'vertices':len(verts),'shape_keys':len(key_
 print('BARE_HEAD_BRIDGE',json.dumps(report),flush=True)
 if a.execute:
     a.output.mkdir(parents=True);bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str((a.output/'Iris-Bare-Head.blend').resolve()),compress=True)
+    if a.preview_render:
+        from mathutils import Vector
+        scene=bpy.context.scene
+        keep={'Module_Face_Expressions','Module_Body_Anatomy','Module_Hands_Skin'}
+        for ob in scene.objects:
+            if ob.type=='MESH':ob.hide_render=ob.name not in keep
+        scene.render.engine='BLENDER_WORKBENCH'
+        scene.display.shading.light='STUDIO'
+        scene.display.shading.show_cavity=True
+        scene.display.shading.cavity_type='BOTH'
+        scene.render.resolution_x=640;scene.render.resolution_y=640
+        scene.render.resolution_percentage=100
+        cam=bpy.data.objects.new('Review camera',bpy.data.cameras.new('Review camera'))
+        scene.collection.objects.link(cam);scene.camera=cam;cam.data.type='ORTHO'
+        cam.data.ortho_scale=.32
+        target=Vector((0,-.015,1.505));cam.location=target+Vector((1,-2,.2))
+        cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
+        scene.render.filepath=str((a.output/'quarter.png').resolve())
+        bpy.ops.render.render(write_still=True)
+    else:
+        bpy.ops.wm.save_as_mainfile(filepath=str((a.output/'Iris-Bare-Head.blend').resolve()),compress=True)
     (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
