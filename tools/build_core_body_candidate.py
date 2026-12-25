@@ -13,17 +13,30 @@ import bpy
 import bmesh
 import numpy as np
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 parser = argparse.ArgumentParser()
 for name in ('source', 'output'):
     parser.add_argument('--' + name, type=Path, required=True)
 parser.add_argument('--execute', action='store_true')
+parser.add_argument('--continuous-junctions', action='store_true',
+                    help='Extend the body through the original neck and into the wrists')
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
 if not args.source.is_file() or args.output.exists():
     raise SystemExit('Missing source or output already exists')
 bpy.ops.wm.open_mainfile(filepath=str(args.source.resolve()))
 rig = bpy.data.objects['Iris']
 heads = {b.name: np.array(rig.matrix_world @ b.head_local) for b in rig.data.bones}
+def surface(name):
+    obj = bpy.data.objects[name]; obj.data.calc_loop_triangles()
+    return BVHTree.FromPolygons([(obj.matrix_world @ v.co)[:] for v in obj.data.vertices],
+                               [t.vertices[:] for t in obj.data.loop_triangles], all_triangles=True)
+if args.continuous_junctions:
+    neck_surface = surface('Module_Body_Skin')
+    hand_surface = surface('Module_Hands_Skin')
+def smooth(a, b, x):
+    t = np.clip((x-a)/(b-a), 0, 1)
+    return float(t*t*(3-2*t))
 
 vertices = []; faces = []; seams = set()
 def vertex(p):
@@ -61,6 +74,20 @@ segments = 32
 torso = [[vertex((rx*math.cos(2*math.pi*j/segments),
                   cy+ry*math.sin(2*math.pi*j/segments), z))
           for j in range(segments)] for z, rx, ry, cy in profile]
+if args.continuous_junctions:
+    # Replace the upper rings with the measured source-neck section. The
+    # shoulder openings remain on the first fifteen rings.
+    neck_z = [1.338,1.347,1.357,1.367,1.377,1.387,1.397,1.407,1.412]
+    for r, z in enumerate(neck_z, start=14):
+        ring = []
+        for j in range(segments):
+            theta = 2*math.pi*j/segments
+            direction = np.array((math.cos(theta),math.sin(theta),0.))
+            hit,_,_,distance = neck_surface.ray_cast((0,0,z),direction,.2)
+            if hit is None: raise RuntimeError('Missing neck section')
+            ring.append(vertex(np.array((0.,0.,z))+direction*distance))
+        if r < len(torso): torso[r] = ring
+        else: torso.append(ring)
 lo, hi = 11, 14
 holes = {1: [(j % segments) for j in range(-3, 3)], -1: list(range(13, 19))}
 for r in range(len(torso)-1):
@@ -84,15 +111,34 @@ for side, label in ((1, 'L'), (-1, 'R')):
     axis = end-start; length = np.linalg.norm(axis); direction = axis/length
     depth = np.array((0., 1., 0.)); width = np.cross(direction, depth)
     previous = opening; seam_index = None
-    for t, rd, rw in [
+    arm_rings = [
         (.045,.039,.043), (.085,.038,.041), (.13,.035,.038),
         (.18,.031,.033), (.22,.027,.029), (.245,.026,.027),
         (.275,.029,.030), (.31,.030,.031), (.35,.027,.029),
-        (.39,.024,.026), (.43,.020,.023), (length+.008,.017,.020)]:
+        (.39,.024,.026), (.43,.020,.023)]
+    if args.continuous_junctions:
+        arm_rings += [(length+t,.017,.020) for t in (-.025,-.015,-.008,0.,.008,.016)]
+    else:
+        arm_rings += [(length+.008,.017,.020)]
+    for t, rd, rw in arm_rings:
         c = start + direction*t
-        ring = [vertex(c + depth*rd*math.cos(2*math.pi*j/len(opening))
-                       + width*rw*math.sin(2*math.pi*j/len(opening)))
-                for j in range(len(opening))]
+        ring = []
+        for j in range(len(opening)):
+            theta = 2*math.pi*j/len(opening)
+            radial = depth*rd*math.cos(theta) + width*rw*math.sin(theta)
+            if args.continuous_junctions and t > length-.04:
+                offset = t-length
+                unit = radial/np.linalg.norm(radial)
+                sample_t = max(-.01,offset)
+                origin = start+direction*(length+sample_t)
+                hit,_,_,distance = hand_surface.ray_cast(origin,unit,.08)
+                if hit is None: raise RuntimeError('Missing wrist section')
+                inset = np.interp(offset,[-.025,-.015,-.008,0,.008,.016],
+                                  [.001,.001,.0006,-.0005,-.0012,-.002])
+                target = unit*(distance+inset)
+                blend = smooth(-.04,-.015,offset)
+                radial = radial*(1-blend)+target*blend
+            ring.append(vertex(c+radial))
         ring = align(previous, ring)
         bridge(previous, ring)
         if seam_index is None:

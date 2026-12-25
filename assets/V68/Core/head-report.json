@@ -1,0 +1,14 @@
+{
+  "boundary_vertices": 124,
+  "vertices": 11776,
+  "shape_keys": 23,
+  "top_z_m": 1.597,
+  "removed_modules": [
+    "Module_Flowers_Flowers",
+    "Module_Hair_Hair",
+    "Module_Hair_Hair.001",
+    "Module_Hair_Hair.002",
+    "Module_Ribbons_Ribbon",
+    "Module_Wisps_Hair"
+  ]
+}

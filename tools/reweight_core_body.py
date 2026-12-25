@@ -29,6 +29,8 @@ def weights(p):
     torso = chain(['Hips','Spine','Chest'],[1.025,1.19],[.085,.09],z)
     neck = smooth(1.295,1.36,z)
     torso = {k:v*(1-neck) for k,v in torso.items()}; torso['Neck'] = neck
+    head = smooth(1.35,1.40,z)
+    torso = {k:v*(1-head) for k,v in torso.items()}; torso['Head'] = head
     leg_alpha = 1-smooth(.82,1.01,z)
     if leg_alpha:
         width = .0005+.035*smooth(.78,.87,z); left = smooth(-width,width,x)

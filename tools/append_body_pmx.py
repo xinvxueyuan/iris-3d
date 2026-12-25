@@ -12,6 +12,8 @@ parser = argparse.ArgumentParser()
 for name in ('standard','physics','parser','body','bone-map','output'):
     parser.add_argument('--'+name,type=Path,required=True)
 parser.add_argument('--execute',action='store_true')
+parser.add_argument('--replace-neck',action='store_true')
+parser.add_argument('--version',default='V40')
 args = parser.parse_args()
 if not all(p.is_file() for p in (args.standard,args.physics,args.parser,args.body,args.bone_map)) or args.output.exists():
     raise SystemExit('Missing input or output already exists')
@@ -51,6 +53,15 @@ args.output.mkdir(parents=True)
 for kind,source in [('standard',args.standard),('physics',args.physics)]:
     model = models[kind]; dest = args.output/kind; dest.mkdir()
     shutil.copytree(source.parent/'tex',dest/'tex')
+    material = copy.deepcopy(next(m for m in model.materials if m.name_e=='Skin_3'))
+    if args.replace_neck:
+        kept = []; offset = 0
+        for mat in model.materials:
+            count = mat.vertex_count//3
+            if mat.name_e != 'Skin_3': kept.extend(model.faces[offset:offset+count])
+            offset += count
+        model.faces = kept
+        model.materials = [m for m in model.materials if m.name_e != 'Skin_3']
     bone_map = bone_maps[kind]; start = len(model.vertices)
     template = model.vertices[0]
     for index,q in zip(source_ids,coords):
@@ -70,10 +81,9 @@ for kind,source in [('standard',args.standard),('physics',args.physics)]:
             weight.bones = [b for b,w in active]; weight.weights = [w for b,w in active]
         vertex.weight = weight; model.vertices.append(vertex)
     model.faces.extend(tuple(start+i for i in face) for face in faces)
-    material = copy.deepcopy(next(m for m in model.materials if m.name_e=='Skin_3'))
     material.name = 'Iris_Body_Skin'; material.name_e = 'Iris_Body_Skin'
     material.vertex_count = len(faces)*3
     model.materials.append(material)
-    pmx.save(str(dest/'Iris-V40.pmx'),model)
+    pmx.save(str(dest/f'Iris-{args.version}.pmx'),model)
 (args.output/'body-source-map.json').write_text(json.dumps(source_ids,separators=(',',':'))+'\n',encoding='utf-8')
 (args.output/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

@@ -1,6 +1,17 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V40 提供独立身体候选，V39 和 V38 保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，历史版本保留作对照。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V68 光头候选
+
+- [全身斜视](assets/V68/Core/preview/quarter.png) · [正面](assets/V68/Core/preview/front.png) · [侧面](assets/V68/Core/preview/side.png)
+- [Blender 工程](assets/V68/Core/Iris-Bare-Head-V68.blend) · [通用 GLB](assets/V68/Core/Iris-Bare-Head-V68.glb)
+- [Check](assets/V68/Core/motion/Iris-Check.glb) · [Reach](assets/V68/Core/motion/Iris-Reach.glb)
+- [MMD 标准版](assets/V68/MMD/standard/Iris-V68.pmx) · [MMD 物理版](assets/V68/MMD/physics/Iris-V68.pmx) · [SHA-256](assets/V68/SHA256SUMS)
+
+移除了头发、碎发、花饰和发带。头顶重新建面，降低颅顶高度并调整顶部曲率。眉毛重新贴合额头，保留 22 个表情。身体采用重新适配的 MakeHuman 基础网格，来源与许可见 [CC0 来源记录](assets/V68/Core/makehuman-reference.json)。
+
+静态与两份动作 GLB 的验证器均为 0 错误、0 警告。MMD Tools 完成两段各 133 帧的有限值检查。眼睑、眉毛和面颊仍需在实际渲染器中复核，衣物穿透和原生 MMD 回放尚未完全验证。预览图使用简化光照。
 
 ## V40 独立身体候选
 

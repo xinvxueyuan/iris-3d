@@ -1,0 +1,1 @@
+Iris V68 hairless review candidate. The cranial vault is rebuilt and the hair and hair accessories are removed. Core and PMX retain 22 expressions. The body is derived in part from the CC0 MakeHuman base mesh. See Core/makehuman-reference.json for provenance. Native MMD playback is unverified.
