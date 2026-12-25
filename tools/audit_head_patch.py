@@ -1,5 +1,6 @@
 """Audit the source and added surfaces of the compact head patch."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -40,7 +41,9 @@ def compare(before,after):
             'angle_max_deg':float(angle.max()) if len(angle) else 0.}
 changed = np.any(abs(correction)>1e-8,axis=(0,2))
 active = np.any(changed[faces],axis=1)
-report = {'source_affected_triangles':int(active.sum()),'poses':{}}
+with a.patch.open('rb') as stream:
+    patch_hash = hashlib.file_digest(stream,'sha256').hexdigest()
+report = {'patch_sha256':patch_hash,'source_affected_triangles':int(active.sum()),'poses':{}}
 for k,name in enumerate(['Basis',*patch['key_names']]):
     original = points if k==0 else points+head['morph_delta'][k-1]
     updated = original+correction[k]

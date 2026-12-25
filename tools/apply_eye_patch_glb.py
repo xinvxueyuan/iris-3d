@@ -9,7 +9,7 @@ import struct
 import subprocess
 
 import numpy as np
-from eye_patch_common import SourceLookup, blender_from_gltf, gltf, load_patch
+from eye_patch_common import FaceCuts, SourceLookup, blender_from_gltf, gltf, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import face_uv
 
@@ -23,6 +23,7 @@ if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
     raise SystemExit('Invalid paths')
 patch = load_patch(a.patch)
 lookup = SourceLookup(patch)
+cuts = FaceCuts(patch['cut_faces']) if 'cut_faces' in patch else None
 payloads = []
 with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as raw:
     magic, version, total, n, kind = struct.unpack_from('<4sIIII', raw)
@@ -114,6 +115,7 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
     matched = set()
     changed = 0
     brow_primitive = None
+    removed_primitives = set()
     skin_material = copy.deepcopy(next(m for m in doc['materials'] if m['name']=='Complexion_0'))
     skin_material['name'] = 'Iris_Face_Skin'
     skin_material['pbrMetallicRoughness']['baseColorTexture'] = {
@@ -167,6 +169,16 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
                 attrs['TANGENT'] = add(tangent.astype('<f4'),5126,'VEC4',34962)
         if mat == 'Complexion_0':
             tri = read(prim['indices']).reshape(-1,3).astype(int)
+            if cuts:
+                keep = np.array([not cuts.match(blender[f]) for f in tri])
+                tri = tri[keep]
+                if not len(tri):
+                    removed_primitives.add(id(prim))
+                    changed += len(ids)
+                    continue
+                dtype = '<u2' if len(xyz)<65536 else '<u4'
+                prim['indices'] = add(tri.reshape(-1).astype(dtype),
+                                      5123 if dtype=='<u2' else 5125,'SCALAR',34963)
             attrs['TANGENT'] = add(tangents(xyz,normal,micro,tri),5126,'VEC4',34962)
         for j, target in enumerate(prim['targets']):
             delta = read(target['POSITION'])
@@ -184,6 +196,9 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
             brow_primitive['indices'] = add(triangles[brow].reshape(-1).astype(dtype), component, 'SCALAR', 34963)
         changed += len(ids)
     lookup.verify(matched)
+    if cuts:
+        cuts.verify()
+    mesh['primitives'] = [p for p in mesh['primitives'] if id(p) not in removed_primitives]
     if brow_primitive is None:
         raise ValueError('Missing eyebrow primitive')
     brow_primitive['material'] = len(doc['materials'])
@@ -214,6 +229,12 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
         joints[:,0] = head
         weights = np.zeros((len(ids),4), '<f4')
         weights[:,0] = 1
+        if 'head_weights' in patch:
+            neck = next(i for i,n in enumerate(skin['joints']) if doc['nodes'][n].get('name')=='Neck')
+            weights[:,0] = patch['head_weights'][ids]
+            joints[:,1] = neck
+            weights[:,1] = 1-weights[:,0]
+            joints[weights==0] = 0
         attrs = {'POSITION': add(gltf(patch['vertices'][ids]).astype('<f4'), 5126, 'VEC3', 34962, True),
                  'NORMAL': add(gltf(patch['normals'][ids]).astype('<f4'), 5126, 'VEC3', 34962),
                  'JOINTS_0': add(joints, 5123, 'VEC4', 34962),

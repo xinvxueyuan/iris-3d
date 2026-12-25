@@ -1,6 +1,24 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 提供头部与眼部实验候选。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 与 V73 提供头部与眼部实验候选。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V73 解剖头部实验候选
+
+[全身](assets/V73/body-quarter.png) · [斜视](assets/V73/quarter-open.png) · [侧视](assets/V73/side-open.png) · [半闭眼](assets/V73/front-half.png) · [闭眼](assets/V73/quarter-closed.png) · [单眼闭合与视线](assets/V73/quarter-wink-gaze.png)
+
+[补丁](assets/V73/head-patch.npz) · [表面审计](assets/V73/surface-audit.json) · [格式验证](assets/V73/validation.json) · [SHA-256](assets/V73/SHA256SUMS)
+
+V73 使用固定版本的 [MakeHuman CC0 参考](source/makehuman-reference.json) 重建光头，调整后脑深度、颅顶宽度、头颈过渡、眉毛与嘴部。眼眶切口连接独立眼睑环，眨眼时眼球保持固定。补丁包含 V71 的基础修正，直接应用于 V68。
+
+以下命令默认仅检查。添加 `--execute` 写入新文件。PMX 需要 MMD Tools 的解析器，原有贴图继续引用 V68 目录。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/apply_eye_patch_blend.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --patch assets/V73/head-patch.npz --output Iris-V73.blend
+python tools/apply_eye_patch_glb.py --source assets/V68/Core/Iris-Bare-Head-V68.glb --patch assets/V73/head-patch.npz --output Iris-V73.glb
+python tools/apply_eye_patch_pmx.py --source assets/V68/MMD/standard/Iris-V68.pmx --parser $env:PMX_PARSER --patch assets/V73/head-patch.npz --expressions source/core-expressions.json --output Iris-V73.pmx
+```
+
+物理版使用 `assets/V68/MMD/physics/Iris-V68.pmx`。生成器为 `tools/build_anatomical_head.py`。表面审计覆盖表情端点，组合表情和极端动作仍需复核。预览来自 Blender 光照，头颈接缝与眼睑外观仍有改进空间。原生 MMD 回放尚未验证。
 
 ## V71 头部与眼部实验候选
 

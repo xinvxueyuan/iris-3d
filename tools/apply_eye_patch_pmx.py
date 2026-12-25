@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from eye_patch_common import SourceLookup, load_patch
+from eye_patch_common import FaceCuts, SourceLookup, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import face_uv
 
@@ -51,6 +51,19 @@ for mat in model.materials:
                 changed[i] = j
     offset += count
 lookup.verify(matched)
+if 'cut_faces' in patch:
+    cuts = FaceCuts(patch['cut_faces'])
+    rebuilt,offset = [],0
+    for mat in model.materials:
+        count = mat.vertex_count//3
+        faces = model.faces[offset:offset+count]
+        offset += count
+        if mat.name_e == 'Complexion_0':
+            faces = [f for f in faces if not cuts.match([from_pmx(model.vertices[i].co) for i in f])]
+            mat.vertex_count = 3*len(faces)
+        rebuilt.extend(faces)
+    cuts.verify()
+    model.faces = rebuilt
 face_offset = 0
 for mat in model.materials:
     count = mat.vertex_count//3
@@ -111,14 +124,22 @@ skin_mat.diffuse = (1.,1.,1.,1.)
 model.textures.append(skin_texture)
 head = next(i for i,b in enumerate(model.bones) if b.name_e == 'Head')
 start = len(model.vertices)
-for pos, normal, uv in zip(patch['vertices'], patch['normals'], patch['uv']):
+neck = next((i for i,b in enumerate(model.bones) if b.name_e=='Neck'),None)
+for index,(pos, normal, uv) in enumerate(zip(patch['vertices'], patch['normals'], patch['uv'])):
     v = pmx.Vertex()
     v.co = tuple(to_pmx(pos))
     v.normal = tuple(np.asarray(normal)[[0,2,1]])
     v.uv = (float(uv[0]),float(1-uv[1]))
     v.weight = pmx.BoneWeight()
-    v.weight.type = pmx.BoneWeight.BDEF1
-    v.weight.bones = [head]
+    w = float(patch['head_weights'][index]) if 'head_weights' in patch else 1.
+    if w<1-1e-6:
+        if neck is None:
+            raise ValueError('Missing neck bone')
+        v.weight.type = pmx.BoneWeight.BDEF2
+        v.weight.bones, v.weight.weights = [head,neck],[w]
+    else:
+        v.weight.type = pmx.BoneWeight.BDEF1
+        v.weight.bones = [head]
     v.edge_scale = 0
     model.vertices.append(v)
 for slot, name, color in [(0,'EyePatch_Sclera',(.82,.78,.74,1)),

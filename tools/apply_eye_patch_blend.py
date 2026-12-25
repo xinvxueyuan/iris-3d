@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from eye_patch_common import SourceLookup, load_patch
+from eye_patch_common import FaceCuts, SourceLookup, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import apply_blender_face
 
@@ -17,6 +17,7 @@ for name in ('source', 'patch', 'output'):
 p.add_argument('--execute', action='store_true')
 p.add_argument('--verify', action='store_true')
 p.add_argument('--review', action='store_true', help='Render small review images to the output directory')
+p.add_argument('--review-skin-only', action='store_true', help='Hide the source face during diagnostic review')
 p.add_argument('--review-labels', nargs='+')
 p.add_argument('--samples', type=int, default=16)
 a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -60,6 +61,46 @@ for k, key in enumerate(keys):
         xyz[i] += patch['corrections'][k,j]
     key.data.foreach_set('co', xyz.ravel())
 mesh.normals_split_custom_set(corners.tolist())
+if 'cut_faces' in patch:
+    import bmesh
+    cuts = FaceCuts(patch['cut_faces'])
+    by_polygon = {}
+    for tri in mesh.loop_triangles:
+        if mesh.materials[tri.material_index].name == 'Complexion_0':
+            by_polygon.setdefault(tri.polygon_index,[]).append(cuts.match(co[list(tri.vertices)]))
+    remove = []
+    for pi, flags in by_polygon.items():
+        if any(flags) and not all(flags):
+            raise RuntimeError('Partial polygon cut')
+        if all(flags):
+            remove.append(pi)
+    cuts.verify()
+    corner_data = {}
+    for poly in mesh.polygons:
+        signature = tuple(sorted(poly.vertices))
+        for loop in poly.loop_indices:
+            corner_data[(signature,mesh.loops[loop].vertex_index)] = mesh.corner_normals[loop].vector[:]
+    key_coords = [np.array([v.co[:] for v in k.data],np.float32) for k in keys]
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    for f in [bm.faces[i] for i in remove]:
+        bm.faces.remove(f)
+    for edge in list(bm.edges):
+        if not edge.link_faces:
+            bm.edges.remove(edge)
+    bm.to_mesh(mesh)
+    bm.free()
+    keys = mesh.shape_keys.key_blocks
+    for key,coords in zip(keys,key_coords):
+        key.data.foreach_set('co',coords.ravel())
+    corners = np.empty((len(mesh.loops),3),np.float32)
+    for poly in mesh.polygons:
+        signature = tuple(sorted(poly.vertices))
+        for loop in poly.loop_indices:
+            corners[loop] = corner_data[(signature,mesh.loops[loop].vertex_index)]
+    mesh.normals_split_custom_set(corners.tolist())
+    mesh.calc_loop_triangles()
 skin_slot = next(i for i,m in enumerate(mesh.materials) if m.name=='Complexion_0')
 apply_blender_face(bpy, mesh, co, skin_slot, patch['skin_rgb'])
 brow = bpy.data.materials.new('Iris_Brow')
@@ -99,7 +140,9 @@ bsdf.inputs['Roughness'].default_value = .22
 bsdf.inputs['Emission Strength'].default_value = 0
 bsdf.inputs['Specular IOR Level'].default_value = .35
 data = bpy.data.meshes.new('Iris Eye Patch')
-data.from_pydata(patch['vertices'].tolist(), [], patch['triangles'].tolist())
+boundary = patch.get('blender_boundary',np.zeros_like(patch['vertices']))
+new_basis = patch['vertices']+boundary
+data.from_pydata(new_basis.tolist(), [], patch['triangles'].tolist())
 data.update()
 for name, color, rough in [('EyePatch_Sclera',(.82,.78,.74,1),.28),
                            ('EyePatch_Lash',(.025,.009,.012,1),.6)]:
@@ -123,13 +166,21 @@ new = bpy.data.objects.new('Module_Eye_Patch', data)
 bpy.context.scene.collection.objects.link(new)
 rig = bpy.data.objects['Iris']
 group = new.vertex_groups.new(name='Head')
-group.add(list(range(len(data.vertices))), 1., 'REPLACE')
+if 'head_weights' in patch:
+    neck_group = new.vertex_groups.new(name='Neck')
+    for i,w in enumerate(patch['head_weights']):
+        if w>1e-6:
+            group.add([i],float(w),'REPLACE')
+        if w<1-1e-6:
+            neck_group.add([i],float(1-w),'REPLACE')
+else:
+    group.add(list(range(len(data.vertices))), 1., 'REPLACE')
 mod = new.modifiers.new('Skin', 'ARMATURE')
 mod.object = rig
 new.shape_key_add(name='Basis')
 for name, delta in zip(patch['key_names'], patch['morphs']):
     key = new.shape_key_add(name=str(name))
-    coords = patch['vertices']+delta
+    coords = new_basis+delta
     key.data.foreach_set('co', coords.astype(np.float32).ravel())
     driver = key.driver_add('value').driver
     driver.type = 'AVERAGE'
@@ -181,6 +232,8 @@ if a.execute and a.review:
                                         bpy.data.objects['Module_Body_Anatomy'])
         elif ob.type == 'LIGHT':
             ob.hide_render = True
+    if a.review_skin_only:
+        obj.hide_render = True
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = max(1,min(64,a.samples))
     scene.cycles.use_denoising = True
@@ -206,6 +259,7 @@ if a.execute and a.review:
     scene.render.resolution_percentage = 100
     a.output.mkdir(parents=True)
     for label, direction, pose, gaze in [
+            ('body-quarter',(.8,-2,.12),None,None),
             ('front-open',(0,-2,0),None,None), ('quarter-open',(.8,-2,.12),None,None),
             ('side-open',(2,-.12,.08),None,None),
             ('front-half',(0,-2,0),'Blink',None), ('quarter-closed',(.8,-2,.12),'Blink',None),
@@ -218,7 +272,15 @@ if a.execute and a.review:
             keys[pose].value = .5 if label=='front-half' else 1
         if gaze:
             keys[gaze].value = .75
-        target = Vector((0,-.06,1.485))
+        if label=='body-quarter':
+            bpy.data.objects['Module_Hands_Skin'].hide_render = False
+            target = Vector((0,0,.80))
+            cam.data.ortho_scale = 1.85
+            scene.render.resolution_x, scene.render.resolution_y = 720, 900
+        else:
+            target = Vector((0,-.06,1.485))
+            cam.data.ortho_scale = .36
+            scene.render.resolution_x, scene.render.resolution_y = 640, 560
         cam.location = target+Vector(direction)
         cam.rotation_euler = (target-cam.location).to_track_quat('-Z','Y').to_euler()
         bpy.context.view_layer.update()

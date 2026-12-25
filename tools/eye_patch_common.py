@@ -52,3 +52,28 @@ class SourceLookup:
                   for i in matched}
         if expected != actual:
             raise ValueError(f'Incomplete source match: {len(expected-actual)} positions')
+
+
+class FaceCuts:
+    """Match source triangles independently of corner order and UV splits."""
+    def __init__(self, triangles):
+        self.faces = np.asarray(triangles)
+        self.buckets = defaultdict(list)
+        self.matched = set()
+        for i,face in enumerate(self.faces):
+            self.buckets[tuple(np.round(face.mean(axis=0)*100000).astype(int))].append(i)
+
+    def match(self, triangle):
+        triangle = np.asarray(triangle)
+        cell = np.round(triangle.mean(axis=0)*100000).astype(int)
+        for off in product((-1,0,1),repeat=3):
+            for i in self.buckets.get(tuple(cell+off),()):
+                distances = np.linalg.norm(self.faces[i,:,None,:]-triangle[None,:,:],axis=2)
+                if np.max(np.min(distances,axis=1))<2e-6 and np.max(np.min(distances,axis=0))<2e-6:
+                    self.matched.add(i)
+                    return True
+        return False
+
+    def verify(self):
+        if len(self.matched)!=len(self.faces):
+            raise ValueError(f'Incomplete face cuts: {len(self.matched)}/{len(self.faces)}')

@@ -10,7 +10,7 @@ def face_uv(points):
     return np.stack((u,v),axis=-1).astype(np.float32)
 
 
-def make_face(width=2048, height=1024):
+def make_face(width=2048, height=1024, mouth_z=1.400, mouth_x=-.008):
     rng = np.random.default_rng(82264)
     u = (np.arange(width,dtype=np.float32)+.5)/width
     v = 1-(np.arange(height,dtype=np.float32)+.5)/height
@@ -30,10 +30,10 @@ def make_face(width=2048, height=1024):
         rgb[:,:,c] = (base + (-2.0,-11.,-9.)[c]*cheeks +
                       (-1.5,-8.,-7.)[c]*nose + (-2.,-5.,-4.)[c]*under_eye +
                       (0.,1.,1.)[c]*forehead + grain)
-    mouth_u = (x+.008)/.012
+    mouth_u = (x-mouth_x)/.012
     cupid = .0007*np.exp(-(mouth_u/.22)**2)
-    upper = np.exp(-mouth_u**4-((z-1.4034+cupid)/.0027)**4)
-    lower = np.exp(-mouth_u**4-((z-1.3965)/.0032)**4)
+    upper = np.exp(-mouth_u**4-((z-mouth_z-.0034+cupid)/.0027)**4)
+    lower = np.exp(-mouth_u**4-((z-mouth_z+.0035)/.0032)**4)
     lip = np.clip(.28*upper+.24*lower,0,.4)*front
     rgb = rgb*(1-lip[:,:,None])+np.array((184.,105.,111.))*lip[:,:,None]
     # Sparse, low contrast freckles in the central face.
