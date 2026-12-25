@@ -1,6 +1,12 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V68 提供光头身体候选，V69 提供可选的头皮局部修正。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，V69 提供可选的头皮局部修正，V70 提供独立的眼眶上方皮肤修正。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V70 眼眶局部修正
+
+[补丁与说明](assets/V70/README.txt) · [修正前](assets/V70/before-quarter.png) · [修正后](assets/V70/after-quarter.png) · [报告](assets/V70/report.json) · [SHA-256](assets/V70/SHA256SUMS)
+
+补丁基于 V68，独立于 V69。局部最大位移 3 mm，22 个表情的受影响三角形均未发生翻转。Core GLB 和 MMD 标准版、物理版均通过补丁位置匹配检查。原始眼部组件与闭眼表情仍有缺陷，修正幅度有限。
 
 ## V69 光头局部修正
 

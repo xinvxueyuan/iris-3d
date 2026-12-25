@@ -1,0 +1,127 @@
+{
+  "source_sha256": "4720104603265dd61473e133273132eb131a085fb68d535effb4666bfde05656",
+  "changed_vertices": 536,
+  "inverted_triangles": 0,
+  "max_displacement_m": 0.0030000000000001033,
+  "audit": {
+    "affected_faces": 919,
+    "poses": {
+      "Basis": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Brow_up": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Brow_down": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Concern": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Wink_L": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Wink_R": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Smile": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Look_left": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Look_right": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Look_up": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Look_down": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Blink": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Happy": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Half_lids": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Soft_smile": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "A": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "I": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "U": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "E": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "O": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Grin": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Frown": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      },
+      "Purse": {
+        "reversed": 0,
+        "angle_p95_deg": 17.540851593017578,
+        "angle_max_deg": 29.61628532409668
+      }
+    }
+  },
+  "scope": "Optional V68 complexion patch; independent of V69."
+}
