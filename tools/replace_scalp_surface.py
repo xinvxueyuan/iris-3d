@@ -12,7 +12,10 @@ p=argparse.ArgumentParser()
 for n in ('source','output'):p.add_argument('--'+n,type=Path,required=True)
 p.add_argument('--execute',action='store_true')
 p.add_argument('--smooth-transition',action='store_true')
+p.add_argument('--tangent-transition',action='store_true',help='Match radial slopes at the scalp rim')
+p.add_argument('--welded-normals',action='store_true',help='Share angle-weighted normals across complexion seams')
 p.add_argument('--preview-render',action='store_true',help='Write a small review image instead of a Blender project')
+p.add_argument('--geometry-audit',action='store_true',help='Print seam metrics without writing a project')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 if not a.source.is_file() or a.output.exists():raise SystemExit('Invalid paths')
 bpy.ops.wm.open_mainfile(filepath=str(a.source.resolve()))
@@ -77,6 +80,19 @@ for f,mat,tex in zip(faces,material_ids,face_uv):
 if any(i not in rim_uv for i in rim):raise RuntimeError('Missing rim UV')
 center_uv=np.mean([rim_uv[i] for i in rim],axis=0)
 ring_uv=[rim_uv[i] for i in rim]
+rim_slopes={}
+if a.tangent_transition:
+    sample=np.array([verts[i] for i in skin_vertices if base-.012<verts[i][2]<base-.0005])
+    angles=np.arctan2(sample[:,1]+.01,sample[:,0])
+    radii=np.hypot(sample[:,0],sample[:,1]+.01)
+    dz=sample[:,2]-base
+    for i in rim:
+        theta=math.atan2(verts[i][1]+.01,verts[i][0])
+        da=np.arctan2(np.sin(angles-theta),np.cos(angles-theta))
+        w=np.exp(-.5*(da/.065)**2-.5*(dz/.006)**2)
+        radius=math.hypot(verts[i][0],verts[i][1]+.01)
+        slope=np.sum(w*dz*(radii-radius))/max(1e-12,np.sum(w*dz*dz))
+        rim_slopes[i]=float(np.clip(slope,-1.2,1.2))
 previous=rim
 for r in range(1,25):
     t=r/25*math.pi/2; ring=[]
@@ -84,8 +100,18 @@ for r in range(1,25):
         pos=np.array(verts[i]);theta=math.atan2(pos[1]+.01,pos[0])
         radius=math.hypot(pos[0],pos[1]+.01)
         blend=min(1,r/7);blend=blend*blend*(3-2*blend)
-        radius=((1-blend)*radius+blend*.109)*math.cos(t)**.85
-        point=np.array((radius*math.cos(theta),-.01+radius*math.sin(theta),base+.105*math.sin(t)))
+        height=.105*math.sin(t)
+        if a.tangent_transition:
+            join=.030
+            if height<join:
+                u=height/join
+                target=.109*(1-(join/.105)**2)**.425
+                slope=-.109*.85*join/.105**2*(1-(join/.105)**2)**(-.575)
+                radius=((2*u**3-3*u**2+1)*radius+(u**3-2*u**2+u)*join*rim_slopes[i]
+                        +(-2*u**3+3*u**2)*target+(u**3-u**2)*join*slope)
+            else:radius=.109*(1-(height/.105)**2)**.425
+        else:radius=((1-blend)*radius+blend*.109)*math.cos(t)**.85
+        point=np.array((radius*math.cos(theta),-.01+radius*math.sin(theta),base+height))
         idx=len(verts);verts.append(point);ring.append(idx);weights.append({head_group:1.})
         for k in range(len(key_co)):key_co[k].append(point.copy())
     for j in range(len(rim)):
@@ -126,10 +152,46 @@ if a.smooth_transition:
     for i in skin_ids:
         verts[i]=np.array(verts[i])+change[i]
         for values in key_co:values[i]=np.array(values[i])+change[i]
+if a.geometry_audit:
+    from collections import defaultdict
+    points=np.array(verts)
+    triangles=np.array([(f[0],f[i],f[i+1]) for f,mat in zip(faces,material_ids)
+                        if mat==cap_mat for i in range(1,len(f)-1)])
+    q=points[triangles];normal=np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])
+    area=np.linalg.norm(normal,axis=1)
+    normal/=np.maximum(area[:,None],1e-20)
+    edges=defaultdict(list)
+    for i,t in enumerate(q):
+        ids=[tuple(v.round(6)) for v in t]
+        for x,y in zip(ids,ids[1:]+ids[:1]):
+            if x!=y:edges[tuple(sorted((x,y)))].append(i)
+    angles=[]
+    for (x,y),ids in edges.items():
+        if len(ids)==2 and 1.49<=(x[2]+y[2])/2<=1.515 and min(area[ids])>1e-12:
+            angles.append(np.degrees(np.arccos(np.clip(normal[ids[0]]@normal[ids[1]],-1,1))))
+    print('SCALP_GEOMETRY',json.dumps({'edges':len(angles),
+          'dihedral_p50_p95_max_deg':np.quantile(angles,[.5,.95,1]).tolist(),
+          'edges_over_30_deg':int(np.sum(np.array(angles)>30)),
+          'degenerate_triangles':int((area<1e-12).sum())}),flush=True)
+    raise SystemExit(0)
 mesh=bpy.data.meshes.new('Continuous bare head')
 mesh.from_pydata(np.array(verts).tolist(),[],faces);mesh.update()
 for mat in mats:mesh.materials.append(mat)
 for poly,mat in zip(mesh.polygons,material_ids):poly.material_index=mat;poly.use_smooth=True
+if a.welded_normals:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'pipeline'))
+    from scalp_normals import complexion_normals
+    skin_faces=[f for f,mat in zip(faces,material_ids) if mat==cap_mat]
+    normals,valid=complexion_normals(verts,skin_faces)
+    corner=np.empty(len(mesh.loops)*3,np.float32)
+    mesh.corner_normals.foreach_get('vector',corner)
+    corner=corner.reshape(-1,3)
+    for poly,mat in zip(mesh.polygons,material_ids):
+        if mat!=cap_mat:continue
+        for loop in poly.loop_indices:
+            index=mesh.loops[loop].vertex_index
+            if valid[index]:corner[loop]=normals[index]
+    mesh.normals_split_custom_set(corner.tolist())
 layer=mesh.uv_layers.new(name='UVMap')
 layer.data.foreach_set('uv',np.array([q for f in face_uv for q in f],np.float32).ravel())
 micro=mesh.uv_layers.new(name='UV_Skin_Micro')
