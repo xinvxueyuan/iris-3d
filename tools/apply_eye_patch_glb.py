@@ -1,0 +1,296 @@
+"""Apply an experimental eye patch to a new V68 GLB."""
+import argparse
+import copy
+import io
+import json
+import mmap
+from pathlib import Path
+import struct
+import subprocess
+
+import numpy as np
+from eye_patch_common import SourceLookup, blender_from_gltf, gltf, load_patch
+from iris_texture import iris_uv, png_bytes
+from face_texture import face_uv
+
+p = argparse.ArgumentParser()
+for name in ('source', 'patch', 'output'):
+    p.add_argument('--'+name, type=Path, required=True)
+p.add_argument('--execute', action='store_true')
+p.add_argument('--validator', type=Path, help='Validate the generated GLB in memory using gltf-validator')
+a = p.parse_args()
+if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
+    raise SystemExit('Invalid paths')
+patch = load_patch(a.patch)
+lookup = SourceLookup(patch)
+payloads = []
+with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as raw:
+    magic, version, total, n, kind = struct.unpack_from('<4sIIII', raw)
+    if (magic, version, kind) != (b'glTF', 2, 0x4e4f534a):
+        raise ValueError('Invalid GLB')
+    doc = json.loads(raw[20:20+n])
+    size, kind = struct.unpack_from('<II', raw, 20+n)
+    base = 28+n
+    if kind != 0x004e4942 or base+size != total or len(doc['buffers']) != 1:
+        raise ValueError('Unexpected binary layout')
+    types = {5121: 'u1', 5123: '<u2', 5125: '<u4', 5126: '<f4'}
+    widths = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    def view(index, dtype, count, width, offset=0):
+        v = doc['bufferViews'][index]
+        dt = np.dtype(dtype)
+        return np.ndarray((count, width), dt, buffer=raw,
+            offset=base+v.get('byteOffset', 0)+offset,
+            strides=(v.get('byteStride', dt.itemsize*width), dt.itemsize)).copy()
+    def read(index):
+        ac = doc['accessors'][index]
+        dt, width = types[ac['componentType']], widths[ac['type']]
+        arr = (view(ac['bufferView'], dt, ac['count'], width, ac.get('byteOffset', 0))
+               if 'bufferView' in ac else np.zeros((ac['count'], width), dt))
+        if 'sparse' in ac:
+            s = ac['sparse']
+            ix, val = s['indices'], s['values']
+            ids = view(ix['bufferView'], types[ix['componentType']], s['count'], 1,
+                       ix.get('byteOffset', 0))[:, 0]
+            arr[ids] = view(val['bufferView'], dt, s['count'], width, val.get('byteOffset', 0))
+        return arr
+    def add(array, component, shape, target=None, bounds=False):
+        array = np.ascontiguousarray(array)
+        offset = size+sum(map(len, payloads))
+        padding = (-offset) % 4
+        if padding:
+            payloads.append(bytes(padding))
+            offset += padding
+        v = {'buffer': 0, 'byteOffset': offset, 'byteLength': array.nbytes}
+        if target:
+            v['target'] = target
+        vi = len(doc['bufferViews'])
+        doc['bufferViews'].append(v)
+        ac = {'bufferView': vi, 'componentType': component, 'count': len(array), 'type': shape}
+        if bounds:
+            ac['min'] = np.atleast_1d(array.min(axis=0)).tolist()
+            ac['max'] = np.atleast_1d(array.max(axis=0)).tolist()
+        ai = len(doc['accessors'])
+        doc['accessors'].append(ac)
+        payloads.append(array.tobytes())
+        return ai
+    def add_png(rgb, name):
+        png = png_bytes(rgb)
+        offset = size+sum(map(len, payloads))
+        padding = (-offset)%4
+        if padding:
+            payloads.append(bytes(padding))
+            offset += padding
+        vi = len(doc['bufferViews'])
+        doc['bufferViews'].append({'buffer':0,'byteOffset':offset,'byteLength':len(png)})
+        payloads.append(png)
+        ii = len(doc.setdefault('images', []))
+        doc['images'].append({'name':name,'bufferView':vi,'mimeType':'image/png'})
+        ti = len(doc.setdefault('textures', []))
+        doc['textures'].append({'source':ii})
+        return ti
+    def tangents(pos, normal, uv, tri):
+        e1,e2 = pos[tri[:,1]]-pos[tri[:,0]],pos[tri[:,2]]-pos[tri[:,0]]
+        d1,d2 = uv[tri[:,1]]-uv[tri[:,0]],uv[tri[:,2]]-uv[tri[:,0]]
+        det = d1[:,0]*d2[:,1]-d1[:,1]*d2[:,0]
+        valid = abs(det)>1e-12
+        tangent,bitangent = np.zeros_like(pos),np.zeros_like(pos)
+        t = np.zeros_like(e1); b = np.zeros_like(e1)
+        t[valid] = (e1[valid]*d2[valid,1,None]-e2[valid]*d1[valid,1,None])/det[valid,None]
+        b[valid] = (e2[valid]*d1[valid,0,None]-e1[valid]*d2[valid,0,None])/det[valid,None]
+        for corner in range(3):
+            np.add.at(tangent,tri[:,corner],t)
+            np.add.at(bitangent,tri[:,corner],b)
+        tangent -= normal*np.sum(tangent*normal,axis=1)[:,None]
+        for i in np.flatnonzero(np.linalg.norm(tangent,axis=1)<1e-8):
+            tangent[i] = np.cross(normal[i],np.eye(3)[np.argmin(abs(normal[i]))])
+        tangent /= np.maximum(np.linalg.norm(tangent,axis=1)[:,None],1e-12)
+        sign = np.where(np.sum(np.cross(normal,tangent)*bitangent,axis=1)<0,-1.,1.)
+        return np.column_stack((tangent,sign)).astype('<f4')
+    node = next(x for x in doc['nodes'] if x.get('name') == 'Module_Face_Expressions')
+    mesh = doc['meshes'][node['mesh']]
+    names = list(patch['key_names'])
+    if mesh['extras']['targetNames'] != names:
+        raise ValueError('Morph order differs')
+    matched = set()
+    changed = 0
+    brow_primitive = None
+    skin_material = copy.deepcopy(next(m for m in doc['materials'] if m['name']=='Complexion_0'))
+    skin_material['name'] = 'Iris_Face_Skin'
+    skin_material['pbrMetallicRoughness']['baseColorTexture'] = {
+        'index':add_png(patch['skin_rgb'],'Original face albedo'),'texCoord':2}
+    skin_index = len(doc['materials'])
+    doc['materials'].append(skin_material)
+    for prim in mesh['primitives']:
+        mat = doc['materials'][prim['material']]['name']
+        if mat not in set(patch['source_materials']):
+            continue
+        attrs = prim['attributes']
+        xyz = read(attrs['POSITION'])
+        blender = blender_from_gltf(xyz)
+        if mat == 'Complexion_0':
+            uv = face_uv(blender)
+            micro = uv*16
+            micro[:,1] = 1-micro[:,1]
+            uv[:,1] = 1-uv[:,1]
+            attrs['TEXCOORD_2'] = add(uv.astype('<f4'),5126,'VEC2',34962)
+            attrs['TEXCOORD_1'] = add(micro.astype('<f4'),5126,'VEC2',34962)
+            prim['material'] = skin_index
+        indices, sources = [], []
+        for i, pos in enumerate(blender):
+            j = lookup.match(mat, pos)
+            if j is not None:
+                indices.append(i)
+                sources.append(j)
+                matched.add(j)
+        if not indices:
+            continue
+        ids, src = np.array(indices), np.array(sources)
+        correction = patch['corrections'][:, src]
+        if mat == 'Iris_1':
+            tex = read(attrs['TEXCOORD_0'])
+            tex[ids] = np.array([iris_uv(v) for v in blender[ids]])
+            tex[ids,1] = 1-tex[ids,1]
+            attrs['TEXCOORD_0'] = add(tex.astype('<f4'), 5126, 'VEC2', 34962)
+        xyz[ids] += gltf(correction[0])
+        attrs['POSITION'] = add(xyz.astype('<f4'), 5126, 'VEC3', 34962, True)
+        nd = gltf(patch['normal_delta'][src])
+        normal = read(attrs['NORMAL'])
+        if np.any(nd):
+            normal[ids] += nd
+            normal[ids] /= np.maximum(np.linalg.norm(normal[ids],axis=1)[:,None],1e-12)
+            attrs['NORMAL'] = add(normal.astype('<f4'),5126,'VEC3',34962)
+            if 'TANGENT' in attrs:
+                tangent = read(attrs['TANGENT'])
+                t = tangent[ids,:3]
+                t -= normal[ids]*np.sum(t*normal[ids],axis=1)[:,None]
+                tangent[ids,:3] = t/np.maximum(np.linalg.norm(t,axis=1)[:,None],1e-12)
+                attrs['TANGENT'] = add(tangent.astype('<f4'),5126,'VEC4',34962)
+        if mat == 'Complexion_0':
+            tri = read(prim['indices']).reshape(-1,3).astype(int)
+            attrs['TANGENT'] = add(tangents(xyz,normal,micro,tri),5126,'VEC4',34962)
+        for j, target in enumerate(prim['targets']):
+            delta = read(target['POSITION'])
+            delta[ids] += gltf(correction[j+1]-correction[0])
+            target['POSITION'] = add(delta.astype('<f4'), 5126, 'VEC3', 34962, True)
+        if mat == 'Face_3':
+            triangles = read(prim['indices']).reshape(-1,3)
+            brow = blender[triangles,2].mean(axis=1)>1.49
+            if not brow.any() or brow.all():
+                raise ValueError('Unexpected eyebrow partition')
+            brow_primitive = copy.deepcopy(prim)
+            dtype = '<u2' if len(xyz)<65536 else '<u4'
+            component = 5123 if dtype=='<u2' else 5125
+            prim['indices'] = add(triangles[~brow].reshape(-1).astype(dtype), component, 'SCALAR', 34963)
+            brow_primitive['indices'] = add(triangles[brow].reshape(-1).astype(dtype), component, 'SCALAR', 34963)
+        changed += len(ids)
+    lookup.verify(matched)
+    if brow_primitive is None:
+        raise ValueError('Missing eyebrow primitive')
+    brow_primitive['material'] = len(doc['materials'])
+    doc['materials'].append({'name':'Iris_Brow','doubleSided':True,'pbrMetallicRoughness':{
+        'baseColorFactor':[.075,.033,.022,1], 'metallicFactor':0, 'roughnessFactor':.75}})
+    mesh['primitives'].append(brow_primitive)
+    iris_mat = next(m for m in doc['materials'] if m['name']=='Iris_1')
+    texture_index = add_png(patch['iris_rgb'],'Original radial iris')
+    iris_mat['pbrMetallicRoughness'] = {'baseColorTexture':{'index':texture_index},
+                                      'metallicFactor':0,'roughnessFactor':.22}
+    for field in ('emissiveTexture','emissiveFactor','normalTexture'):
+        iris_mat.pop(field, None)
+    skin = doc['skins'][node['skin']]
+    head = next(i for i, n in enumerate(skin['joints']) if doc['nodes'][n].get('name') == 'Head')
+    materials = []
+    for name, color, rough in [('EyePatch_Sclera', (.82,.78,.74,1), .28),
+                                ('EyePatch_Lash', (.025,.009,.012,1), .6)]:
+        materials.append(len(doc['materials']))
+        doc['materials'].append({'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {
+            'baseColorFactor': color, 'metallicFactor': 0, 'roughnessFactor': rough}})
+    for slot, material in enumerate([*materials, skin_index]):
+        faces = patch['triangles'][patch['slots'] == slot]
+        if not len(faces):
+            continue
+        ids, inverse = np.unique(faces, return_inverse=True)
+        indices = inverse.reshape(-1).astype('<u2' if len(ids)<65536 else '<u4')
+        joints = np.zeros((len(ids),4), '<u2')
+        joints[:,0] = head
+        weights = np.zeros((len(ids),4), '<f4')
+        weights[:,0] = 1
+        attrs = {'POSITION': add(gltf(patch['vertices'][ids]).astype('<f4'), 5126, 'VEC3', 34962, True),
+                 'NORMAL': add(gltf(patch['normals'][ids]).astype('<f4'), 5126, 'VEC3', 34962),
+                 'JOINTS_0': add(joints, 5123, 'VEC4', 34962),
+                 'WEIGHTS_0': add(weights, 5126, 'VEC4', 34962)}
+        if slot == 2:
+            uv = patch['uv'][ids].copy()
+            micro = uv*16
+            uv[:,1] = 1-uv[:,1]
+            micro[:,1] = 1-micro[:,1]
+            attrs['TEXCOORD_0'] = add(uv.astype('<f4'),5126,'VEC2',34962)
+            attrs['TEXCOORD_1'] = add(micro.astype('<f4'),5126,'VEC2',34962)
+            attrs['TEXCOORD_2'] = add(uv.astype('<f4'),5126,'VEC2',34962)
+            pos = gltf(patch['vertices'][ids])
+            normal = gltf(patch['normals'][ids])
+            tri = indices.reshape(-1,3).astype(int)
+            e1,e2 = pos[tri[:,1]]-pos[tri[:,0]],pos[tri[:,2]]-pos[tri[:,0]]
+            d1,d2 = micro[tri[:,1]]-micro[tri[:,0]],micro[tri[:,2]]-micro[tri[:,0]]
+            det = d1[:,0]*d2[:,1]-d1[:,1]*d2[:,0]
+            valid = abs(det)>1e-12
+            tangent,bitangent = np.zeros_like(pos),np.zeros_like(pos)
+            t = np.zeros_like(e1); b = np.zeros_like(e1)
+            t[valid] = (e1[valid]*d2[valid,1,None]-e2[valid]*d1[valid,1,None])/det[valid,None]
+            b[valid] = (e2[valid]*d1[valid,0,None]-e1[valid]*d2[valid,0,None])/det[valid,None]
+            for corner in range(3):
+                np.add.at(tangent,tri[:,corner],t)
+                np.add.at(bitangent,tri[:,corner],b)
+            tangent -= normal*np.sum(tangent*normal,axis=1)[:,None]
+            length = np.linalg.norm(tangent,axis=1)
+            for i in np.flatnonzero(length<1e-8):
+                tangent[i] = np.cross(normal[i],np.eye(3)[np.argmin(abs(normal[i]))])
+            tangent /= np.maximum(np.linalg.norm(tangent,axis=1)[:,None],1e-12)
+            sign = np.where(np.sum(np.cross(normal,tangent)*bitangent,axis=1)<0,-1.,1.)
+            attrs['TANGENT'] = add(np.column_stack((tangent,sign)).astype('<f4'),5126,'VEC4',34962)
+        targets = [{'POSITION': add(gltf(d[ids]).astype('<f4'), 5126, 'VEC3', 34962, True)}
+                   for d in patch['morphs']]
+        mesh['primitives'].append({'attributes': attrs, 'indices': add(indices,
+            5123 if indices.dtype.itemsize == 2 else 5125, 'SCALAR', 34963),
+            'material': material, 'mode': 4, 'targets': targets})
+    extra = b''.join(payloads)
+    extra += bytes((-len(extra)) % 4)
+    doc['buffers'][0]['byteLength'] = size+len(extra)
+    encoded = json.dumps(doc, separators=(',', ':'), ensure_ascii=False).encode()
+    encoded += b' '*((-len(encoded)) % 4)
+print('EYE_GLB_PLAN', json.dumps({'matched_vertices': changed, 'added_bytes': len(extra),
+                                  'head_joint': head, 'new_triangles': len(patch['triangles'])}))
+def write_glb(out):
+    with a.source.open('rb') as src:
+        out.write(struct.pack('<4sIIII', b'glTF', 2, 28+len(encoded)+size+len(extra), len(encoded), 0x4e4f534a))
+        out.write(encoded)
+        out.write(struct.pack('<II', size+len(extra), 0x004e4942))
+        src.seek(base)
+        remaining = size
+        while remaining:
+            block = src.read(min(8*1024*1024, remaining))
+            if not block:
+                raise EOFError()
+            out.write(block)
+            remaining -= len(block)
+        out.write(extra)
+
+if a.validator:
+    script = """
+const fs = require('node:fs');
+const validator = require(process.argv[1]);
+validator.validateBytes(new Uint8Array(fs.readFileSync(0)), {maxIssues: 1000}).then(r => {
+  process.stdout.write(JSON.stringify({errors:r.issues.numErrors, warnings:r.issues.numWarnings,
+    infos:r.issues.numInfos, messages:r.issues.messages.filter(m=>m.severity<2).slice(0,20)}));
+  if (r.issues.numErrors) process.exitCode=1;
+}).catch(e=>{process.stderr.write(String(e));process.exitCode=1});
+"""
+    buffer = io.BytesIO()
+    write_glb(buffer)
+    result = subprocess.run(['node', '-e', script, str(a.validator.resolve())],
+                            input=buffer.getvalue(), capture_output=True)
+    print('EYE_GLB_VALIDATION', result.stdout.decode(), result.stderr.decode())
+    if result.returncode:
+        raise SystemExit(result.returncode)
+if a.execute:
+    with a.output.open('xb') as out:
+        write_glb(out)

@@ -1,6 +1,32 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V68 提供光头身体候选，V69 提供可选的头皮局部修正，V70 提供独立的眼眶上方皮肤修正。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 提供头部与眼部实验候选。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V71 头部与眼部实验候选
+
+[斜视](assets/V71/quarter-open.png) · [侧视](assets/V71/side-open.png) · [半闭眼](assets/V71/front-half.png) · [闭眼](assets/V71/quarter-closed.png) · [单眼闭合与视线](assets/V71/quarter-wink-gaze.png)
+
+[补丁](assets/V71/head-patch.npz) · [表面审计](assets/V71/surface-audit.json) · [格式验证](assets/V71/validation.json) · [SHA-256](assets/V71/SHA256SUMS)
+
+候选缩短颅顶、延长下脸，调整眼眶与耳廓，重建眼白、睫毛边缘和虹膜，并加入面部贴图与唇部细节。补丁基于原始 V68，已包含 V69 头皮修正。请勿叠加 V69 或 V70。
+
+Core 和 MMD 可分别生成新文件。以下命令默认仅检查，添加 `--execute` 才写入新文件。Blender 命令需在 `--` 后添加该参数。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/apply_eye_patch_blend.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --patch assets/V71/head-patch.npz --output Iris-V71.blend
+python tools/apply_eye_patch_glb.py --source assets/V68/Core/Iris-Bare-Head-V68.glb --patch assets/V71/head-patch.npz --output Iris-V71.glb
+python tools/apply_eye_patch_pmx.py --source assets/V68/MMD/standard/Iris-V68.pmx --parser $env:PMX_PARSER --patch assets/V71/head-patch.npz --expressions source/core-expressions.json --output Iris-V71.pmx
+```
+
+`PMX_PARSER` 指向 MMD Tools 的 `core/pmx/__init__.py`。物理版使用 `assets/V68/MMD/physics/Iris-V68.pmx` 作为输入。PMX 写入两张新贴图，原贴图继续引用 V68 目录。
+
+重建补丁可使用 [MakeHuman 参考记录](source/makehuman-reference.json) 中固定版本的 OBJ。生成器会核验其 SHA-256。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/prototype_lid_grid.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --reference makehuman-base.obj --scalp-patch assets/V69/scalp-patch.npz --compact-vault --lower-face --lips --ears --patch-output Iris-head-rebuilt.npz --execute
+```
+
+GLB 验证为 0 错误、0 警告。两种 PMX 完成内存读写回环，表情偏移保持一致。表面审计未发现新增翻转。眼眶局部起伏、侧视眼球和头颈接缝仍需修整，原生 MMD 回放尚未验证。预览来自 Blender。
 
 ## V70 眼眶局部修正
 
