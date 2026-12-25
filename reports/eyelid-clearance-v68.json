@@ -1,0 +1,64 @@
+{
+  "poses": {
+    "Blink": {
+      "before": {
+        "skin_iris": 52,
+        "skin_eye": 313,
+        "lashes_iris": 118
+      },
+      "after": {
+        "skin_iris": 0,
+        "skin_eye": 422,
+        "lashes_iris": 0
+      },
+      "moved_vertices": 6332,
+      "max_displacement_m": 0.004
+    },
+    "Wink_L": {
+      "before": {
+        "skin_iris": 26,
+        "skin_eye": 340,
+        "lashes_iris": 59
+      },
+      "after": {
+        "skin_iris": 0,
+        "skin_eye": 375,
+        "lashes_iris": 0
+      },
+      "moved_vertices": 5912,
+      "max_displacement_m": 0.004
+    },
+    "Wink_R": {
+      "before": {
+        "skin_iris": 26,
+        "skin_eye": 323,
+        "lashes_iris": 59
+      },
+      "after": {
+        "skin_iris": 0,
+        "skin_eye": 400,
+        "lashes_iris": 0
+      },
+      "moved_vertices": 5912,
+      "max_displacement_m": 0.004
+    },
+    "Half_lids": {
+      "before": {
+        "skin_iris": 0,
+        "skin_eye": 317,
+        "lashes_iris": 96
+      },
+      "after": {
+        "skin_iris": 0,
+        "skin_eye": 573,
+        "lashes_iris": 0
+      },
+      "moved_vertices": 6332,
+      "max_displacement_m": 0.004
+    }
+  },
+  "limitations": "Front-ray clearance can change eyelid contact. Review intermediate poses and shading.",
+  "source": "V68 Core Blender",
+  "decision": "Rejected for delivery: iris crossings decreased but eye-shell crossings increased in all four poses.",
+  "visual_review": "The material preview of Blink showed more visible blue iris after the proposed correction."
+}
