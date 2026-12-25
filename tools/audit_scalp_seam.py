@@ -34,4 +34,13 @@ def measure(points):
             'degenerate_triangles':int((lengths<1e-12).sum())}
 report={'baseline':measure(points.copy()),'smoothed':measure(points+delta),
         'max_displacement_m':float(np.linalg.norm(delta,axis=1).max())}
+def cross(p):
+    q=p[faces]
+    return np.cross(q[:,1]-q[:,0],q[:,2]-q[:,0])
+original=cross(points); adjusted=cross(points+delta)
+area2=np.sum(original*original,axis=1)
+orientation=np.sum(original*adjusted,axis=1)/np.maximum(area2,1e-30)
+report['inverted_triangles']=int(np.sum((area2>1e-20)&(orientation<0)))
+report['minimum_oriented_area_ratio']=float(orientation[area2>1e-20].min())
 print('SCALP_SEAM_AUDIT',json.dumps(report))
+if report['inverted_triangles']:raise SystemExit(1)
