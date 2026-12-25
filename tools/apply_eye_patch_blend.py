@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eye_patch_common import FaceCuts, SourceLookup, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import apply_blender_face
+from wrist_patch_common import apply_blender_wrist
 
 p = argparse.ArgumentParser()
 for name in ('source', 'patch', 'output'):
@@ -21,11 +22,14 @@ p.add_argument('--review-skin-only', action='store_true', help='Hide the source 
 p.add_argument('--review-no-legacy-neck', action='store_true', help='Review the Core body without the legacy neck')
 p.add_argument('--review-labels', nargs='+')
 p.add_argument('--samples', type=int, default=16)
+p.add_argument('--wrist-patch', type=Path, help='Apply a compatible wrist interface patch')
 a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
 if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
     raise SystemExit('Invalid paths')
 bpy.ops.wm.open_mainfile(filepath=str(a.source.resolve()))
 patch = load_patch(a.patch)
+if a.wrist_patch:
+    print('WRIST_BLEND_MATCHED', apply_blender_wrist(a.wrist_patch), flush=True)
 if 'neck_interface_version' in patch:
     if int(patch['neck_interface_version']) not in (1, 2):
         raise ValueError('Unsupported neck interface')
@@ -262,12 +266,14 @@ if a.execute and a.review:
     scene.world.use_nodes = True
     scene.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.35,.35,.35,1)
     scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .5
+    review_lights = []
     for loc, power, size in [((-.8,-1.5,2.4),65,1.),((.8,-.8,1.8),30,.8)]:
         light = bpy.data.lights.new('Review light','AREA')
         light.energy, light.size = power, size
         ob = bpy.data.objects.new('Review light',light)
         scene.collection.objects.link(ob)
         ob.location = loc
+        review_lights.append((ob, ob.location.copy()))
         ob.rotation_euler = (Vector((0,0,1.45))-ob.location).to_track_quat('-Z','Y').to_euler()
     cam = bpy.data.objects.new('Review camera',bpy.data.cameras.new('Review camera'))
     scene.collection.objects.link(cam)
@@ -279,6 +285,9 @@ if a.execute and a.review:
     a.output.mkdir(parents=True)
     for label, direction, pose, gaze in [
             ('body-quarter',(.8,-2,.12),None,None),
+            ('wrist-front',(.6,-2,.3),None,None), ('wrist-side',(2,0,.2),None,None),
+            ('wrist-quarter',(.8,-2,.6),None,None), ('wrist-flex',(.8,-2,.6),None,None),
+            ('wrist-twist',(.8,-2,.6),None,None),
             ('neck-front',(0,-2,.1),None,None), ('neck-side',(2,0,.1),None,None),
             ('neck-rear',(.15,2,.1),None,None), ('neck-quarter',(.8,-2,.2),None,None),
             ('front-open',(0,-2,0),None,None), ('quarter-open',(.8,-2,.12),None,None),
@@ -293,7 +302,23 @@ if a.execute and a.review:
             keys[pose].value = .5 if label=='front-half' else 1
         if gaze:
             keys[gaze].value = .75
-        if label=='body-quarter':
+        rig = bpy.data.objects['Iris']
+        for bone in ('Hand.L', 'LowerArmTwist.L'):
+            rig.pose.bones[bone].matrix_basis.identity()
+        if label.startswith('wrist-'):
+            bpy.data.objects['Module_Hands_Skin'].hide_render = False
+            target = Vector((.49122,-.0054,1.02366))
+            cam.data.ortho_scale = .16
+            scene.render.resolution_x, scene.render.resolution_y = 640, 560
+            if label in ('wrist-flex', 'wrist-twist'):
+                from mathutils import Quaternion
+                name = 'Hand.L' if label == 'wrist-flex' else 'LowerArmTwist.L'
+                axis = Vector((0,1,0)) if label == 'wrist-flex' else (
+                    rig.data.bones['Hand.L'].head_local-rig.data.bones['LowerArm.L'].head_local).normalized()
+                local = rig.data.bones[name].matrix_local.to_3x3().inverted() @ axis
+                rig.pose.bones[name].rotation_mode = 'QUATERNION'
+                rig.pose.bones[name].rotation_quaternion = Quaternion(local.normalized(), np.deg2rad(35 if label=='wrist-flex' else 60))
+        elif label=='body-quarter':
             bpy.data.objects['Module_Hands_Skin'].hide_render = False
             target = Vector((0,0,.80))
             cam.data.ortho_scale = 1.85
@@ -306,6 +331,9 @@ if a.execute and a.review:
             target = Vector((0,-.06,1.485))
             cam.data.ortho_scale = .36
             scene.render.resolution_x, scene.render.resolution_y = 640, 560
+        for light, original in review_lights:
+            light.location = original + (target-Vector((0,-.06,1.485)) if label.startswith('wrist-') else Vector((0,0,0)))
+            light.rotation_euler = (target-light.location).to_track_quat('-Z','Y').to_euler()
         cam.location = target+Vector(direction)
         cam.rotation_euler = (target-cam.location).to_track_quat('-Z','Y').to_euler()
         bpy.context.view_layer.update()

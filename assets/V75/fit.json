@@ -1,0 +1,93 @@
+{
+  "core": {
+    "source_vertices": 127876,
+    "patch_positions": 8801,
+    "affected_faces": 17068,
+    "reversed_faces": 0,
+    "minimum_face_dot": 0.2154666781425476,
+    "edge_length_ratio_p05_p50_p95_max": [
+      1.0044355392456055,
+      1.5504173040390015,
+      2.081489086151123,
+      2.239260196685791
+    ],
+    "max_displacement_mm": 17.931936264038086,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "proximal_exposure": {
+      "L": {
+        "samples": 1987,
+        "outside": 0,
+        "radius_difference_mm": [
+          -20.500633239746094,
+          -4.170154094696045,
+          -1.420465850830078,
+          -1.1453638076782227
+        ],
+        "worst_original_and_fitted_t_mm": [
+          -7.183407306671143,
+          -19.036983489990234
+        ]
+      },
+      "R": {
+        "samples": 1987,
+        "outside": 0,
+        "radius_difference_mm": [
+          -20.500476837158203,
+          -4.170186996459961,
+          -1.4204614996910097,
+          -1.1453098058700562
+        ],
+        "worst_original_and_fitted_t_mm": [
+          -7.183383464813232,
+          -19.036911010742188
+        ]
+      }
+    }
+  },
+  "pmx": {
+    "source_vertices": 5098,
+    "patch_positions": 1522,
+    "affected_faces": 2880,
+    "reversed_faces": 0,
+    "minimum_face_dot": 0.5553920269012451,
+    "edge_length_ratio_p05_p50_p95_max": [
+      0.8424179702997209,
+      1.205440640449524,
+      2.0732209682464595,
+      2.1777665615081787
+    ],
+    "max_displacement_mm": 18.179067611694336,
+    "max_weight_sum_error": 1.1920928955078125e-07,
+    "proximal_exposure": {
+      "L": {
+        "samples": 453,
+        "outside": 0,
+        "radius_difference_mm": [
+          -20.565568923950195,
+          -4.437589168548584,
+          -1.4726593732833861,
+          -1.4693336486816406
+        ],
+        "worst_original_and_fitted_t_mm": [
+          -8.099959373474121,
+          -20.88050651550293
+        ]
+      },
+      "R": {
+        "samples": 453,
+        "outside": 0,
+        "radius_difference_mm": [
+          -20.56559181213379,
+          -4.4376749992370605,
+          -1.472512674331665,
+          -1.469313144683838
+        ],
+        "worst_original_and_fitted_t_mm": [
+          -8.099959373474121,
+          -20.88050651550293
+        ]
+      }
+    }
+  },
+  "patch_sha256": "cb2fd146fcd527c65188b419ae515fa01ebe7ff9a668799146e11ef4c19141f0"
+}

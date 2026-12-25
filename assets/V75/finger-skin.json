@@ -1,0 +1,9 @@
+{
+  "mix_max_mm": 0.00013178629398043703,
+  "distal_vertices": 100170,
+  "distal_p95_max_mm": [
+    0.0,
+    0.0272251749724958
+  ],
+  "patch_sha256": "cb2fd146fcd527c65188b419ae515fa01ebe7ff9a668799146e11ef4c19141f0"
+}

@@ -1,6 +1,24 @@
 # Iris · 通用角色与 MMD 资产
 
-Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 与 V73 提供头部与眼部实验候选，V74 改进头颈连接。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+Iris 角色资产公开供查看。V68 提供光头身体候选，V69 和 V70 提供局部修正，V71 与 V73 提供头部与眼部实验候选，V74 改进头颈连接，V75 提供腕部连接候选。Core 和 MMD 共用短颈比例、四影响蒙皮与 22 个表情。代码和原始资产采用 [All Rights Reserved](LICENSE) 声明，第三方材料适用各自条款。
+
+## V75 腕部连接实验候选
+
+[Core 正视](assets/V75/core-front.png) · [Core 扭转](assets/V75/core-twist.png) · [MMD 斜视](assets/V75/pmx-quarter.png) · [基线](assets/V75/baseline-pmx-quarter.png)
+
+[腕部补丁](assets/V75/wrist-patch.npz) · [几何审计](assets/V75/fit.json) · [动作审计](assets/V75/pmx-standard-motion.json) · [格式验证](assets/V75/validation.json) · [SHA-256](assets/V75/SHA256SUMS)
+
+腕部近端拟合前臂，接触区混合蒙皮并局部匹配肤色。PMX 腕部细分两级，Core 保留手指的双四元数蒙皮。映射骨骼线性测试中，组合动作的腕部相对位移差 95 分位由约 6.5 mm 降至约 2.1 mm。GLB 验证为 0 错误、0 警告，标准和物理 PMX 均通过内存回读。局部仍有细小暗缝和褶皱，原生 MMD 回放尚未验证。
+
+补丁与 V74 头部补丁配合，应用于 V68。以下命令默认检查，添加 `--execute` 写入新文件。
+
+```powershell
+blender -b --factory-startup --python-exit-code 1 --python tools/apply_eye_patch_blend.py -- --source assets/V68/Core/Iris-Bare-Head-V68.blend --patch assets/V74/head-patch.npz --wrist-patch assets/V75/wrist-patch.npz --output Iris-V75.blend
+python tools/apply_eye_patch_glb.py --source assets/V68/Core/Iris-Bare-Head-V68.glb --patch assets/V74/head-patch.npz --wrist-patch assets/V75/wrist-patch.npz --output Iris-V75.glb
+python tools/apply_eye_patch_pmx.py --source assets/V68/MMD/standard/Iris-V68.pmx --parser $env:PMX_PARSER --patch assets/V74/head-patch.npz --wrist-patch assets/V75/wrist-patch.npz --expressions source/core-expressions.json --output Iris-V75.pmx
+```
+
+物理版使用 `assets/V68/MMD/physics/Iris-V68.pmx`。PMX 输出仍引用所需贴图，腕部肤色贴图写入输出目录。预览使用 Blender 光照。
 
 ## V74 头颈连接实验候选
 

@@ -1,0 +1,29 @@
+{
+  "glb": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 218,
+    "messages": []
+  },
+  "pmx": {
+    "standard": {
+      "bytes": 12050057,
+      "position_error_pmx_units": 4.76837158203125e-07,
+      "morph_error_pmx_units": 9.313225746154785e-10,
+      "materials": 20
+    },
+    "physics": {
+      "bytes": 12053233,
+      "position_error_pmx_units": 4.76837158203125e-07,
+      "morph_error_pmx_units": 9.313225746154785e-10,
+      "materials": 20
+    }
+  },
+  "blender": {
+    "verified_expression_drivers": 4,
+    "wrist_matched": true
+  },
+  "head_sha256": "43bb20b0ab6f46d4523e608ea1882e7f56c1e8d4d98e075841fd8421e9d5558f",
+  "wrist_sha256": "cb2fd146fcd527c65188b419ae515fa01ebe7ff9a668799146e11ef4c19141f0",
+  "native_mmd_playback": "Not verified"
+}

@@ -13,12 +13,14 @@ from eye_patch_common import FaceCuts, SourceLookup, blender_from_gltf, gltf, lo
 from iris_texture import iris_uv, png_bytes
 from face_texture import face_uv
 from patch_normals import morph_normal_deltas
+from wrist_patch_common import WristPatch
 
 p = argparse.ArgumentParser()
 for name in ('source', 'patch', 'output'):
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--execute', action='store_true')
 p.add_argument('--validator', type=Path, help='Validate the generated GLB in memory using gltf-validator')
+p.add_argument('--wrist-patch', type=Path, help='Apply a compatible wrist interface patch')
 a = p.parse_args()
 if not a.source.is_file() or not a.patch.is_file() or a.output.exists():
     raise SystemExit('Invalid paths')
@@ -323,6 +325,52 @@ with a.source.open('rb') as stream, mmap.mmap(stream.fileno(), 0, access=mmap.AC
         mesh['primitives'].append({'attributes': attrs, 'indices': add(indices,
             5123 if indices.dtype.itemsize == 2 else 5125, 'SCALAR', 34963),
             'material': material, 'mode': 4, 'targets': targets})
+    if a.wrist_patch:
+        wrist = WristPatch(a.wrist_patch, 'core')
+        hand_node = next(n for n in doc['nodes'] if n.get('name') == 'Module_Hands_Skin')
+        hand_mesh = doc['meshes'][hand_node['mesh']]
+        joint_nodes = doc['skins'][hand_node['skin']]['joints']
+        joint_map = {doc['nodes'][node]['name']: i for i, node in enumerate(joint_nodes)}
+        for prim in hand_mesh['primitives']:
+            if doc['materials'][prim['material']]['name'] != 'Skin_8':
+                continue
+            attrs = prim['attributes']
+            xyz, normal = read(attrs['POSITION']), read(attrs['NORMAL'])
+            positions = blender_from_gltf(xyz)
+            pairs = [(i, wrist.match(p)) for i, p in enumerate(positions) if .44 < abs(p[0]) < .55]
+            pairs = [(i, j) for i, j in pairs if j is not None]
+            if not pairs:
+                continue
+            dst, src = np.array(pairs).T
+            xyz[dst] += gltf(wrist.data['delta'][src])
+            normal[dst] += gltf(wrist.data['normal_delta'][src])
+            normal[dst] /= np.maximum(np.linalg.norm(normal[dst], axis=1)[:, None], 1e-12)
+            joints, weights = read(attrs['JOINTS_0']), read(attrs['WEIGHTS_0'])
+            names = list(map(str, wrist.data['joint_names']))
+            if not set(names) <= joint_map.keys():
+                raise ValueError('Missing wrist joints')
+            mapped = np.array([joint_map[n] for n in names], dtype=np.uint16)
+            weights[dst] = wrist.data['joint_weights'][src]
+            joints[dst] = mapped[wrist.data['joint_ids'][src]]
+            joints[dst] = np.where(weights[dst] > 0, joints[dst], 0)
+            attrs['POSITION'] = add(xyz.astype('<f4'), 5126, 'VEC3', 34962, True)
+            attrs['NORMAL'] = add(normal.astype('<f4'), 5126, 'VEC3', 34962)
+            attrs['JOINTS_0'] = add(joints.astype('<u2'), 5123, 'VEC4', 34962)
+            attrs['WEIGHTS_0'] = add(weights.astype('<f4'), 5126, 'VEC4', 34962)
+            if 'TANGENT' in attrs:
+                tangent = read(attrs['TANGENT'])
+                t = tangent[dst, :3]
+                t -= normal[dst]*np.sum(t*normal[dst], axis=1)[:, None]
+                tangent[dst, :3] = t/np.maximum(np.linalg.norm(t, axis=1)[:, None], 1e-12)
+                attrs['TANGENT'] = add(tangent.astype('<f4'), 5126, 'VEC4', 34962)
+            if wrist.color is not None:
+                material = copy.deepcopy(doc['materials'][prim['material']])
+                material['name'] = 'Iris_Wrist_Hand_Skin'
+                material['pbrMetallicRoughness']['baseColorTexture']['index'] = add_png(wrist.color, 'Wrist albedo')
+                prim['material'] = len(doc['materials'])
+                doc['materials'].append(material)
+        wrist.verify()
+        print('WRIST_GLB_MATCHED', len(wrist.matched), flush=True)
     extra = b''.join(payloads)
     extra += bytes((-len(extra)) % 4)
     doc['buffers'][0]['byteLength'] = size+len(extra)

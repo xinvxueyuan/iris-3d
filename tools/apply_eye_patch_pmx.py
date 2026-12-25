@@ -10,12 +10,15 @@ import numpy as np
 from eye_patch_common import FaceCuts, SourceLookup, load_patch
 from iris_texture import iris_uv, png_bytes
 from face_texture import face_uv
+from wrist_patch_common import WristPatch
+from pmx_wrist_subdivide import subdivide_wrist
 
 p = argparse.ArgumentParser()
 for name in ('source', 'parser', 'patch', 'expressions', 'output'):
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--execute', action='store_true')
 p.add_argument('--validate-memory', action='store_true')
+p.add_argument('--wrist-patch', type=Path, help='Apply a compatible wrist interface patch')
 a = p.parse_args()
 if not all(f.is_file() for f in (a.source,a.parser,a.patch,a.expressions)) or a.output.exists():
     raise SystemExit('Invalid paths')
@@ -30,6 +33,64 @@ def to_pmx(v):
     return np.asarray(v)[..., [0,2,1]]*10
 def from_pmx(v):
     return np.asarray(v)[..., [0,2,1]]*.1
+
+wrist_texture_path = None
+if a.wrist_patch:
+    wrist = WristPatch(a.wrist_patch, 'pmx')
+    mapping = json.loads((Path(__file__).resolve().parents[1]/'source/core-bone-map.json').read_text(encoding='utf-8'))
+    if wrist.subdivision_levels:
+        if wrist.subdivision_levels != 2:
+            raise ValueError('Unsupported wrist subdivision')
+        subdivide_wrist(model, pmx, mapping, wrist.subdivision_levels)
+    bones = {mapping[b.name]: i for i, b in enumerate(model.bones) if b.name in mapping}
+    if not set(map(str, wrist.data['joint_names'])) <= bones.keys():
+        raise ValueError('Missing PMX wrist joints')
+    offset = 0
+    hand_ids = set()
+    for mat in model.materials:
+        count = mat.vertex_count//3
+        if mat.name_e == 'Skin_8':
+            hand_ids.update(i for f in model.faces[offset:offset+count] for i in f)
+        offset += count
+    changed_hand = set()
+    for i in hand_ids:
+        vertex = model.vertices[i]
+        pos = from_pmx(vertex.co)
+        j = wrist.match(pos)
+        if j is None:
+            continue
+        changed_hand.add(i)
+        vertex.co = tuple(to_pmx(pos+wrist.data['delta'][j]))
+        normal = np.array(vertex.normal)+wrist.data['normal_delta'][j, [0,2,1]]
+        vertex.normal = tuple(normal/max(np.linalg.norm(normal), 1e-12))
+        row = [(bones[name], w) for name, w in wrist.weights(j)]
+        weight = pmx.BoneWeight()
+        if len(row) == 1:
+            weight.type, weight.bones = pmx.BoneWeight.BDEF1, [row[0][0]]
+        elif len(row) == 2:
+            weight.type, weight.bones = pmx.BoneWeight.BDEF2, [b for b,w in row]
+            weight.weights = [row[0][1]]
+        else:
+            row += [(row[0][0], 0.)]*(4-len(row))
+            weight.type, weight.bones = pmx.BoneWeight.BDEF4, [b for b,w in row]
+            weight.weights = [w for b,w in row]
+        vertex.weight = weight
+    wrist.verify()
+    if any(getattr(item, 'index', -1) in changed_hand for morph in model.morphs
+           for item in getattr(morph, 'offsets', ())):
+        raise ValueError('Unexpected wrist vertex morph')
+    if wrist.color is not None:
+        wrist_texture_path = a.output.resolve().parent/'Iris-Wrist-Color.png'
+        wrist_texture_bytes = png_bytes(wrist.color)
+        if wrist_texture_path.exists() and wrist_texture_path.read_bytes() != wrist_texture_bytes:
+            raise ValueError('A different wrist texture already exists')
+        hand_mat = next(m for m in model.materials if m.name_e == 'Skin_8')
+        hand_mat.texture = len(model.textures)
+        tex = pmx.Texture()
+        tex.path = str(wrist_texture_path)
+        model.textures.append(tex)
+    print('WRIST_PMX_MATCHED', len(changed_hand), flush=True)
+
 by_name = {m.name: m for m in model.morphs}
 if not all(isinstance(by_name.get(expressions[str(n)]), pmx.VertexMorph) for n in patch['key_names']):
     raise ValueError('Missing vertex morph')
@@ -282,6 +343,9 @@ if a.validate_memory:
           'position_error_pmx_units':position_error, 'morph_error_pmx_units':morph_error,
           'materials':len(check.materials)}))
 if a.execute:
+    if wrist_texture_path is not None and not wrist_texture_path.exists():
+        with wrist_texture_path.open('xb') as out:
+            out.write(wrist_texture_bytes)
     if not texture_path.exists():
         with texture_path.open('xb') as out:
             out.write(texture_bytes)

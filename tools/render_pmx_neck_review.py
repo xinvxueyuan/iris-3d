@@ -12,10 +12,14 @@ p = argparse.ArgumentParser()
 for name in ('source', 'parser', 'patch', 'expressions', 'output'):
     p.add_argument('--'+name, type=Path, required=True)
 p.add_argument('--execute', action='store_true')
-p.add_argument('--views', nargs='+', choices=('neck-front', 'neck-side', 'neck-rear', 'neck-quarter'))
+p.add_argument('--views', nargs='+')
+p.add_argument('--region', choices=('neck', 'wrist'), default='neck')
+p.add_argument('--wrist-patch', type=Path)
 a = p.parse_args(sys.argv[sys.argv.index('--')+1:])
 if not all(x.is_file() for x in (a.source, a.parser, a.patch, a.expressions)) or a.output.exists():
     raise SystemExit('Invalid paths')
+if a.wrist_patch and not a.wrist_patch.is_file():
+    raise SystemExit('Missing wrist patch')
 if not a.execute:
     print('PMX_NECK_REVIEW_PLAN', a.output)
     raise SystemExit(0)
@@ -31,6 +35,8 @@ try:
                 '--parser', str(a.parser.resolve()), '--patch', str(a.patch.resolve()),
                 '--expressions', str(a.expressions.resolve()),
                 '--output', str((a.output/'not-written.pmx').resolve())]
+    if a.wrist_patch:
+        sys.argv.extend(('--wrist-patch', str(a.wrist_patch.resolve())))
     result = runpy.run_path(sys.argv[0], run_name='__main__')
 finally:
     sys.argv = argv
@@ -43,6 +49,8 @@ uv = np.array([v.uv for v in model.vertices])
 uv[:, 1] = 1-uv[:, 1]
 selected = {'Iris_Body_Skin', 'Iris_Ears', 'Iris_Brow', 'Iris_1',
             'EyePatch_Sclera', 'EyePatch_Lash'}
+if a.region == 'wrist':
+    selected = {'Iris_Body_Skin', 'Skin_8'}
 faces, face_materials, materials = [], [], []
 offset = 0
 for mat in model.materials:
@@ -54,8 +62,12 @@ for mat in model.materials:
     # Original PMX faces already match their transformed normals. The added
     # patch faces were reversed by the PMX writer.
     added = mat.name_e in {'Iris_Ears', 'EyePatch_Sclera', 'EyePatch_Lash'}
-    part = [tuple(reversed(f)) if added else tuple(f)
-            for f in part if np.max(vertices[list(f), 2]) > 1.27]
+    def in_region(face):
+        q = vertices[list(face)]
+        if a.region == 'wrist':
+            return np.any((q[:, 0] > .39) & (q[:, 2] > .93) & (q[:, 2] < 1.12))
+        return np.max(q[:, 2]) > 1.27
+    part = [tuple(reversed(f)) if added else tuple(f) for f in part if in_region(f)]
     if not part:
         continue
     face_materials.extend([len(materials)]*len(part))
@@ -72,7 +84,9 @@ for mat in model.materials:
         image = packed_image(bpy, 'Head albedo', patch['skin_rgb'])
     elif mat.name_e == 'Iris_1':
         image = packed_image(bpy, 'Iris albedo', patch['iris_rgb'])
-    elif mat.name_e == 'Iris_Body_Skin' and mat.texture >= 0:
+    elif mat.name_e == 'Skin_8' and a.wrist_patch and result['wrist'].color is not None:
+        image = packed_image(bpy, 'Wrist albedo', result['wrist'].color)
+    elif mat.name_e in ('Iris_Body_Skin', 'Skin_8') and mat.texture >= 0:
         path = Path(model.textures[mat.texture].path)
         if not path.is_absolute():
             path = a.source.resolve().parent/path
@@ -120,23 +134,25 @@ scene.world = bpy.data.worlds.new('Review world')
 scene.world.use_nodes = True
 scene.world.node_tree.nodes['Background'].inputs['Color'].default_value = (.35, .35, .35, 1)
 scene.world.node_tree.nodes['Background'].inputs['Strength'].default_value = .5
-target = Vector((0, -.015, 1.375))
+target = Vector((.49122, -.0054, 1.02366) if a.region == 'wrist' else (0, -.015, 1.375))
 for loc, power, size in [((-.8, -1.5, 2.4), 65, 1.), ((.8, -.8, 1.8), 30, .8),
                          ((.2, 1.2, 1.9), 35, .8)]:
     light = bpy.data.lights.new('Review light', 'AREA')
     light.energy, light.size = power, size
     ob = bpy.data.objects.new('Review light', light)
     scene.collection.objects.link(ob)
-    ob.location = loc
+    ob.location = Vector(loc)+(target-Vector((0, -.015, 1.375)))
     ob.rotation_euler = (target-ob.location).to_track_quat('-Z', 'Y').to_euler()
 cam = bpy.data.objects.new('Review camera', bpy.data.cameras.new('Review camera'))
 scene.collection.objects.link(cam)
 scene.camera = cam
 cam.data.type = 'ORTHO'
-cam.data.ortho_scale = .24
+cam.data.ortho_scale = .16 if a.region == 'wrist' else .24
 a.output.mkdir(parents=True, exist_ok=False)
-for label, direction in [('neck-front', (0, -2, .1)), ('neck-side', (2, 0, .1)),
-                         ('neck-rear', (.15, 2, .1)), ('neck-quarter', (.8, -2, .2))]:
+views = ([('wrist-front', (.6, -2, .3)), ('wrist-side', (2, 0, .2)), ('wrist-quarter', (.8, -2, .6))]
+         if a.region == 'wrist' else [('neck-front', (0, -2, .1)), ('neck-side', (2, 0, .1)),
+                                     ('neck-rear', (.15, 2, .1)), ('neck-quarter', (.8, -2, .2))])
+for label, direction in views:
     if a.views and label not in a.views:
         continue
     cam.location = target+Vector(direction)
