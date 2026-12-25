@@ -14,6 +14,7 @@ p.add_argument('--execute',action='store_true')
 p.add_argument('--smooth-transition',action='store_true')
 p.add_argument('--tangent-transition',action='store_true',help='Match radial slopes at the scalp rim')
 p.add_argument('--welded-normals',action='store_true',help='Share angle-weighted normals across complexion seams')
+p.add_argument('--retriangulate',action='store_true',help='Optimize local UV-safe scalp diagonals')
 p.add_argument('--preview-render',action='store_true',help='Write a small review image instead of a Blender project')
 p.add_argument('--geometry-audit',action='store_true',help='Print seam metrics without writing a project')
 a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -152,6 +153,35 @@ if a.smooth_transition:
     for i in skin_ids:
         verts[i]=np.array(verts[i])+change[i]
         for values in key_co:values[i]=np.array(values[i])+change[i]
+if a.retriangulate:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'pipeline'))
+    from scalp_retriangulate import improve_scalp
+    triangles=[]; texcoords=[]; owners=[]; micro_by_corner={}
+    for pi,(face,mat,tex,mic) in enumerate(zip(faces,material_ids,face_uv,face_micro)):
+        if mat!=cap_mat:continue
+        for i,q,mq in zip(face,tex,mic):
+            micro_by_corner[(i,*np.round(q,7))]=mq
+        for j in range(1,len(face)-1):
+            corners=(0,j,j+1)
+            triangles.append([face[k] for k in corners])
+            texcoords.append([tex[k] for k in corners]);owners.append(pi)
+    triangles=np.array(triangles);texcoords=np.array(texcoords)
+    revised,revised_uv,flips=improve_scalp(np.array(verts),triangles,texcoords)
+    changed=np.any(revised!=triangles,axis=1)
+    affected=set(np.array(owners)[changed].tolist())
+    if affected:
+        by_owner={}
+        for i,owner in enumerate(owners):by_owner.setdefault(owner,[]).append(i)
+        nf=[];nm=[];nu=[];nmi=[]
+        for pi,(face,mat,tex,mic) in enumerate(zip(faces,material_ids,face_uv,face_micro)):
+            if pi not in affected:
+                nf.append(face);nm.append(mat);nu.append(tex);nmi.append(mic);continue
+            for i in by_owner[pi]:
+                f=revised[i].tolist();q=revised_uv[i]
+                nf.append(f);nm.append(mat);nu.append(q)
+                nmi.append([micro_by_corner[(v,*np.round(t,7))] for v,t in zip(f,q)])
+        faces,material_ids,face_uv,face_micro=nf,nm,nu,nmi
+    print('SCALP_FLIPS',flips,'affected polygons',len(affected),flush=True)
 if a.geometry_audit:
     from collections import defaultdict
     points=np.array(verts)
